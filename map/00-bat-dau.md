@@ -1,6 +1,6 @@
 ---
 loai: cua-vao
-cap_nhat: 2026-12-14
+cap_nhat: 2026-12-29
 nguon:
   - C:\Users\Long\.claude\plans\claudeteam-th-suy-ngh-polished-fox.md (kế hoạch SoKinL v3, duyệt 24/11)
   - E:\AI\Claude\CLAUDE.md (hạ tầng, công cụ PC)
@@ -15,7 +15,7 @@ File này ngắn. Đọc hết (khoảng 2 phút), rồi chỉ mở đúng ghi c
 
 1. **SoKinL**, công ty một người của anh Long; dự án **Kiếm tiền Social**: kênh YouTube "Kin" (AI + tiền bạc) + FB, TikTok. Đích: doanh thu nền tảng. [[lo-trinh]]
 2. **Ai quyết:** anh Long (R3b) → chỉ huy cầm gậy → [[truc-ca]] → [[team-nen]] → [[fable-quyet]]. [[chi-huy]], [[anh-long]]
-3. **Xưởng ở Mac:** `$WS` = `/Users/luongthanhvanlong/VScode/Content Creater`; PC chỉ ra lệnh, không kéo dữ liệu về PC.
+3. **Xưởng ở VPS (anh duyệt 29/12):** `ssh sokinl-vm-claude`, `~/sokinl-ws` (Melissa `~/melissa-ws`). Mac và PC chỉ để ra lệnh; `$WS` trên Mac = `/Users/luongthanhvanlong/VScode/Content Creater`.
 4. **Trước khi làm:** biết mình là ai (mục 2), đọc đúng ghi chú, `cap_nhat` > 30 ngày là nghi vấn, không chắc thì dừng (mục 5).
 
 ## 2. Em là ai? Đọc ghi chú nào?
@@ -88,7 +88,7 @@ Sau đó mở thêm ghi chú theo đề tài của việc (mục 4). Tối đa 4
 | Ghi chú | Một dòng |
 |---|---|
 | [[tong-quan-may]] | Mac mini M4, PC, Tailscale, SSH |
-| [[dich-vu]] | Dịch vụ launchd đang chạy, cổng 4317 và 7787 |
+| [[dich-vu]] · [[javis-os]] | Dịch vụ launchd đang chạy, cổng 4317 và 7787 |
 | [[lich-chay]] | Ca 20h/00h/06h/17h, night-run, brief 06:30 |
 | [[cau-claude-bridge]] | `~/claude-bridge`: run-task, verify-task, wrapper |
 | [[studio]] | `sokinl-ai`: studio dựng video, release và rollback |

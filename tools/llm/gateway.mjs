@@ -17,6 +17,7 @@
 // CLI: node tools/llm/gateway.mjs --caller <tên> --system "..." --user "..." [--json]
 
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -121,7 +122,7 @@ function normalizeToolCalls(raw) {
   return out;
 }
 
-async function attemptOnce({ base, key, messages, json, maxTokens, temperature, tools, reasoning, signal }) {
+async function attemptOnce({ base, key, messages, json, maxTokens, temperature, tools, reasoning, sessionId, signal }) {
   const body = { model: MODEL, temperature, max_tokens: maxTokens, messages };
   if (json) body.response_format = { type: "json_object" };
   if (reasoning) body.reasoning_effort = reasoning;
@@ -133,7 +134,11 @@ async function attemptOnce({ base, key, messages, json, maxTokens, temperature, 
   try {
     res = await fetch(`${base}/chat/completions`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${key}`,
+        "CommandCode-Session-Id": sessionId,
+      },
       body: JSON.stringify(body),
       signal,
     });
@@ -181,6 +186,7 @@ export async function chat({
   attempts = 3,
   model,
   reasoning,
+  sessionId,
 } = {}) {
   if (model !== undefined && model !== null && model !== MODEL) {
     throw new Error(`gateway: chỉ dùng ${MODEL}, nhận ${String(model)}`);
@@ -204,6 +210,8 @@ export async function chat({
   })();
   const sendMaxTokens = Math.max(MIN_MAX_TOKENS, numOrNull(maxTokens) ?? DEFAULT_MAX_TOKENS);
   const sendTemperature = Number.isFinite(Number(temperature)) ? Number(temperature) : 0.2;
+  // Command Code bắt buộc từ 23/12/2026: một mã cho mỗi cuộc gọi, thử lại vẫn giữ mã cũ.
+  const session = String(sessionId || "").trim() || randomUUID();
   const key = readKey();
   const usage = emptyUsage();
 
@@ -249,6 +257,7 @@ export async function chat({
         temperature: sendTemperature,
         tools,
         reasoning,
+        sessionId: session,
         signal: controller.signal,
       });
     } finally {

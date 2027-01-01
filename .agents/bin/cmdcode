@@ -129,6 +129,7 @@ cmd_test() {
   local resp http
   resp=$(curl -sS -w $'\n%{http_code}' --max-time 90 "$BASE/chat/completions" \
     -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
+    -H "CommandCode-Session-Id: $(uuidgen)" \
     -d "{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly: PONG\"}],\"max_tokens\":16,\"stream\":false}")
   http="${resp##*$'\n'}"; resp="${resp%$'\n'*}"
   t1=$(python3 -c 'import time;print(time.time())')

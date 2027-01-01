@@ -5,6 +5,8 @@ description: Use when a talking-head or voice clip (tiếng Việt) must be turn
 
 # Tách lời từ giọng (sokinl-tach-loi)
 
+> **Máy chép là tinyasr, đã bỏ whisper (anh Long 30/12/2026).** Chạy trên VPS; chỗ nào bên dưới còn ghi «whisper» là số đo và bài học cũ, đọc là «máy nghe». Cài và giới hạn: `tools/nghe-tinyasr/` trong `~/sokinl-ws`. Đo 30/12: chữ sai 11,8 % (Diamond Sky, tiếng gốc ồn) và 4,9 % (TT Genesis). Cần soát tay: tên riêng (Diamond Sky → Raymonsky, tên người nói), số điện thoại, số lúc ghi chữ lúc ghi số. Chữ có `p` = 0.4 là hai lượt nghe khác nhau, soát trước; dấu này chỉ bắt được khoảng 18–30 % chữ sai nên vẫn phải đọc hết lời. Không dùng cho bài hát.
+
 Anh Long đặt 15/12/2026. **Chữ trên video phải là lời anh nói thật; cắt gọt chỉ được BỎ chữ, không thêm, không đảo, không dời mốc.**
 
 Sinh ra từ lỗi thật (Kin 14/12, bản v7 qua 5/5 bộ kiểm nhưng anh dò ra): chữ là bản «đã soát» (bỏ «cái», «gọi là»…) nên không khớp giọng; chọn đoạn theo câu whisper rồi không đọc lại cả bài nên gãy nghĩa 4 chỗ («Chuyển qua» mất «anh muốn», mất «đưa ra cái tin tức», câu cuối mất chủ ngữ, Flow mất câu dẫn).
@@ -14,7 +16,7 @@ Sinh ra từ lỗi thật (Kin 14/12, bản v7 qua 5/5 bộ kiểm nhưng anh d�
 | # | Ai | Lệnh / việc | Ra |
 |---|---|---|---|
 | 1 | DSH | `bash skills/sokinl-tach-loi/scripts/loc_giong.sh <raw.mp4> <J>/work/loi` | `goc48.wav`, `sach48.wav`, `loc_giong.json` (lệch ≤ 10 ms) |
-| 2 | DSH | `source ~/mth-env/env.sh; python3 skills/sokinl-tach-loi/scripts/chep_loi.py --wav <J>/work/loi/sach48.wav --out <J>/work/loi --prompt <J>/work/p1/asr_prompt.txt` | `loi_tho.json` (mốc từng chữ), `loi_tho.txt` (chữ kèm số `[i]`) |
+| 2 | DSH | `source ~/mth-env/env.sh; python3 skills/sokinl-tach-loi/scripts/chep_loi.py --wav <J>/work/loi/sach48.wav --out <J>/work/loi --prompt <J>/work/p1/asr_prompt.txt` (đưa cả file, không chia khúc) | `loi_tho.json` (mốc từng chữ), `loi_tho.txt` (chữ kèm số `[i]`) |
 | 2b | DSH | `~/ext/align-venv/bin/python skills/sokinl-tach-loi/scripts/can_moc.py --loi <J>/work/loi/loi_tho.json --wav <J>/work/loi/sach48.wav` | `loi_tho.json` mốc căn CTC (bản whisper: `loi_tho.whisper.json`) |
 | 3 | **Chỉ huy (Opus)** | Đọc **toàn bộ** `loi_tho.txt`, viết `chon.json` (mẫu dưới) | `chon.json` |
 | 4 | Chỉ huy | `python3 skills/sokinl-tach-loi/scripts/cat_got.py --loi <J>/work/loi/loi_tho.json --chon <J>/work/loi/chon.json --out <J>/work/loi --luot <lượt> --wav <J>/work/loi/goc48.wav` | `loi_chuan.txt/json`, `bo.txt`, `keep_<lượt>.json` |

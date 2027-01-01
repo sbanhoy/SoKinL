@@ -292,7 +292,7 @@ export async function consultCloudAiForIncident(incidentSummary, workspaceRoot =
   try {
     const res = await fetch("https://api.commandcode.ai/provider/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}`, "CommandCode-Session-Id": globalThis.crypto.randomUUID() },
       body: JSON.stringify({
         model: "deepseek/deepseek-v4.1-flash",
         temperature: 0.2,

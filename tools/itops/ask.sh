@@ -134,7 +134,7 @@ if (!apiKey) process.exit(2);
 async function ask(m) {
   const res = await fetch("https://api.commandcode.ai/provider/v1/chat/completions", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}`, "CommandCode-Session-Id": crypto.randomUUID() },
     body: JSON.stringify({
       model: m,
       temperature: 0.2,

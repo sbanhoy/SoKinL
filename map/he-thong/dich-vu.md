@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-11-25
+cap_nhat: 2026-12-29
 nguon: kiểm trực tiếp Mac 25/11 (launchctl list, lsof -iTCP -sTCP:LISTEN, PlistBuddy, pm2 ls, cloudflared yml chỉ lấy hostname); BAN_DO/20_van-hanh-su-co.md
 chu_so_huu: Claude PC (đọc); anh Long (duyệt restart, đổi plist, tunnel)
 ---
@@ -9,6 +9,8 @@ chu_so_huu: Claude PC (đọc); anh Long (duyệt restart, đổi plist, tunnel)
 Xem thêm [[tong-quan-may]], [[lich-chay]], [[studio]], [[house]], [[su-co-thuong-gap]].
 
 **Luật restart:** restart dịch vụ, sửa plist, đổi tunnel đều là R3. Chỉ chạy khi anh nói rõ. Studio chỉ restart khi `/api/queue` không có job chạy.
+
+> **29/12/2026 (anh Long duyệt):** xưởng ở VPS. Trên Mac đã tắt hẳn (`launchctl disable`, giữ plist): `studio`, `sre-daemon`, `night-run`, `tick`. Còn chạy: `claude-rc`, `rc-log-trim`, `backup-drive`, `apfs-snapshot`. Studio thật: `sokinl-studio.service` trên VPS. Bật lại: `launchctl enable gui/$(id -u)/<label>` rồi `bootstrap`; chỉ khi anh bảo. Bảng dưới là số đo cũ.
 
 ## Bảng dịch vụ (đo 25/11/2026)
 | Dịch vụ | Cổng | Label launchd | File chạy | Sống? | Cách kiểm | Cách restart (R3) |

@@ -15,6 +15,8 @@ SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 ROOT="$(cd "$SELF_DIR/../.." && pwd -P)"
 MANIFEST="$ROOT/.agents/config/limit-resume.json"
 PATCH="$ROOT/.agents/config/dsh-headless-cc.yml"
+# 29/12: app 0.2.2 khong gui duoc ma phien Command Code (HTTP 400) -> dung DSH 0.3.0-rc.4 o ~/dsh-cli, thieu thi lui ve app.
+[ -n "${DSH_BIN:-}" ] || { [ -x "/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh" ] && DSH_BIN="/Users/luongthanhvanlong/dsh-cli/node_modules/.bin/dsh"; }
 DSH_BIN="${DSH_BIN:-/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh}"
 LOG_DIR="$ROOT/.agents/logs"
 STATE_DIR="$ROOT/.agents/state"

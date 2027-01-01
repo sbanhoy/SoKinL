@@ -27,7 +27,8 @@ def transcribe(a):
         for w in (s.words or []):
             t = w.word.strip()
             if t: words.append({'text': t, 'start_ms': max(0, int(w.start * 1000) + off), 'end_ms': int(w.end * 1000) + off})
-    json.dump({'provider': 'faster-whisper/' + a.model, 'language': info.language, 'words': words}, open(a.out, 'w'), ensure_ascii=False, indent=1)
+    if not words: raise SystemExit('máy nghe (tinyasr) không ra lời trên nhạc hát: cần file lời có giờ (.lrc), không dựng tiếp')
+    json.dump({'provider': 'tinyasr', 'language': info.language, 'words': words}, open(a.out, 'w'), ensure_ascii=False, indent=1)
     open(a.out.replace('.words.json', '.txt'), 'w').write(' '.join(w['text'] for w in words) + '\n')
     print(f'{len(words)} chữ · ngôn ngữ {info.language} → {a.out}')
 

@@ -14,6 +14,7 @@ bash $S/scripts/chay.sh $J tieng video/<hình đã khoá>.mp4 v1 <nhạc.mp3> <b
 - Mã cảnh riêng của job đặt ở `J/remotion/src/index.ts` thì `dung.sh` tự dùng; tệp có JSX phải là `.tsx`.
 - Bảng cue là riêng từng video (tệp `.py` gồm các dòng `add(...)`, mẫu `work/2026-12-30-minimal-chay-vps/work/p4/cues.py`); thiếu thì `chay.sh` dừng, không dùng nhầm bảng của lượt 2.
 - Soi nhanh khung tĩnh: `remotion/khung.mjs`. Ca thử bộ kiểm chữ: `python checks/test_check_mth_chu.py`.
+- Chữ hiện ≥ 1 giây (L9): `python checks/check-chu-1s.py J/remotion/src/plan.json`; ca thử `checks/test_check_chu_1s.py`.
 
 Phần dưới là ghi chép 30/11 (PC/Mac), giữ để tra ý nghĩa từng bước.
 
@@ -63,7 +64,7 @@ Thư mục việc cần: `raw\raw_clip.mp4` (+ `work\`, `qc\` tự tạo). Hằn
 1. `p4a_voice.py` → `work\audio\voice.wav`, `work\p4\voice_do.json`
 2. `p4_sfx.py` → `work\audio\src\sfx_*.wav`, `work\p4\sfx_do.json`
 3. `p4c_cues.py [--music audio/src/music_XX.mp3] [--bo row:event,..] [--out <file thử>]` → `work\sfx_cues.json`
-4. `p4d_master.py --music audio/src/music_05_beauty_flow.mp3 --locked video/visual_render_1080p.v6.mp4 --out v2 [--rel 18 --lvl 3 --start s --sfx dB]` → `output\final_master_1080x1920.vN.mp4`, `work\p4\master_vN.json` (~vài phút; `--rel` = giọng − nhạc dB, mặc định 18; cờ khác: `--thu`, `--giu-cues`, `--outdir`; `--nhac` là cờ cũ, mặc định 0)
+4. `p4d_master.py --music audio/src/music_05_beauty_flow.mp3 --locked video/visual_render_1080p.v6.mp4 --out v2 [--rel 16.4 --lvl 3 --start s --sfx dB]` → `output\final_master_1080x1920.vN.mp4`, `work\p4\master_vN.json` (~vài phút; `--rel` = giọng − nhạc dB, mặc định 18; cờ khác: `--thu`, `--giu-cues`, `--outdir`; `--nhac` là cờ cũ, mặc định 0)
 **P5** — soạn `RESULT.md` trong việc rồi chạy `check-mth-p5.py`.
 
 ## Đã sửa so với bản lượt 2

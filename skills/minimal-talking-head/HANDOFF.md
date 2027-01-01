@@ -3,6 +3,11 @@
 Cắt gọn 18/12/2026 (anh Long gật): chỉ giữ trạng thái + bẫy hay dính. Lịch sử đủ (29/11 → 17/12, 30 KB, nguyên văn): `tham-khao/handoff-lich-su-den-1712.md` (mục 5 «Bẫy đã gặp» 24 bẫy, mục 3 lệnh bộ kiểm, mục 6 file nằm đâu).
 `S` = `skills/minimal-talking-head` · `J` = thư mục việc của video.
 
+## Cập nhật 01/01/2027: video nghiệm thu đầu tiên trên VPS, anh chốt ver3e
+- Clip @trywithjanu 59 s (chỉ thử nội bộ, không đăng): `work/2026-12-31-minimal-nghiem-thu/`. Tiếng P4 8/8, đồng bộ 3/4 (chỉ đo được 41/53 s), hình P3 22/32: trượt chủ yếu do làm theo L9 và L10.
+- Rút ra L9–L13 (`skill_knowledge/nhan-xet-tham-my-anh-long.md`), bộ kiểm mới `checks/check-chu-1s.py`, mức nhạc 16,4 dB. Ngưỡng bộ kiểm cũ giữ nguyên.
+- Chờ anh quyết: có đổi ngưỡng P3 cho kiểu video vẽ nhiều hay không (Q14, Q16, Q19).
+
 ## Cập nhật 30/12/2026: chạy được trên VPS
 - **Bylucus đủ 7/7 style** trong `remotion/src/bylucus/` (nối 01, 03, 05, 06, 07 từ bản chốt 22/12). Bảng gọi: `skill_knowledge/hieu-ung/kit-bylucus.md` mục 7.
 - **Script không còn gắn đường Mac/PC:** `scripts/chay.sh`, `render/dung.sh` mới; `job_env.sh`, `stills.sh`, `build_plan_json.py`, `export-manifest.mjs` đã sửa. Bản cũ: `_lich-su/render-truoc-vps-3012/`. Cổng D1 vẫn chặn.
@@ -22,7 +27,7 @@ Cắt gọn 18/12/2026 (anh Long gật): chỉ giữ trạng thái + bẫy hay d
 - Phần 18/12 đã commit `adaeb2f` (19/12) ở `~/kho-mac`. Bản đang chạy ở `~/sokinl-ws/skills/` không được git theo dõi: sửa xong chép sang `~/kho-mac/skills/` rồi commit ở đó.
 
 ## Còn mở
-1. **Video nghiệm thu trọn quy trình mới (5 skill con, D1→D6)**: chưa có. Cần anh chọn clip và chốt D1.
+1. Video nghiệm thu trọn quy trình: **xong 01/01/2027** (Janu ver3e).
 2. **Nhạc:** chưa tự sinh. Có 10 bài sẵn (`$MTH_MUSIC_DIR`) và kho CC0 (`tools/music-pick.sh`). ACE-Step chưa cài trên VPS (cần ≥ 12 GB trống, máy 2 nhân); Flow tốn credit, phải có anh duyệt.
 3. Anh nhận xét bản thử `vid1214-skillcon` (bản mới nhất v4, 18/12).
 4. Content ID nhạc «02 Long Bed» chưa kiểm, bắt buộc trước khi đăng.

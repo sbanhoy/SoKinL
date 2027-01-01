@@ -32,7 +32,7 @@ Tham khảo (mở khi cần): `S/tham-khao/ai-lam-buoc-nao.md` (model nào làm 
 |---|---|
 | `S/skill_knowledge/Rule Book - bo sung luot1.md` | 24 luật sau lượt 1 (nền theo từng clip tác giả, kem/vàng, hơi thở, nhạc 18 dB, B-roll…). |
 | `S/skill_knowledge/Rule Book - bo sung luot2.md` | 25 luật sau lượt 2 + lời anh 30/11 + lần DSH thử (**preset chữ v2**, B-roll = người làm đúng việc, footage điện thoại, cắt tiếng tự động, LookProvider, V05 thắng F09). |
-| `S/skill_knowledge/nhan-xet-tham-my-anh-long.md` | **Đọc trước khi viết lời, chọn nhạc, vẽ B-roll, lấy màu.** 10 nhận xét thẩm mỹ anh Long 06–08/12 (skill gu đã bỏ 09/12, luật thẩm mỹ nằm ở đây): bảng đối chiếu + 5 luật mới L1–L5 có phép thử (B-roll viết riêng, văn nói đủ chủ vị, nhạc ACE-Step, chuẩn Arthur Brooks, mã màu theo nhãn in). |
+| `S/skill_knowledge/nhan-xet-tham-my-anh-long.md` | **Đọc trước khi viết lời, chọn nhạc, vẽ B-roll, lấy màu.** 10 nhận xét thẩm mỹ anh Long 06–08/12 (skill gu đã bỏ 09/12, luật thẩm mỹ nằm ở đây): bảng đối chiếu + luật L1–L13 có phép thử; **L9–L13 (01/01/2027) từ video Janu anh chốt** (B-roll viết riêng, văn nói đủ chủ vị, nhạc ACE-Step, chuẩn Arthur Brooks, mã màu theo nhãn in). |
 | `S/skill_knowledge/kallaway/` | Kịch bản (trước khi quay, mọi nhánh): `BANG-KIEM-KICH-BAN.md` 19 mục có/không rút từ `CONG-THUC-KALLAWAY.md` (20 reel Kallaway; học công thức, không bắt chước từng li; anh duyệt 05/12/2026). Là gợi ý chấm kịch bản, không phải cổng bộ kiểm. |
 | `S/scripts/README.md` | Lệnh chạy từng bước P1–P4 (`MTH_JOB`), file riêng mỗi video phải tạo. |
 | `S/HANDOFF.md` | Trạng thái hiện tại + bẫy hay dính (~3 KB); lịch sử đủ ở `S/tham-khao/handoff-lich-su-den-1712.md`. |
@@ -42,7 +42,8 @@ Tham khảo (mở khi cần): `S/tham-khao/ai-lam-buoc-nao.md` (model nào làm 
 
 ## 1. Luật của xưởng (đứng trên mọi thông số)
 1. **Không tự đăng, không gửi ai.** Sản phẩm cuối là MP4 + báo cáo; anh xem, nghe, rồi tự đăng.
-2. **Tiếng (anh nghe và duyệt 26/11):** không tăng tốc giọng; **giữ hơi thở** trong khoảng nghỉ; **nhạc ~18 dB dưới giọng, đều**; SFX nghe được trên loa điện thoại; **SFX theo nghĩa từng cảnh, không bộ mặc định: luật L6 ở `skill_knowledge/nhan-xet-tham-my-anh-long.md`** (anh 15/12).
+2. **Tiếng (anh nghe và duyệt 26/11):** không tăng tốc giọng; **giữ hơi thở** trong khoảng nghỉ; **nhạc 16,4 dB dưới giọng, đều** (anh 01/01/2027 tăng 20 % so với mức 18 dB cũ, L13); SFX nghe được trên loa điện thoại; **SFX theo nghĩa từng cảnh, không bộ mặc định: luật L6 ở `skill_knowledge/nhan-xet-tham-my-anh-long.md`** (anh 15/12); **tiếng chỉ kêu trong đúng khung B-roll** (L12).
+   **Hình (anh 01/01/2027, L9–L11 cùng file):** mỗi chữ hiện ≥ 1 giây (`checks/check-chu-1s.py`); B-roll ưu tiên vẽ một nhân vật xuyên suốt, không dùng clip người sai nét mặt; thử kể lại khi tắt tiếng, bỏ chữ, đạt rồi mới dựng cả video.
 3. **Một miền ngôn ngữ mỗi video**; chữ trên màn hình theo đúng từ anh nói.
 4. **Asset chỉ lấy nguồn license rõ**; mỗi asset 1 dòng `J/SOURCES.md` (file · URL · license · tác giả · ngày). Content ID nhạc phải kiểm trước khi đăng.
 5. Logo/ảnh chụp thật của sản phẩm đang nói tới: được dùng (nguyên bản, ghi ngày chụp). **Không dựng giả giao diện app/ngân hàng thật.** Số trên hình phải là số anh nói (ghi "ví dụ minh hoạ" khi là ví dụ).

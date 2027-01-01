@@ -30,7 +30,7 @@ Nguồn: lượt 1 (clip podcast Modern Wisdom/Huberman), v1 → v6, anh nghiệ
 17. **Không tăng tốc giọng.** Nghỉ cuối câu 450–600 ms, nghỉ lớn (S) 600–800 ms, giữa vế 250–350 ms (`luot1\work\p1\nhip_v5.json`).
 18. **Giữ hơi thở thật** trong khoảng nghỉ; khoảng nghỉ im tuyệt đối nghe giả ("mất đi hơi thở người nói"). Thiếu thì chèn hơi thở thật của chính người nói (`pipeline\p1h_hoitho.py`), ~28 dB dưới giọng.
 19. Cắt theo mốc whisper dễ mất đuôi từ → đo biên bằng phổ (`WORD_FIX`).
-20. **Nhạc ~18 dB dưới giọng** (trung vị 400 ms), **đều**, không né theo từng từ ("nhạc quá nhỏ" khi chênh 30 dB).
+20. **Nhạc ~18 dB dưới giọng** (trung vị 400 ms), **đều**, không né theo từng từ ("nhạc quá nhỏ" khi chênh 30 dB). **Từ 01/01/2027 mức là 16,4 dB (L13, `nhan-xet-tham-my-anh-long.md`).**
 21. **SFX** đỉnh đúng bảng SKILL P4.3 (−9…−19 dBFS), áp mức một lần, có thân 200–4000 Hz (loa điện thoại); 15–18 cú / 60 s.
 22. Content ID nhạc phải kiểm trước khi đăng ra ngoài.
 

@@ -5,10 +5,11 @@
 #   bash scripts/chay.sh <job> kiem-cat <lượt> bộ kiểm P1: moc-chu, nghe-nhip, sync, p1
 #   bash scripts/chay.sh <job> chinh-nhip <lượt>  lặp p1i → p1d → p1f → nghe-nhip trên tiếng tới khi đạt, rồi p1e một lần; chạy khi kiem-cat trượt N1/N4/N6
 #   bash scripts/chay.sh <job> tieng <hình.mp4 tính từ job> <nhãn> <nhạc.mp3> <bảng cue .py> [giây bắt đầu nhạc]
+#        nhạc dưới giọng 16,4 dB (anh 01/01/2027); đổi riêng một video: MTH_NHAC_REL=<dB>
 #        p4a → p4_sfx → cue → p4d → check-p4. Bảng cue là RIÊNG từng video: các dòng add("08","vat-bat",say("08","tin"),"lý do")
 # Log từng bước ở <job>/logs/. Bước nào lỗi thì dừng ngay, in đuôi log.
 set -u
-[ $# -ge 2 ] || { sed -n 2,11p "$0"; exit 2; }
+[ $# -ge 2 ] || { sed -n 2,10p "$0"; exit 2; }
 J="$(cd "$1" 2>/dev/null && pwd -P)" || { echo "LỖI: không có job $1" >&2; exit 2; }
 BUOC="$2"; shift 2
 P="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"; C="$(cd "$P/../checks" && pwd -P)"
@@ -45,7 +46,7 @@ case "$BUOC" in
         [ -f "$Q" ] || Q="$J/$Q"; [ -f "$Q" ] || { echo "LỖI: không có bảng cue $4" >&2; exit 2; }; export MTH_CUES="$Q"
         [ -f "$M" ] || M="$MTH_MUSIC_DIR/$M"; [ -f "$M" ] || { echo "LỖI: không có nhạc $3" >&2; exit 2; }
         cp -n "$M" "$J/work/audio/src/" 2>/dev/null; m="audio/src/$(basename "$M")"
-        b p4a "$P/p4a_voice.py"; b p4_sfx "$P/p4_sfx.py"; b p4c "$P/p4c_cues.py" --music "$m"; b p4d "$P/p4d_master.py" --music "$m" --locked "$H" --out "$N" ${BD:+--start "$BD"}
+        b p4a "$P/p4a_voice.py"; b p4_sfx "$P/p4_sfx.py"; b p4c "$P/p4c_cues.py" --music "$m"; b p4d "$P/p4d_master.py" --music "$m" --locked "$H" --out "$N" --rel "${MTH_NHAC_REL:-16.4}" ${BD:+--start "$BD"}
         k check_p4 "$C/check-mth-p4.py" --job "$J" --master "$J/output/final_master_1080x1920.$N.mp4" --locked "$J/$H" --nhac 18 --sfx-nghe;;
   *) echo "LỖI: không có bước $BUOC" >&2; exit 2;;
 esac

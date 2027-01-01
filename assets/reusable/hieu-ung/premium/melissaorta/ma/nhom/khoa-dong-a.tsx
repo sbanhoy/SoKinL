@@ -6,11 +6,12 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop } from "../ChuMo";
 import { type RaRieng, type TrangThai, type Vao, VAO } from "../dong";
-import { type Bong, type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, ngang } from "../xep";
+import { type Bong, type HangXep, type Mieng, chu, doc, ngang } from "../xep";
 import { type Cum, beNgang, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { khepDan } from "../khep-dan";
 import { soDonVi } from "../so-don-vi";
+import { nheDam } from "../nhe-dam";
 import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
 
 /* ---------- vai chữ thêm (phong.ts chưa có; tên kda để không đụng nhóm khác) ---------- */
@@ -43,82 +44,8 @@ const treOf = (m: Mieng) => (m as MiengTre).tre ?? 0;
 
 // ───────── 2. number-with-raised-light-unit: đo lại 31/12, mã ở ../so-don-vi.ts ─────────
 
-// ───────── 3. light-lead-in-then-bold-lockup (114 «oh yeah / that's right») ─────────
-// Đo trước khi viết (ảnh gốc 114 giua/net): 2 dòng; dòng mảnh Inter Tight 350 cỡ 210 trắng (x-height ~115),
-// dòng đậm Inter Tight 800 nghiêng cỡ 185 vàng #FFEB55→#F9CF45 (x-height ~98); khe chân gốc 115 px (0,66 em),
-// chồng nét 17 px; dòng mảnh trồi D 108/142 trong 36 khung (mờ 0,4→1, sóng 26-46 px), dòng vàng vào 12 khung,
-// trễ 6 khung (D 170/125, nhoè 40/15); dòng mảnh co 0,70 trong 5 khung có nhoè; ra cắt cứng (gốc bị tay che ống kính).
-// Dòng mảnh trắng trồi chậm (36 khung), rồi co còn 0.70 khi dòng đậm nghiêng vàng vào; ra cắt cứng.
-const BOLD_AT = 40; // khung 30 hình/giây kể từ bd: lúc dòng vàng vào
+// ───────── 3. light-lead-in-then-bold-lockup: đo lại 01/01, mã ở ../nhe-dam.ts ─────────
 const VANG_LUA = "linear-gradient(92deg,#FFEB55 0%,#FFE551 32%,#F9CF45 62%,#F8D24A 80%,#FFEB55 100%)";
-const VAO_NHE = (tre: number, i: number): Vao => ({
-  ...VAO.hien,
-  tuDo: (k) => {
-    const D = i === 0 ? 123 : i === 1 ? 162 : 135;
-    const duc = Math.min(1, 0.15 + 0.85 * Math.min(1, k / 27)); // trắng lên rất chậm
-    const k0 = BOLD_AT - tre;
-    let tiLe = 1;
-    let nhoe = 0;
-    if (k >= k0) {
-      const u = Math.min(1, (k - k0) / 7);
-      tiLe = 1 - 0.3 * (1 - (1 - u) ** 2);
-      nhoe = 4.5 * Math.sin(Math.PI * u);
-    }
-    return { y: D * Math.pow(0.92, k), duc, tiLe, nhoeX: nhoe };
-  },
-});
-const VAO_VANG = (D: number, nhoe0: number): Vao => ({
-  ...VAO.hien,
-  tuDo: (k) => ({
-    // từ góc dưới trái, to và nhoè đều, thu nhỏ dần
-    x: -0.35 * D * Math.pow(0.78, k),
-    y: 0.6 * D * Math.pow(0.78, k),
-    co: 1 + 0.22 * Math.pow(0.74, k),
-    duc: Math.min(1, 0.3 + (0.7 * k) / 4),
-    nhoeX: Math.max(0, 0.35 * nhoe0 * (1 - k / 6)),
-    nhoeY: Math.max(0, 0.35 * nhoe0 * (1 - k / 6)),
-  }),
-});
-const dungNhe: KieuMo["dung"] = (cau) => {
-  let wi = 0;
-  const hang = cau.map((d, li): Nhom => {
-    const laVang = cau.length === 1 || li === cau.length - 1;
-    const words = tuTrong(loi(d));
-    const co = laVang ? 212 : 240;
-    const cac = words.map((t, j): Nhom => {
-      if (laVang) {
-        const tre = BOLD_AT + j * 6;
-        const vao = VAO_VANG(j === 0 ? 194 : 143, j === 0 ? 46 : 17);
-        return chu(t, v("kdaGrot8N"), co, vao, { ton: { ruot: VANG_LUA, chay: 1.1 }, soTu: 1, tre, bong: null, lop: 5 } as Partial<Mieng>);
-      }
-      const iNhe = wi;
-      wi++;
-      const tre = iNhe * 6;
-      return chu(t, v("kdaGrot3"), co, VAO_NHE(tre, iNhe), { ton: "trang", soTu: 1, tre, bong: null, lop: 1 } as Partial<Mieng>);
-    });
-    return ngang(cac, 0.14 * co);
-  });
-  const rong = Math.max(...hang.map(beNgangNhom));
-  const hs: HangXep[] = hang.map((n, li): HangXep => {
-    const giua = (rong - beNgangNhom(n)) / 2;
-    const laVang = cau.length === 1 || li === cau.length - 1;
-    return {
-      n, lui: giua + (laVang ? 6 : 0), khe: 5, de: laVang ? 25 : 0, cat: laVang ? 6 : undefined, // khác màu: đuôi g, y của dòng mảnh chui sau dòng vàng như «yeah» ở gốc
-      buoc: laVang ? 115 : undefined,
-      nguong: 125,
-      cacLui: [0, -18, 18, -37, 37].map((dx) => giua + (laVang ? 6 : 0) + dx),
-    };
-  });
-  return doc(hs);
-};
-const lightLead: KieuMo = {
-  nguon: "114 «oh yeah / that's right», bản tiếng Việt",
-  dung: dungNhe,
-  nhip: (_i, m) => treOf(m),
-  ra: "cat",
-  raLech: () => 0,
-  bong: [0, 0, 0, 0],
-};
 
 // Cụm nhấn đứng TRƯỚC câu mảnh (114 «This is / a Listing / Video?», 27/12): trắng 500 · vàng nghiêng đậm · trắng nghiêng đậm; bật vào gần như ngay, ra bị giật vọt lên thành vệt dọc.
 const VAO_BAT: Vao = { ...VAO.hien, tuDo: () => ({}) }; // cả dòng bật ra trong một khung, đặc ngay
@@ -141,7 +68,7 @@ export const KIEU: Record<string, KieuMo> = {
   "bold-hook-before-light-line": nhanDau,
   "loose-to-tight-type-mix": khepDan,
   "number-with-raised-light-unit": soDonVi,
-  "light-lead-in-then-bold-lockup": lightLead,
+  "light-lead-in-then-bold-lockup": nheDam,
 };
 themKieu(KIEU);
 

@@ -3,7 +3,7 @@ import type { Vao } from "./dong";
 import { type CachKhoa, type Cot, beNgang, chongCot, doiCot, khoaHang, tuTrong } from "./khoa";
 import { type TenVai, VAI, type Vai, doChu } from "./phong";
 
-export type Ton = "trang" | "den" | "bac" | "bacNgang" | "sang" | "vang" | { mau: string } | { dao: string } | Neon | /** ruột chữ là ảnh hoặc chuyển sắc CSS, gắn theo chữ */ { ruot: string; /** dải màu chạy qua chữ: % mỗi khung */ chay?: number; /** cỡ ảnh ruột khi không dùng cover */ phu?: string };
+export type Ton = "trang" | "den" | "bac" | "bacNgang" | "sang" | "vang" | { mau: string } | { dao: string } | Neon | /** ruột chữ là ảnh hoặc chuyển sắc CSS, gắn theo chữ */ { ruot: string; /** dải màu chạy qua chữ: % mỗi khung */ chay?: number; /** cỡ ảnh ruột khi không dùng cover */ phu?: string; /** ruột đổi theo khung (k từ lúc mảnh vào), thay cho `ruot` */ doi?: (k: number) => string };
 /** Biển đèn: mặt chữ chuyển sắc dọc `day` -> `sang` -> `day`, quầng màu sẫm hơn. */
 export type Neon = { day: string; sang: string; quang: string };
 export type Bong = [dx: number, dy: number, nhoe: number, dam: number];

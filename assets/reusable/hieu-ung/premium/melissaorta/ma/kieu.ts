@@ -26,7 +26,7 @@ export type KieuMo = {
   /** luôn chỉ còn hai dòng, dòng mới đẩy khối cuộn lên */
   cuon?: boolean;
   /** chuyển động của CẢ khối quanh tâm khối (đu đưa, co theo máy lùi); k = khung 30 hình/giây từ bd, het = khung bắt đầu ra */
-  khoi?: (k: number, het?: number) => { x?: number; y?: number; tiLe?: number; xoay?: number };
+  khoi?: (k: number, het?: number, /** cuoi = khung từ đầu dòng cuối vào (tính từ bd); toiDa = phóng các dòng trên tới mấy lần thì chưa ra khỏi khung hình; k = cỡ khối so cỡ gốc */ o?: { cuoi: number; toiDa: number; k: number }) => { x?: number; y?: number; tiLe?: number; xoay?: number };
   /** cả câu vào một phát (moc bằng nhau) thì giữ đúng giờ vào từng mảnh của `nhip`, vì cú lắc cả khối chạy theo cùng đồng hồ (116) */ nhipGoc?: boolean;
   /** nhoè (sigma) trên mỗi px mảnh chữ đi được trong một khung 30 hình/giây do đường `khoi` (116) */ nhoeKhoi?: number;
   /** góc lắc riêng từng từ, độ, quanh tâm khối; k = khung từ lúc từ đó vào, cuoi = từ ở dòng cuối */

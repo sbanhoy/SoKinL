@@ -2,13 +2,20 @@
 
 Câu mảnh nổi lên rất chậm, rồi co lại nhường chỗ cho câu đậm nghiêng vàng.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo từng khung 01/01/2027, anh Long duyệt 01/01
 
 ## Tiếng
 
 **C Hơi thở + A Gió sáng, bật gấp (Breath Whoosh + Bright Whoosh)** · kêu: hơi thở ở câu mảnh; gió ở câu đậm · vì sao: mảnh dẫn, đậm chốt. Mốc máy: `C@mo+2:1 A@hien+3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo đã dựng (mã: `nhe-dam.ts`)
+
+- Font: dòng mảnh Inter 350 cỡ 151; dòng vàng Khối Cao 750 nghiêng (`assets/reusable/fonts/khoi-cao`: chữ t cao bằng h, dấu nháy tròn) cỡ 176; chân hai dòng cách 114,5 px.
+- Chuyển động: dòng mảnh to 1,44 lần, trồi rất chậm; từ vàng đầu vào thì CẢ KHỐI co về 1 trong 11 khung, từ vàng trồi nhanh có nhoè. Cú co bám giờ vào của từ vàng đầu (`khoi` nhận `cuoi`), nên trong video thật dòng vàng hiện đúng lúc nói, không khai vào `mot-phat.json`.
+- Màu: chuyển sắc vàng của cả hàng, 16 ô đo từ gốc, trôi nhẹ theo giờ.
+- Bản chữ Anh lệch gốc trung bình 0,3-0,8 px. Câu Việt đã duyệt: «xem nhà / thích ngay». Dòng mảnh luôn nằm sau dòng vàng; có dấu nặng thì hàng vàng lùi xuống cho thấy dấu.
+
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Dòng mảnh 300-400 trắng cao nét lên 157 px, hai từ trồi 108 và 142 px trong 36 khung, mờ 0.4 lên 1. Khi từ đậm vào: dòng mảnh scale còn 0.70 trong khoảng 5 khung với nhoè toả. Từ đậm 800 nghiêng 12 độ, vàng #FFEB55 tới #F9CF45, cao nét lên 132 px, vào 12 khung, trễ 6 khung, đè dòng mảnh 17 px. Ra bằng vật che ống kính rồi cắt.
 

@@ -28,6 +28,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiTron", "KhoiTronVN-255.ttf", { weight: "255" }], ["MoKhoiTron", "KhoiTronVN-620.ttf", { weight: "620" }], ["MoKhoiTron", "KhoiTronVN-830.ttf", { weight: "830" }], // 079: thân Lexend, f r w e t vẽ lại theo khung gốc (assets/reusable/fonts/khoi-tron)
   ["MoKhoiPhang", "KhoiPhangVN-330.ttf", { weight: "330" }], ["MoKhoiPhang", "KhoiPhangVN-395.ttf", { weight: "395" }], // 082 «I», «that»: Roboto Flex, chữ a có đuôi, chữ t cao (assets/reusable/fonts/khoi-phang)
   ["MoKhoiVuong", "KhoiVuongVN-445.ttf", { weight: "445" }], ["MoKhoiVuong", "KhoiVuongVN-650.ttf", { weight: "650" }], ["MoKhoiVuong", "KhoiVuongVN-786.ttf", { weight: "786" }], // 081: Inter Tight, chấm i và dấu nặng vuông (assets/reusable/fonts/khoi-vuong)
+  ["MoKhoiCao", "KhoiCaoVN-750.ttf", { weight: "750", style: "italic" }], // 114: Inter Tight nghiêng, chữ t cao bằng h, dấu nháy tròn (assets/reusable/fonts/khoi-cao)
   ["MoKhoiBac", "KhoiBacVN-VF.ttf", { weight: "100 900" }], // 030: Inter, chữ l có đuôi cong (assets/reusable/fonts/khoi-bac)
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)

@@ -163,6 +163,7 @@ export type ChuMoProps = Partial<TuyChon> & {
   chop?: boolean;
 };
 
+const LE_KHUNG = 40; // px: lề khung hình dọc khi cả khối phóng to
 const CO_NHO = 30; // px: dưới cỡ này trên điện thoại không đọc nổi
 export const xepKhoi = (kieu: string, cau: string, rong: number, cao: number, o: TuyChon): { K: KieuMo; khoi: Khoi; soTu: number } => {
   const K = KIEU_MO[kieu];
@@ -209,7 +210,9 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const may = bam?.(khung);
   const xuoi = bam && m60 ? ((bam(khung + 0.5).y ?? 0) - (bam(khung - 0.5).y ?? 0)) * m60 : 0; // px mỗi khung 60 hình/giây, dương = cảnh đang đi xuống
   const [mx, my] = may?.quanh ? may.quanh.map((q, j) => ((may.tiLe ?? 1) - 1) * (tam[j] - q)) : [0, 0]; // phóng quanh điểm khác tâm khối = phóng quanh tâm rồi dời
-  const lac = k >= khoiTre ? K.khoi?.(k - khoiTre, ktK === undefined ? undefined : ktK - khoiTre) : undefined;
+  const hangCuoi = Math.max(...khoi.mieng.map((m) => m.hang));
+  const oKhoi = K.khoi ? { cuoi: Math.min(...giay.filter((_, i) => khoi.mieng[i].hang === hangCuoi)) - khoiTre, k: khoi.k, toiDa: Math.min(4, ...khoi.mieng.filter((m) => m.hang < hangCuoi).map((m) => { const [a, b] = [gx + m.x, gx + m.x + doChu(m.s, m.vai, m.co).rong]; return Math.min(a < tam[0] ? (tam[0] - LE_KHUNG) / (tam[0] - a) : 4, b > tam[0] ? (1080 - LE_KHUNG - tam[0]) / (b - tam[0]) : 4); })) } : undefined;
+  const lac = k >= khoiTre ? K.khoi?.(k - khoiTre, ktK === undefined ? undefined : ktK - khoiTre, oKhoi) : undefined;
   const w = khoiTre > 0 ? Math.min(1, (k - khoiTre) / 3) : 1; // chữ trước đang đứng yên: vào cú lắc êm trong 3 khung, không giật
   const rieng = lac && w < 1 ? { x: (lac.x ?? 0) * w, y: (lac.y ?? 0) * w, xoay: (lac.xoay ?? 0) * w, tiLe: 1 + ((lac.tiLe ?? 1) - 1) * w } : lac;
   const ca = may ? { ...rieng, tiLe: (rieng?.tiLe ?? 1) * (may.tiLe ?? 1), x: (rieng?.x ?? 0) + mx + (may.x ?? 0), y: (rieng?.y ?? 0) + my + (may.y ?? 0) } : rieng;
@@ -217,11 +220,10 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const nhoeKhoi = (m: Mieng): [number, number] => {
     if (!K.nhoeKhoi || !K.khoi || !lac || w < 1) return [0, 0];
     const cx = gx + m.x + doChu(m.s, m.vai, m.co).rong / 2 - tam[0]; const cy = hy + m.y - 0.35 * m.co - tam[1];
-    const cho = (t: number) => { const c = K.khoi?.(Math.max(0, t), ktK) ?? {}; const g = ((c.xoay ?? 0) * Math.PI) / 180; const T = c.tiLe ?? 1; return [(c.x ?? 0) + T * (cx * Math.cos(g) - cy * Math.sin(g)), (c.y ?? 0) + T * (cx * Math.sin(g) + cy * Math.cos(g))]; };
+    const cho = (t: number) => { const c = K.khoi?.(Math.max(0, t), ktK, oKhoi) ?? {}; const g = ((c.xoay ?? 0) * Math.PI) / 180; const T = c.tiLe ?? 1; return [(c.x ?? 0) + T * (cx * Math.cos(g) - cy * Math.sin(g)), (c.y ?? 0) + T * (cx * Math.sin(g) + cy * Math.cos(g))]; };
     const [a, b] = [cho(k - khoiTre - 0.5), cho(k - khoiTre + 0.5)]; const T = lac.tiLe ?? 1;
     return [(K.nhoeKhoi * Math.abs(b[0] - a[0])) / T, (K.nhoeKhoi * Math.abs(b[1] - a[1])) / T];
   };
-  const hangCuoi = Math.max(...khoi.mieng.map((m) => m.hang));
   const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
   return (
     <>
@@ -247,7 +249,8 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
           return banHut(g, K.hut).map(([t, d], j) => <VeMieng key={`${i}-${j}`} m={m} s={{ ...s, tiLe: t }} bong={null} x={gx + m.x} y={hy + m.y} cuonY={0} duc={d} tam={ve} mat={mat} ca={caHut} />);
         }
         const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
-        return <VeMieng key={i} m={m} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca} />;
+        const mVe = typeof m.ton === "object" && "ruot" in m.ton && m.ton.doi ? { ...m, ton: { ...m.ton, ruot: m.ton.doi(k - giay[i]) } } : m;
+        return <VeMieng key={i} m={mVe} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca} />;
       })}
       {K.tia ? khoi.mieng.map((m, i) => {
         if (!m.phat) return null;

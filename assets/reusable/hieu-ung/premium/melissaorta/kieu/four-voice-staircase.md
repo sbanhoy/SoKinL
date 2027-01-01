@@ -50,8 +50,8 @@ Luật chung: `../QUY-TAC-CHU.md`.
 
 ## Đo lại 31/12/2026 (thắng các dòng «tại chỗ» ở trên; anh Long duyệt 01/01/2027)
 - Vào: mỗi từ mờ dần VÀ trôi lên rồi hãm dài khoảng 20 khung (30 hình/giây): 6 / 24,5 / 28,5 / 35 / 42 / 50 px theo thứ tự từ. Nhịp vào: khung 0, 3, 8, 13, 20, 23. Ra: mờ lần lượt trong 8 khung, chữ trôi theo máy, không phóng.
-- Màu: «show» đốm cam nửa phải đứng yên; «new», «listing» vào cam đặc rồi vàng lan dần, lúc ra cam phủ lại.
+- Màu: vàng cam lấy từ bảng đo thẳng trên gốc (`ma/loang-23.json`, `mau23.py`): 3 khung một tấm, trải theo bề ngang từ.
 - Font: Inter chữ l đuôi cong (`fonts/khoi-bac`), Inter Tight nghiêng cho «you», «my».
 - Câu Việt: hàng cuối không rộng quá «listing» (khoảng 7-8 chữ cái), từ thứ tư tránh dấu mũ cao. Chỉ từ nghiêng có đuôi (y) mới chui dưới hàng sau.
-- Hàng cuối có dấu: mã tự nâng từ màu ở hàng trên lên ngang từ trước, dời hàng cuối tới 0,36 cỡ chữ cho dấu lọt vào chỗ hở, khe từ hẹp lại (anh Long 01/01: «mới này» phải sít). Chấm chữ «i» không tính là dấu.
-- Trong video thật: cả câu vào một phát (`xep/truoc.mjs`), đọc đủ sau 1 giây. Hàng có số không chui lên hàng trên; «Tầng», «Về», «Vũng» giãn chữ riêng cho rõ dấu.
+- Bản v3 (anh Long duyệt 01/01): chữ Anh khớp gốc 0,2-1,4 px rồi chỉ đổi chữ. Mã KHÔNG tự nâng từ, không dời ngang; dấu chạm thật mới đẩy hàng xuống. Muốn hàng cuối sít thì chọn từ không có dấu cao («to đẹp»). Chấm chữ «i» không tính là dấu.
+- Trong video thật: cả câu vào một phát (`xep/truoc.mjs`), đọc đủ sau 1 giây. Hàng có số không chui lên hàng trên.

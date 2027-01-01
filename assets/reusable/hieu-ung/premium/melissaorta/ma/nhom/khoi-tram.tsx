@@ -2,8 +2,9 @@
 //   Gọi qua ChuMo: rise-behind-head-stack, serif-sandwich-lock, serif-staircase-with-nested-words, pendulum-tilt-word
 //   Component:     BonGiong (four-voice-staircase), HaiTang (two-depth-sentence), KhoaPhong (world-anchored-behind-head)
 // Đảo màu nền: không bọc các component này trong thẻ có transform, opacity, filter, mask.
-import React, { useMemo } from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import BANG_LOANG from "../loang-23.json";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { type HopChu, VeLop, xepKhoi } from "../ChuMo";
 import { type TrangThai, type Vao, noiBang, trangThai, vaoKep, vaoKhoi } from "../dong";
 import { DAO, co_, loi, noRong } from "../do-nghe";
@@ -97,14 +98,12 @@ const serifSandwich: KieuMo = {
 
 // ───────── 3. four-voice-staircase (030 «and I'll / show you / my new / listing») ─────────
 // Đo từng khung 29,97 hình/giây 31/12 (23/do-0.json, do-1.json): mỗi từ mờ vào trong khi trôi LÊN rồi hãm rất dài; từ càng sau trôi càng xa. Ra: từng từ mờ tại chỗ theo thứ tự vào.
-const BG_MANH = themVai("bgManh", { ho: "MoKhoiBac", net: 300, gian: -0.071 });
-const BG_DAM = themVai("bgDam", { ho: "MoKhoiBac", net: 700, gian: -0.042, ep: 0.946 });
-const BG_NGHIENG = themVai("bgNghieng", { ho: "MoInterTight", net: 300, nghieng: true, gian: -0.052, ep: 1.05 });
-const BG_DAM_NGHIENG = themVai("bgDamNghieng", { ho: "MoInterTight", net: 700, nghieng: true, gian: -0.023, ep: 0.95 });
-const BG_DAM_SAU = themVai("bgDamSau", { ho: "MoKhoiBac", net: 750, gian: -0.062, gianTu: -0.045, ep: 0.97 });
+const BG_MANH = themVai("bgManh", { ho: "MoKhoiBac", net: 300, gian: -0.0665 });
+const BG_DAM = themVai("bgDam", { ho: "MoKhoiBac", net: 700, gian: -0.0267, ep: 0.934 });
+const BG_NGHIENG = themVai("bgNghieng", { ho: "MoInterTight", net: 300, nghieng: true, gian: -0.045, ep: 1.026 });
+const BG_DAM_NGHIENG = themVai("bgDamNghieng", { ho: "MoInterTight", net: 700, nghieng: true, gian: -0.0246, ep: 0.968 });
+const BG_DAM_SAU = themVai("bgDamSau", { ho: "MoKhoiBac", net: 750, gian: -0.0557, gianTu: -0.045, ep: 0.97 });
 const BG_MAU = themVai("bgMau", { ho: "MoKhoiBac", net: 350, gian: -0.03, ep: 1.012 });
-const BG_DAM_HOA = themVai("bgDamHoa", { ho: "MoKhoiBac", net: 750, gian: -0.02, ep: 0.97 }); // «Tầng»: dấu không dính vạch chữ hoa
-const BG_DAM_NGHIENG_HOA = themVai("bgDamNghiengHoa", { ho: "MoInterTight", net: 700, nghieng: true, gian: 0.02, ep: 0.95 });
 /** px còn cách chỗ đứng (đã trừ máy quay), từng từ theo thứ tự vào. */
 const LEN = [
   [6, 5, 4, 3, 3, 2.5, 2, 1.5, 1, 0.7, 0.4, 0.2, 0],
@@ -127,18 +126,41 @@ const BG_RA = [1, 0.88, 0.75, 0.62, 0.48, 0.34, 0.2, 0.08] as const;
 const BG_RA_LECH = [0, 1.3, 3, 4.2, 5.3, 5.6] as const;
 const BG_NHIP = [0, 3, 8, 13, 20, 23] as const;
 export const HAI_MAU: readonly [string, string] = ["#FBFF27", "#EE7A2C"];
-type Loang = "quaDuoi" | "traiVang" | "giuaVang";
-const mo0 = (hex: string) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",")},0)`;
-/** Đốm cam hình bầu trên nền vàng: tâm x, bán kính rx theo phần bề ngang chữ, tâm y theo em tính từ chân chữ lên. `ti` = bề ngang chữ / bề ngang thẻ (thẻ đệm 0,35em mỗi bên); Chrome không nhận bán kính elip trộn % với em nên phải tính sẵn ra %. */
-const dom = (cam: string, ti: number, x: number, y: number, rx: number, ry: number) => `radial-gradient(ellipse ${(100 * rx * ti).toFixed(2)}% ${ry.toFixed(3)}em at ${(50 + 100 * (x - 0.5) * ti).toFixed(2)}% ${(1.364 - y).toFixed(3)}em,${cam} 34%,${mo0(cam)} 100%)`;
-/** Màu loang, đọc từng ô màu của gốc: «show» đốm cam từ trên rơi vào nửa phải rồi nằm yên, lúc ra rơi tiếp xuống dưới; «new», «listing» vào còn cam đặc rồi vàng lan dần, lúc ra cam phủ lại. `r` = khung kể từ lúc cả khối bắt đầu ra. */
-const loang = ([vang, cam]: readonly [string, string], cach: Loang, ti: number, k: number, r = -1): Ton => {
-  const ra = Math.min(1, Math.max(0, r) / 6);
-  const no = (dau: number, het: number, tu: number, den: number) => { const t = Math.min(1, Math.max(0, (k - tu) / (den - tu))); return dau + (het - dau) * t * (2 - t); };
-  const nen = `linear-gradient(${vang},${vang})`;
-  if (cach === "quaDuoi") return { ruot: `${dom(cam, ti, 0.78, no(0.95, 0.44, 0, 7) - 0.85 * ra, 0.4, 0.46)},${nen}` };
-  if (cach === "traiVang") return { ruot: `${dom(cam, ti, 0.64, 0.52, no(1.7, 0.62, 1, 13) + 0.5 * ra, no(1.6, 0.6, 1, 13) + 0.5 * ra)},${nen}` };
-  return { ruot: `${dom(cam, ti, 0.06, 0.74, no(1.0, 0.2, 2, 14), no(1.5, 0.74, 2, 16) - 0.2 * ra)},${dom(cam, ti, 0.82, 0.66, no(1.3, 0.38, 2, 14) + 0.6 * ra, no(1.6, 0.7, 2, 18) + 0.5 * ra)},${nen}` };
+type Loang = "show" | "new" | "listing";
+const rgb = (hex: string, i = 0) => [0, 2, 4].map((j) => parseInt(hex.slice(6 * i + j, 6 * i + j + 2), 16));
+const tron2 = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
+const AR = 48, AC = 40;
+/** Ảnh BMP 24 bit viết thẳng ra chuỗi data:, không cần canvas. */
+const anhBmp = (w: number, h: number, mau: (x: number, y: number) => number[]) => {
+  const dong = Math.ceil((w * 3) / 4) * 4; const d = new Uint8Array(54 + dong * h); const v = new DataView(d.buffer);
+  d[0] = 66; d[1] = 77; v.setUint32(2, d.length, true); v.setUint32(10, 54, true); v.setUint32(14, 40, true); v.setInt32(18, w, true); v.setInt32(22, h, true); v.setUint16(26, 1, true); v.setUint16(28, 24, true);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, g, b] = mau(x, h - 1 - y); d.set([b, g, r].map(Math.round), 54 + y * dong + x * 3); }
+  return `data:image/bmp;base64,${btoa(Array.from(d, (c) => String.fromCharCode(c)).join(""))}`;
+};
+/** Giữ khung lại tới khi ảnh nền đã giải mã, không thì có khung chữ mất màu. */
+const ChoAnh: React.FC<{ uri: string }> = ({ uri }) => {
+  const [tay] = useState(() => delayRender("màu loang")); const xong = useRef(false);
+  useLayoutEffect(() => { let bo = false; const i = new Image(); i.src = uri; i.decode().catch(() => undefined).then(() => { if (!bo && !xong.current) { xong.current = true; continueRender(tay); } }); return () => { bo = true; }; }, [uri, tay]);
+  useEffect(() => () => { if (!xong.current) continueRender(tay); }, [tay]);
+  return null;
+};
+const VANG_GOC = 251, CAM_GOC = 126; // kênh lục của vàng và cam trong gốc
+/** Màu loang: bảng màu đo thẳng từ gốc (loang-23.json: 3 khung một tấm, 9 hàng x 18 cột trải theo bề ngang từ), nên màu chạy đúng như gốc với mọi chữ. `r` = khung kể từ lúc cả khối bắt đầu ra; `co`, `len`, `rong` để biết ô nào nằm đâu trong thẻ cao 2em đệm 0,35em. */
+const loang = (mau: readonly [string, string], cach: Loang, o: { rong: number; co: number; chan: number }, k: number, r = -1): Ton => {
+  const { nx, ny, cao } = BANG_LOANG; const { bang, ra } = BANG_LOANG.tu[cach];
+  const tam = (t: number) => { const q = Math.min(bang.length - 1, Math.max(0, t / BANG_LOANG.buoc)); const i = Math.floor(q); return { a: bang[i], b: bang[Math.min(bang.length - 1, i + 1)], w: q - i }; };
+  const o_ = (t: number, i: number) => { const { a, b, w } = tam(t); return tron2(rgb(a, i), rgb(b, i), w); };
+  const giu = Math.min(k, ra);
+  const mauO = (i: number) => (r < 0 ? o_(giu, i) : tron2(o_(Math.min(k - r, ra), i), o_(ra + r, i), Math.min(1, r / 4)));
+  const rieng = mau[0] === HAI_MAU[0] && mau[1] === HAI_MAU[1] ? null : mau.map((m) => rgb(m.slice(1)));
+  const luoi = Array.from({ length: ny }, (_, a) => Array.from({ length: nx }, (_, b) => { const c = mauO(a * nx + b); return rieng ? tron2(rieng[0], rieng[1], Math.min(1, Math.max(0, (VANG_GOC - c[1]) / (VANG_GOC - CAM_GOC)))) : c; }));
+  // một tấm ảnh nhỏ phóng mượt phủ cả thẻ; xếp nhiều dải CSS thì mép chữ bị răng cưa
+  const o1 = (px: number, py: number) => {
+    const u = Math.min(nx - 1, Math.max(0, ((((px + 0.5) / AR) * (o.rong + 0.7 * o.co) - 0.35 * o.co) / o.rong) * (nx - 1))); const b = Math.min(nx - 2, Math.floor(u));
+    const v = Math.min(ny - 1, Math.max(0, ((cao[0] - (o.chan / o.co - ((py + 0.5) / AC) * 2)) / (cao[0] - cao[1])) * (ny - 1))); const a = Math.min(ny - 2, Math.floor(v));
+    return tron2(tron2(luoi[a][b], luoi[a][b + 1], u - b), tron2(luoi[a + 1][b], luoi[a + 1][b + 1], u - b), v - a);
+  };
+  return { ruot: `url(${anhBmp(AR, AC, o1)})`, phu: "100% 100%" };
 };
 type MiengLoang = Mieng & { loang?: Loang };
 type Giong = "manh" | "dam" | "nghieng" | "damNghieng" | "manhMau";
@@ -156,42 +178,34 @@ const chiaGiong = (cau: Cum[][]): Array<Array<{ s: string; g: Giong }>> => {
 };
 /** px gốc nhân BL ra cỡ xếp; khối tự co cho vừa hộp. */
 const BL = 1.3;
-const BG_CO: Record<Giong, number> = { manh: 95.9 * BL, dam: 136.9 * BL, nghieng: 117.4 * BL, damNghieng: 114.8 * BL, manhMau: 117.7 * BL };
-const BG_LUI = [107.8, 0, 143.8, 200.1].map((x) => x * BL);
-const BG_BUOC = [0, 75.4, 72.9, 97].map((x) => x * BL);
+const BG_CO: Record<Giong, number> = { manh: 94.6 * BL, dam: 135.8 * BL, nghieng: 116.7 * BL, damNghieng: 114 * BL, manhMau: 117.7 * BL };
+const BG_LUI = [107.8, 0, 142.5, 198].map((x) => x * BL);
+const BG_BUOC = [0, 74.1, 74.6, 94.1].map((x) => x * BL);
 /** Từ nghiêng mở đầu bằng chữ có đuôi («you»): đuôi được chui dưới chữ trước và cài vào hàng sau; chữ khác («anh») thì phải hở, hai hàng cùng trắng chạm nhau là dính. */
 const DUOI_Y = /^[yỳýỷỹỵjf]/i;
-/** chữ hoa có vạch ngang đầu (T, V, Y) đứng trước nguyên âm mang dấu trên */
-const HOA_DAU = /(^|\s)[TVY]h?[aeouy][\u0300-\u0303\u0306\u0309\u0302]/;
-const LUI_CHOT = [-0.12, -0.08, -0.04, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36];
 const fourVoice: KieuMo = {
   nguon: "030 «and I'll / show you / my new / listing», bản êm",
   dung: (cau) => {
     let thu = -1; let dam = 0;
-    const d0 = chiaGiong(cau);
-    const coMau = (i: number) => d0[i].some((x) => x.g === "dam" || x.g === "manhMau"); const loiHang = (i: number) => d0[i].map((x) => x.s).join(" ");
-    /** hàng có dấu thật nằm ngay dưới hàng cùng loang vàng cam: dấu chạm chữ trên là nhập làm một */
-    const coDauChot = (i: number) => i >= 2 && i < d0.length && coMau(i) && coMau(i - 1) && /[\u0300-\u036f]/.test(loiHang(i).normalize("NFD"));
+    const d0 = chiaGiong(cau); const loiHang = (i: number) => d0[i].map((x) => x.s).join(" ");
     return doc(d0.map((d, i): HangXep => {
       const cac = d.map(({ s, g }, j): Nhom => {
         thu += 1;
         const vao = BG_VAO[Math.min(5, thu)]; const lop = 1 + thu;
         // từ đậm đầu là «show», các từ đậm sau là «listing» (nhỏ hơn 7%)
-        const cach: Loang = g === "manhMau" ? "traiVang" : dam === 0 ? "quaDuoi" : "giuaVang";
-        const co = BG_CO[g] * (g === "dam" && dam > 0 ? 0.9387 : 1);
+        const cach: Loang = g === "manhMau" ? "new" : dam === 0 ? "show" : "listing";
+        const co = BG_CO[g] * (g === "dam" && dam > 0 ? 0.9325 : 1);
         if (g === "dam") dam += 1;
-        const mau = g === "dam" || g === "manhMau" ? ({ ton: loang(HAI_MAU, cach, 1, 99), loang: cach } as Partial<MiengLoang>) : {};
-        const hoa = HOA_DAU.test(s.normalize("NFD"));
-        const vai = { manh: BG_MANH, dam: hoa ? BG_DAM_HOA : dam > 1 ? BG_DAM_SAU : BG_DAM, nghieng: BG_NGHIENG, damNghieng: hoa ? BG_DAM_NGHIENG_HOA : BG_DAM_NGHIENG, manhMau: BG_MAU }[g];
-        return doi(chu(s, vai, co, vao, { lop, ...mau }), 0, coDauChot(i + 1) ? -3 * Math.min(1, j) * BL : j * 16 * BL); // từ sau thấp hơn từ trước 15-18 px; hàng chốt dưới có dấu thì từ sau đứng ngang, nhường chỗ cho dấu
+        const mau = g === "dam" || g === "manhMau" ? ({ ton: loang(HAI_MAU, cach, { rong: 3 * co, co, chan: 1.364 * co }, 20), loang: cach } as Partial<MiengLoang>) : {};
+        const vai = { manh: BG_MANH, dam: dam > 1 ? BG_DAM_SAU : BG_DAM, nghieng: BG_NGHIENG, damNghieng: BG_DAM_NGHIENG, manhMau: BG_MAU }[g];
+        return doi(chu(s, vai, co, vao, { lop, ...mau }), 0, j * (g === "nghieng" ? 19.4 : 16.2) * BL); // từ sau thấp hơn từ trước 16-17 px
       });
       const to = Math.max(...cac.flatMap((n) => n.mieng.map((m) => m.co)));
       const lui = BG_LUI[i % 4];
-      const n = cac.reduce((a, c, j) => ngang([a, c], (d[j].g === "nghieng" ? (DUOI_Y.test(d[j].s) ? -7 : 12) : d[j].g === "manhMau" ? 35 : 14) * BL));
-      // hàng chốt có dấu thật (chấm «i» không tính): dời ngang tới 0,36 cỡ chữ cho dấu lọt vào chỗ hở của chữ trên, hai hàng mới khít (anh Long 01/01); hàng khác đứng yên vì bậc thang là chất của bộ này
-      const dauChot = coDauChot(i);
-      const buoc = BG_BUOC[i && ((i - 1) % 3) + 1] * (dauChot ? 0.93 : 1);
-      return { n, khe: dauChot ? 1.5 * BL : 5 * BL, de: i && /\d/.test(loiHang(i)) ? -2 * BL : (i % 4 === 3 || (i % 4 === 2 && DUOI_Y.test(d0[i - 1][d0[i - 1].length - 1].s)) ? 0.3 : i % 4 === 2 ? -0.03 : 0.12) * to, deDau: dauChot ? 0 : undefined, buoc, lui, nguong: dauChot ? buoc : undefined, cacLui: dauChot ? LUI_CHOT.map((x) => lui + x * to) : [] };
+      const n = cac.reduce((a, c, j) => ngang([a, c], (d[j].g === "nghieng" ? (DUOI_Y.test(d[j].s) ? -5.1 : 12) : d[j].g === "manhMau" ? 35.9 : 14) * BL));
+      // bước hàng, mép trái lấy đúng số đo gốc; chữ không dấu được đè nhau như gốc, chỉ dấu tiếng Việt chạm thật mới đẩy hàng xuống
+      const coDau = /[\u0300-\u036f]/.test(loiHang(i).normalize("NFD")); // chấm của i, j không phải dấu: gốc cho chạm
+      return { n, khe: 1.5 * BL, deDau: coDau ? undefined : 0.45 * to, de: i && /\d/.test(loiHang(i)) ? -2 * BL : (i % 4 === 3 ? 0.45 : i % 4 === 2 && DUOI_Y.test(d0[i - 1][d0[i - 1].length - 1].s) ? 0.3 : i % 4 === 2 ? 0 : 0.12) * to, buoc: BG_BUOC[i && ((i - 1) % 3) + 1], lui, cacLui: [] };
     }));
   },
   nhipGoc: true,
@@ -486,13 +500,14 @@ const VeKhoi: React.FC<VeKhoiProps> = ({ kieu, cau, hop, bd, kt, moc, nen = "toi
   }).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
   const ve = (p: (typeof manh)[number], lop: "chu" | "bong" | "san") => <VeLop key={`${lop}${p.i}`} m={p.m} s={p.s} bong={lop === "san" ? null : p.bong} lop={lop} x={gx + p.m.x} y={gy + p.m.y} cuonY={0} duc={1} tam={tam} ca={doi_} />;
   // mọi bóng nằm dưới mọi chữ: ký tự tách rời không hắt bóng lên ký tự cạnh nó
-  return <>{manh.filter((p) => p.bong).map((p) => ve(p, "bong"))}{manh.flatMap((p) => (p.m.ruc?.san ? [ve(p, "chu"), ve(p, "san")] : [ve(p, "chu")]))}</>;
+  const anh = manh.flatMap(({ i, m }) => (typeof m.ton === "object" && "ruot" in m.ton && m.ton.ruot.startsWith("url(data:") ? [{ i, uri: m.ton.ruot.slice(4, -1) }] : []));
+  return <>{anh.map(({ i, uri }) => <ChoAnh key={`${i}${uri}`} uri={uri} />)}{manh.filter((p) => p.bong).map((p) => ve(p, "bong"))}{manh.flatMap((p) => (p.m.ruc?.san ? [ve(p, "chu"), ve(p, "san")] : [ve(p, "chu")]))}</>;
 };
 
 export type BonGiongProps = Omit<VeKhoiProps, "kieu" | "sua"> & { /** hai màu loang của từ đậm */ mau?: readonly [string, string] };
 /** four-voice-staircase. Trong câu: chữ thường = mảnh · *đậm loang màu* · _nghiêng mảnh_ · *_nghiêng đậm trắng_*; từ mảnh đứng ngay sau từ nghiêng đậm cũng loang màu. */
 export const BonGiong: React.FC<BonGiongProps> = ({ mau = HAI_MAU, ...p }) => (
-  <VeKhoi {...p} kieu="four-voice-staircase" sua={(m, k, _i, r) => { const cach = (m as MiengLoang).loang; if (!cach) return m; const rong = doChu(m.s, m.vai, m.co).rong; return { ...m, ton: loang(mau, cach, rong / (rong + 0.7 * m.co), k, r) }; }} />
+  <VeKhoi {...p} kieu="four-voice-staircase" sua={(m, k, _i, r) => { const cach = (m as MiengLoang).loang; if (!cach) return m; const { rong, len, xuong } = doChu(m.s, m.vai, m.co); return { ...m, ton: loang(mau, cach, { rong, co: m.co, chan: (2 * m.co - len - xuong) / 2 + len }, k, r) }; }} />
 );
 
 export type HaiTangProps = {

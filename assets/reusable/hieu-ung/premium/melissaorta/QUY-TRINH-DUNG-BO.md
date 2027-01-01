@@ -17,6 +17,12 @@ Gom từ các bộ đã duyệt. Đã thử ở bộ 22 (31/12): DSH đạt bư�
 | 11 | Chạy bộ kiểm, đối chiếu câu đã duyệt | DSH | không bài nào hỏng, câu đã duyệt lệch 0 điểm ảnh |
 | 12 | Commit, dọn khung tạm | Opus | chỉ file của bộ đó |
 
+## Luật anh Long chốt 01/01/2027: khớp chữ Anh trước, rồi chỉ đổi chữ
+- Dựng đúng lời gốc, đo từng từ so gốc (chỗ, cỡ, giãn, ép, màu), sửa tới khi lệch khoảng 1 px. Mẫu: `vong23.sh`, `rong23.py`, `mau23.py` ở `work/2026-12-27-ttg-pro/dong`.
+- Màu chuyển lấy bảng đo từ gốc, không vẽ đốm ước lượng.
+- Câu Việt giữ cỡ, chân chữ, mép trái của bản Anh (mẫu `khuon23` trong `so-60.xem.tsx`), không để hộp tự co. Chọn từ dài ngắn như gốc, hàng dưới tránh dấu cao; không tự dời chữ né dấu.
+- Clip gửi anh có ba ô: gốc, chữ Anh, chữ Việt (`ghep23b.sh`).
+
 ## Câu khó phải thử ở bước 10
 Dòng cuối 1, 2, 4 từ; có số («12,5 tỷ», «69 triệu»); dấu huyền sau chữ hoa («Tầng», «Về»); dấu nặng nằm trên dòng khác; nền tối và nền sáng; từ to dài.
 

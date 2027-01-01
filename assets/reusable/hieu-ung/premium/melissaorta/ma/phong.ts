@@ -25,6 +25,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiDung", "KhoiDungVN-600.ttf", { weight: "600" }], // 110: Inter Tight, c e o rộng hơn, t cao bằng l, l có đuôi; U+E000 = t thấp (assets/reusable/fonts/khoi-dung)
   ["MoKhoiTho", "KhoiThoVN-900.ttf", { weight: "900" }], // 006: thân Outfit, N Be Vietnam Pro, c Gabarito, g t vẽ theo khung gốc (assets/reusable/fonts/khoi-tho)
   ["MoKhoiTho", "KhoiThoVN-530.ttf", { weight: "530" }], // 072 «A bunch»: cùng họ, nét mảnh, chữ tròn nới 1,1 (cùng thư mục khoi-tho)
+  ["MoKhoiTho", "KhoiThoVN-540.ttf", { weight: "540" }], ["MoKhoiTho", "KhoiThoVN-110.ttf", { weight: "110" }], // 015 «The plans of the diligent», «Proverbs 21:5»: cùng họ, đo từng chữ cái (khoi-tho/lam-015.py)
   ["MoKhoiTron", "KhoiTronVN-255.ttf", { weight: "255" }], ["MoKhoiTron", "KhoiTronVN-620.ttf", { weight: "620" }], ["MoKhoiTron", "KhoiTronVN-830.ttf", { weight: "830" }], // 079: thân Lexend, f r w e t vẽ lại theo khung gốc (assets/reusable/fonts/khoi-tron)
   ["MoKhoiPhang", "KhoiPhangVN-330.ttf", { weight: "330" }], ["MoKhoiPhang", "KhoiPhangVN-395.ttf", { weight: "395" }], // 082 «I», «that»: Roboto Flex, chữ a có đuôi, chữ t cao (assets/reusable/fonts/khoi-phang)
   ["MoKhoiVuong", "KhoiVuongVN-445.ttf", { weight: "445" }], ["MoKhoiVuong", "KhoiVuongVN-650.ttf", { weight: "650" }], ["MoKhoiVuong", "KhoiVuongVN-786.ttf", { weight: "786" }], // 081: Inter Tight, chấm i và dấu nặng vuông (assets/reusable/fonts/khoi-vuong)
@@ -42,6 +43,7 @@ export const VAI = {
   khoiThoSit: { ho: "MoKhoiTho", net: 900, gian: -0.076 }, // 010 «The Lehigh»: cùng font 006, siết hơn
   khoiTho: { ho: "MoKhoiTho", net: 900, gian: -0.053 }, // 006: chữ thường to 0,77 chữ hoa, đuôi ngắn
   khoiThoManh: { ho: "MoKhoiTho", net: 530, gian: -0.095 }, // 072 dòng một
+  tichDam: { ho: "MoKhoiTho", net: 540, gian: -0.0585 }, tichManh: { ho: "MoKhoiTho", net: 110, gian: -0.071 }, // 015
   khepManh: { ho: "MoMontserrat", net: 276, gian: -0.08 }, khepSit: { ho: "MoMontserrat", net: 274, gian: -0.116 }, khepDam: { ho: "MoMontserrat", net: 818, gian: -0.059 }, castoroKhep: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.029 }, phang: { ho: "MoKhoiPhang", net: 395, gian: -0.047 }, phangManh: { ho: "MoKhoiPhang", net: 330, gian: -0.047 }, // 082
   vuongManh: { ho: "MoKhoiVuong", net: 445, gian: -0.036 }, vuongVua: { ho: "MoKhoiVuong", net: 650, gian: -0.01 }, vuongDam: { ho: "MoKhoiVuong", net: 786, gian: -0.081 }, vuongDamThoang: { ho: "MoKhoiVuong", net: 786, gian: -0.052, gianTu: 0.07 }, castoroTia: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.057 }, // 081
   tronManh: { ho: "MoKhoiTron", net: 255, gian: -0.023 }, tronManhSit: { ho: "MoKhoiTron", net: 255, gian: -0.0575 }, tronDam: { ho: "MoKhoiTron", net: 620, gian: -0.065 }, tronRatDam: { ho: "MoKhoiTron", net: 830, gian: -0.0355 }, // 079

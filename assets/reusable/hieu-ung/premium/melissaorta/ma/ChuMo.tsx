@@ -227,7 +227,7 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
   const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
   return (
     <>
-      {thuTu.map(({ m, i }) => {
+      {(K.bongDuoi ? (["bong", "chu"] as const) : (["chu"] as const)).map((luot) => thuTu.map(({ m, i }) => {
         const kr = ktK === undefined ? undefined : ktK + K.raLech(i, n, m, giay[i] - dauTien) - giay[i];
         const tre = giay[i] - dauTien; const { theoTre } = K;
         const ra: Ra | undefined = kr === undefined ? undefined : theoTre ? { kieu: "rieng", k: kr, ham: (g) => theoTre.ra(g, tre, m) } : K.ra === "mo" ? { kieu: "mo", k: kr, dai: 5 } : typeof K.ra === "function" ? { kieu: "rieng", k: kr, ham: (g) => (K.ra as RaRieng)(g, m.hang, m.ra) } : { kieu: K.ra, k: kr, ...(K.ra === "hut" && K.hut ? { het: K.hut.length / 2 } : {}) } as Ra;
@@ -250,8 +250,9 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
         }
         const bong = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
         const mVe = typeof m.ton === "object" && "ruot" in m.ton && m.ton.doi ? { ...m, ton: { ...m.ton, ruot: m.ton.doi(k - giay[i]) } } : m;
-        return <VeMieng key={i} m={mVe} s={s} bong={bong} x={gx + m.x} y={hy + m.y} cuonY={cuon.y} duc={duc} tam={tam} mat={mat} ca={K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca} />;
-      })}
+        const p = { m: mVe, s, x: gx + m.x, y: hy + m.y, cuonY: cuon.y, duc, tam, mat, ca: K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca };
+        return luot === "bong" ? (bong ? <VeLop key={`b${i}`} {...p} bong={bong} lop="bong" /> : null) : <VeMieng key={i} {...p} bong={K.bongDuoi ? null : bong} />;
+      }))}
       {K.tia ? khoi.mieng.map((m, i) => {
         if (!m.phat) return null;
         const s = trangThai({ k: k - giay[i], vao: K.theoTre ? K.theoTre.vao(giay[i] - dauTien, m) : m.vao });

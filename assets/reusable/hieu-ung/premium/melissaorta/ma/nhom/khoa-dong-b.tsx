@@ -262,35 +262,27 @@ export const BaFontTheoDe: React.FC<BaFontTheoDeProps> = ({ cau, hop, bd, kt, mo
 };
 
 // ───────── 2. still-quote-anchor (015 «The plans of the diligent / lead to profit. / Proverbs 21:5») ─────────
-// Đo ảnh gốc 015 (vao/giua/net/ra): 2 dòng đậm 600-700 cỡ ~76 (cap ~54), rộng 818 và 452 px (75,7% khung),
-// chân cách 66 px (0,87), rồi dòng nguồn mảnh 100-200 cỡ ~74 cách chân 109 px (1,43); canh giữa x~535;
-// trắng #FFFFFF, bóng mềm toả quanh dòng đậm ~10-12 px đậm 0,35, dòng nguồn bóng rất nhẹ;
-// đứng yên tuyệt đối, bật/tắt đúng khung cắt, giữ 4,87 s qua nhiều nhát cắt cảnh; chân gốc y 1450/1516/1625.
-// Dòng đậm nét 600 (nét đứng/cao hoa 0,196), dòng nguồn Poppins 200 trắng đặc cùng cỡ; khoảng chân hở theo dấu (mục 11).
+// Đo lại 01/01/2027 trên chữ đứng yên qua 9 cảnh: ba dòng cùng cỡ 75, hai dòng đậm Khối Thô 540 giãn -0,0585, dòng nguồn Khối Thô 110
+// giãn -0,071; chân cách 65 rồi 110 px; canh giữa theo mực, dòng đầu lệch trái 8,5 px (gốc còn dấu cách cuối dòng);
+// một quầng bóng chung nằm dưới mọi chữ: sigma 17, đậm 0,47, dời (-1, 2). Bật và tắt đúng khung cắt, đứng yên tuyệt đối 146 khung.
 /** bật thẳng đủ sáng từ khung đầu (VAO.hien chung còn mờ 0,2 ở khung đầu) */
 const HIEN_NGAY: Vao = { ...VAO.hien, tuDo: () => ({}) };
+const CO_TICH = 75;
 const dungTinh: KieuMo["dung"] = (cau) => {
-  const CO_DAM = 86;
-  const CO_NGUON = 86;
   const hang = cau.map((d, i) => {
     const laNguon = cau.length >= 3 && i === cau.length - 1;
-    const s = loi(d);
-    const n = laNguon
-      ? chu(s, "popRatManh", CO_NGUON, HIEN_NGAY, { ton: { mau: "#FFFFFF" }, bong: [0, 1, 4, 0.16] })
-      : chu(s, "popDam6", CO_DAM, HIEN_NGAY, { bong: [0, 2, 9, 0.35] });
-    return { n, laNguon };
+    return { n: chu(loi(d), laNguon ? "tichManh" : "tichDam", CO_TICH, HIEN_NGAY), laNguon };
   });
   const rong = Math.max(...hang.map((x) => beNgangNhom(x.n)));
-  const hs: HangXep[] = hang.map((x): HangXep => ({
+  const damCuoi = hang.filter((x) => !x.laNguon).length - 1;
+  return doc(hang.map((x, i): HangXep => ({
     n: x.n,
-    lui: Math.round((rong - beNgangNhom(x.n)) / 2),
-    khe: x.laNguon ? 26 : 4,
-    de: x.laNguon ? undefined : 0.06 * CO_DAM,
-    buoc: x.laNguon ? 1.5 * CO_DAM : 0.89 * CO_DAM,
-    nguong: 1.2 * CO_DAM,
-    cacLui: [0, -18, 18, -36, 36].map((dx) => Math.round((rong - beNgangNhom(x.n)) / 2) + dx),
-  }));
-  return doc(hs);
+    lui: (rong - beNgangNhom(x.n)) / 2 - (i < damCuoi ? 8.5 : 0),
+    khe: x.laNguon ? 14 : 3,
+    de: x.laNguon ? undefined : 0.06 * CO_TICH,
+    buoc: x.laNguon ? 110 : 65,
+    cacLui: [], // luôn canh giữa, không dời ngang né dấu
+  })));
 };
 const stillQuote: KieuMo = {
   nguon: "015 «The plans of the diligent / lead to profit. / Proverbs 21:5», bản tiếng Việt",
@@ -298,7 +290,8 @@ const stillQuote: KieuMo = {
   nhip: () => 0,
   ra: "cat",
   raLech: () => 0,
-  bong: [0, 2, 9, 0.35],
+  bong: [-1, 2, 17, 0.47],
+  bongDuoi: true,
 };
 
 // ───────── 3. one-word-running-caption (129 «Imagine the sound of a fountain») ─────────
@@ -408,7 +401,7 @@ const waxPair: KieuMo = {
 export const KIEU: Record<string, KieuMo> = {
   "wax-pair-lead-in": waxPair,
   "themed-three-font-stack": themedThree,
-  "still-quote-anchor": { ...stillQuote, gian: { popRatManh: -0.055, popDam6: -0.05 } },
+  "still-quote-anchor": stillQuote,
   "tight-two-line-caption": tightTwo,
 };
 themKieu(KIEU);

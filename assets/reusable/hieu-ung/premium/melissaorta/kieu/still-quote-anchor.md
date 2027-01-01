@@ -2,13 +2,21 @@
 
 Câu trích đứng yên tuyệt đối trong khi cảnh dưới cắt nhanh.
 
-**Họ:** Khoá hai, ba dòng · **Điểm:** 2/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Khoá hai, ba dòng · **Điểm:** 2/5 · **Đã dựng nhại:** rồi, đo từng khung 01/01/2027, anh Long duyệt 01/01
 
 ## Tiếng
 
 **Im, cố ý** · vì sao: câu trích đứng yên, để giọng nói. Anh Long duyệt 28/12/2026.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Số đo đã dựng (mã: `nhom/khoa-dong-b.tsx`, `stillQuote`)
+
+- Font: Khối Thô 540 (hai dòng đậm) và 110 (dòng nguồn), làm từ Outfit, khớp từng chữ cái với gốc (`assets/reusable/fonts/khoi-tho/lam-015.py`). Cả ba dòng cùng cỡ 75, giãn chữ -0,0585 và -0,071 em.
+- Chân dòng cách 65 rồi 110 px, canh giữa; dòng đầu lệch trái 8,5 px như gốc. Dấu nặng gặp mũ thì dòng tự nới, không dời ngang.
+- Bóng: một quầng chung nằm dưới mọi chữ (`bongDuoi`), sigma 17, đậm 0,47, dời (-1, 2).
+- Chuyển động: cả câu hiện trong một khung, đứng yên 146 khung qua các nhát cắt, tắt trong một khung. Đã khai vào `mot-phat.json`.
+- Bản chữ Anh lệch gốc không quá 0,75 px. Câu Việt đã duyệt: «Tìm nhà cho đúng nhu cầu, / đi xem cho kỹ. / Bài học số 1». Dòng dài hơn khoảng 30 ký tự thì cả khối bị co nhỏ.
+
+## Công thức cũ (đọc mắt, chỉ để tham khảo)
 
 Hai dòng 650 cỡ 76, chân 66 px (0.87); nguồn nét 100-200 cỡ 74 cách chân 109 px. Bật và tắt đúng khung cắt, giữ 4.87 s, cảnh dưới 0.5-0.65 s mỗi nhát.
 

@@ -7,7 +7,7 @@ export type Ton = "trang" | "den" | "bac" | "bacNgang" | "sang" | "vang" | { mau
 /** Biển đèn: mặt chữ chuyển sắc dọc `day` -> `sang` -> `day`, quầng màu sẫm hơn. */
 export type Neon = { day: string; sang: string; quang: string };
 export type Bong = [dx: number, dy: number, nhoe: number, dam: number];
-export type Mieng = {
+export type Mieng = { /** dán lên tường (`dan`) thì dòng này loe thêm về bên phải: âm = to dần, tính theo em (039) */ loe?: number;
   s: string; vai: TenVai; co: number; ton: Ton; x: number; y: number; vao: Vao;
   /** chỉ số hàng, tính từ trên xuống */ hang: number;
   /** số từ mà mảnh này mở đầu; 0 = ký tự tiếp theo của từ trước */ soTu: number;

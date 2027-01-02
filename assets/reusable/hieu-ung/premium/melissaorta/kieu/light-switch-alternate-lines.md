@@ -2,7 +2,19 @@
 
 Bốn dòng dán lên tường, dòng 1 và 4 trừ nền, dòng 2 và 3 trắng thường; bật đèn là nửa khối tự lật màu.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo lại theo gốc 039 ngày 02/01/2027, anh Long duyệt 02/01/2027
+
+## Đo lại 02/01/2027 theo 039 (thắng mọi số ở dưới)
+
+- **Nhịp:** gốc 59,94 hình/giây, cả cụm vào một phát (`nhipGoc`, `mot-phat.json`). Hai dòng trên vào cùng lúc; từ đầu dòng ba sau 16 + 2,5 khung (30 hình/giây), các từ sau thêm 2,5 khung, dòng chốt sau 16 + 4,5 khung. Đọc đủ câu sau 1,05 giây (`mot-phat-xong.json`).
+- **Dòng chốt chớp tắt ba lần**, mỗi lần 1/30 giây: có thật trong gốc, không phải lỗi dựng.
+- **Lối ra:** bốn dòng trôi lên dọc tường, chậm rồi nhanh dần, bắt đầu khoảng 1,1 giây TRƯỚC `kt` và hết đúng ở `kt`. Cụm nên giữ từ 2,5 giây trở lên.
+- **Font:** Poppins. Dòng 1 nét 800, dòng 2 nét 300, dòng 3 và 4 nét 700 (vai `denTo`, `denManh`, `denVua`, `denChot`).
+- **Màu:** dòng 1 và 4 đảo thuần (252 trừ nền), dòng 2 và 3 trắng cố định có bóng. Nền xám giữa thì hai dòng đảo bị chìm.
+- **Mặt tường:** truyền `dan` (bốn góc) thì bốn dòng nằm chung một mặt tường và trượt dọc theo tường, mỗi dòng loe riêng (`loe` trong `xep.ts`, gộp vào ma trận ở `ChuMo.tsx`; đừng lồng thêm lớp, chữ mềm đi 12%). Không có `dan` thì chữ thẳng, vẫn chạy được.
+- **Chữ Việt:** bước dòng tự nới khi có dấu, đã thử Ẳ, Ở, Ể, Ỗ, Ặ, Ợ, Ỹ, Ệ. Câu không dấu giữ số đo gốc, đuôi y đè dòng mảnh. Hai dòng thì lấy vai của cụm dưới, ba dòng thì bỏ dòng chốt. Viết hoa dòng 3, 4 ngay trong `cau`.
+- **Chọn tự động:** kho khai `goi` là `BatDen` nên `lap-khung.mjs` chưa tự chọn kiểu này; muốn dùng thì gọi tay `<ChuMo>` hoặc `<BatDen>`.
+- **Khác gốc:** đúng một khung lúc đèn bật, chữ đảo gần chìm trong 1/60 giây.
 
 ## Tiếng
 

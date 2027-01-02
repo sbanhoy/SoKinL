@@ -33,6 +33,7 @@ Tham khảo (mở khi cần): `S/tham-khao/ai-lam-buoc-nao.md` (model nào làm 
 | `S/skill_knowledge/Rule Book - bo sung luot1.md` | 24 luật sau lượt 1 (nền theo từng clip tác giả, kem/vàng, hơi thở, nhạc 18 dB, B-roll…). |
 | `S/skill_knowledge/Rule Book - bo sung luot2.md` | 25 luật sau lượt 2 + lời anh 30/11 + lần DSH thử (**preset chữ v2**, B-roll = người làm đúng việc, footage điện thoại, cắt tiếng tự động, LookProvider, V05 thắng F09). |
 | `S/skill_knowledge/nhan-xet-tham-my-anh-long.md` | **Đọc trước khi viết lời, chọn nhạc, vẽ B-roll, lấy màu.** 10 nhận xét thẩm mỹ anh Long 06–08/12 (skill gu đã bỏ 09/12, luật thẩm mỹ nằm ở đây): bảng đối chiếu + luật L1–L13 có phép thử; **L9–L13 (01/01/2027) từ video Janu anh chốt** (B-roll viết riêng, văn nói đủ chủ vị, nhạc ACE-Step, chuẩn Arthur Brooks, mã màu theo nhãn in). |
+| `S/skill_knowledge/tuy-chon-tu-pin-tu-do.md` | **Tuỳ chọn, mặc định TẮT** (anh 02/01/2027): 7 mục TC1–TC7 từ video pin. Chỉ mở khi anh chọn cho video đó, tức kế hoạch có dòng `Tuỳ chọn: TC…`, hoặc khi gợi ý ở D1. |
 | `S/skill_knowledge/kallaway/` | Kịch bản (trước khi quay, mọi nhánh): `BANG-KIEM-KICH-BAN.md` 19 mục có/không rút từ `CONG-THUC-KALLAWAY.md` (20 reel Kallaway; học công thức, không bắt chước từng li; anh duyệt 05/12/2026). Là gợi ý chấm kịch bản, không phải cổng bộ kiểm. |
 | `S/scripts/README.md` | Lệnh chạy từng bước P1–P4 (`MTH_JOB`), file riêng mỗi video phải tạo. |
 | `S/HANDOFF.md` | Trạng thái hiện tại + bẫy hay dính (~3 KB); lịch sử đủ ở `S/tham-khao/handoff-lich-su-den-1712.md`. |

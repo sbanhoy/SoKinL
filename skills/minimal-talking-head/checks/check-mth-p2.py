@@ -177,6 +177,44 @@ def words_of(text):
     return [w for w in re.split(r"\s+", t) if re.search(r"\w", w)]
 
 
+# 02/01/2027 (anh Long duyệt): nhóm nghìn đọc trọn số, «50,000» / «50.000» là 50000, không phải 50.
+SO_NHOM = r"\d{1,3}(?:[.,]\d{3})+(?![\d])"
+SO_RE = re.compile(SO_NHOM + r"|\d+(?:[.,]\d+)?")
+HANG = {"nghin": 1000, "ngan": 1000, "thousand": 1000, "trieu": 10 ** 6, "million": 10 ** 6, "billion": 10 ** 9}
+
+
+def doc_so(d):
+    """Chữ số trên màn hình → số nguyên; số lẻ thật (2,5) → None."""
+    if re.fullmatch(SO_NHOM, d):
+        return int(re.sub(r"[.,]", "", d))
+    v = float(d.replace(",", "."))
+    return int(v) if v.is_integer() else None
+
+
+def so_truoc(seq, i, bang):
+    """Các giá trị đọc được từ 1–3 từ đứng ngay trước seq[i] (chữ số hoặc số viết bằng chữ)."""
+    if i < 1:
+        return set()
+    if seq[i - 1].isdigit():
+        return {int(seq[i - 1])}
+    t = [strip_acc(x) for x in seq[max(0, i - 3):i]]
+    out = {bang[t[-1]]} if t[-1] in bang else set()
+    if len(t) >= 2 and t[-2] in bang:
+        x, y = bang[t[-2]], t[-1]
+        if y in ("muoi", "tram", "hundred"):
+            out = {x * (10 if y == "muoi" else 100)}
+        elif y in bang and 20 <= x <= 90 and bang[y] < 10:
+            out = {x + bang[y]}
+        elif t[-2] == "muoi" and y in bang and bang[y] < 10:
+            out = {(bang[t[0]] * 10 if len(t) == 3 and t[0] in bang else 10) + bang[y]}
+    return out
+
+
+def khai_dau(pat):
+    """Dòng khai riêng trong bản kế hoạch (ngoài các bảng); không có thì None."""
+    return re.search(pat, nfc(open(PLAN, encoding="utf-8").read()), re.I | re.M)
+
+
 def has_tok(s, pat):
     return re.search(pat, strip_acc(s).lower()) is not None
 
@@ -423,7 +461,13 @@ else:
         p7.append("HOOK ở dòng %s (cần đúng 1, ở dòng 1)" % (hooks or "–"))
     spk_seen = sorted({r["nguoi"].strip() for r in rows if r["loi"].strip() not in DASH})
     sp_list = speakers or spk_seen
-    for sp in sp_list:
+    # 02/01/2027 (anh Long duyệt): clip không có tên người nói thì khai kèm lý do, khi đó không được có thẻ tên nào.
+    khong_ten = khai_dau(r"^[-*\s]*Thẻ tên:\s*không có tên người nói\s*\(lý do:\s*[^)\s][^)]*\)")
+    if khong_ten:
+        co_the = [r["n"] for r in rows if r["code"] == "SPK" or has_tok(r["bocuc"], r"the ten")]
+        if co_the:
+            p7.append("khai không có tên người nói mà vẫn có thẻ tên ở dòng %s" % short(co_the))
+    for sp in ([] if khong_ten else sp_list):
         if sp not in spk_seen:
             continue
         n_sp = [r["n"] for r in rows if r["nguoi"].strip() == sp and
@@ -455,17 +499,21 @@ else:
         dc = c["t1f"] - c["t0f"] if okt else 0
         if c["n"] != N or c["code"] != "TRANS" or not (2.0 - 1e-6 <= dc <= 3.0 + 1e-6):
             p7.append("CTA phải là dòng cuối, mã TRANS, dài 2,0–3,0 s (đang: dòng %d, %s, %.2f s)" % (c["n"], c["code"], dc))
-    check("K7", not p7, "đúng 1 HOOK ở dòng 1; mỗi người nói đúng 1 thẻ tên (SPK hoặc 'thẻ tên'); ≤ 2 chuyển cảnh hiệu ứng; ≤ 2 nền sáng; ≤ 2 chữ sau chủ thể; đúng 1 CTA ở cuối (TRANS 2–3 s)",
+    check("K7", not p7, "đúng 1 HOOK ở dòng 1; mỗi người nói đúng 1 thẻ tên (SPK hoặc 'thẻ tên'), hoặc khai không có tên kèm lý do; ≤ 2 chuyển cảnh hiệu ứng; ≤ 2 nền sáng; ≤ 2 chữ sau chủ thể; đúng 1 CTA ở cuối (TRANS 2–3 s)",
           "; ".join(p7) if p7 else "HOOK 1; thẻ tên %s; hiệu ứng %d; nền sáng %d; sau chủ thể %d; CTA dòng %d" % (
-              ",".join(sp_list), len(fx), len(bright), len(behind), N))
+              "không có (đã khai lý do)" if khong_ten else ",".join(sp_list), len(fx), len(bright), len(behind), N))
     if not behind:
         info("K7", "chưa có cảnh chữ sau chủ thể (KHUNG A3 khuyên 1–2 lần)")
 
     # ---------------- K8 ----------------
     if okt:
         T = rows[-1]["t1f"] - rows[0]["t0f"]
-        lo, hi = math.floor(26 * T / 60.0), math.ceil(38 * T / 60.0)
-        check("K8", lo <= N <= hi, "số cảnh trong 26–38 mỗi 60 s (co theo thời lượng)", "%d cảnh / %.1f s (cho phép %d–%d)" % (N, T, lo, hi))
+        # 02/01/2027 (anh Long duyệt): khai «Nhân vật: <là gì> = <nghĩa>» (L10) thì sàn 18, vì L9 buộc gộp cảnh; trần giữ 38.
+        nhan_vat = khai_dau(r"^[-*\s]*Nhân vật:[^\n=]*[^\W_][^\n=]*=[^\n]*[^\W_]")
+        san = 18 if nhan_vat else 26
+        lo, hi = math.floor(san * T / 60.0), math.ceil(38 * T / 60.0)
+        check("K8", lo <= N <= hi, "số cảnh trong %d–38 mỗi 60 s (co theo thời lượng%s)" % (san, "; có nhân vật xuyên suốt" if nhan_vat else ""),
+              "%d cảnh / %.1f s (cho phép %d–%d)" % (N, T, lo, hi))
     else:
         check("K8", False, "số cảnh 26–38 mỗi 60 s", "mốc không đọc được")
 
@@ -545,17 +593,17 @@ else:
                     nums.add(v * 10)
                     if strip_acc(seq[i + 2]) in VI:
                         nums.add(v * 10 + VI[strip_acc(seq[i + 2])])
-    for d in re.findall(r"\d+", src_text):
-        nums.add(int(d))
+        for i, w in enumerate(seq):
+            hang = HANG.get(strip_acc(w))
+            if hang:
+                nums.update(v * hang for v in so_truoc(seq, i, {**EN, **VI}))
+    for d in re.findall(SO_NHOM + r"|\d+", src_text):
+        nums.add(int(re.sub(r"[.,]", "", d)))
     b11 = []
     for r in rows:
         for b in blocks_of(r["chu"]):
-            for d in re.findall(r"\d+(?:[.,]\d+)?", b.replace("**", "")):
-                v = d.replace(",", ".")
-                try:
-                    iv = int(float(v)) if float(v).is_integer() else None
-                except ValueError:
-                    iv = None
+            for d in SO_RE.findall(b.replace("**", "")):
+                iv = doc_so(d)
                 if iv is None or iv not in nums:
                     b11.append("%d:%s" % (r["n"], d))
     check("K11", not b11, "mọi con số trong chữ trên màn hình có trong transcript (số hoặc chữ số) hoặc SOURCES.md",

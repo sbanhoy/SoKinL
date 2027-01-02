@@ -38,12 +38,14 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoNemXien", "NemXienVN-800.ttf", { weight: "800", style: "italic" }], // 071 «my / land»: nét dò từ khung gốc, chữ còn lại từ Newsreader Italic 800 (assets/reusable/fonts/nem-xien)
   ["MoKhoiNguc", "KhoiNgucVN-900.ttf", { weight: "900" }], // 011 «¡Atención / Lehigh / Acres»: thân Khối Thô, nét ngang dày hơn, s League Spartan, khe từng cặp chữ đo theo gốc (assets/reusable/fonts/khoi-nguc)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
+  ["MoKhoiMat", "KhoiMatVN-Italic-300.ttf", { weight: "300", style: "italic" }], ["MoKhoiMat", "KhoiMatVN-600.ttf", { weight: "600" }], // 027 «primary / bath»: Inter, nét đứng và chữ t hạ bằng nhau, nghiêng 10 độ (assets/reusable/fonts/khoi-mat)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
 ];
 
 /** Vai chữ: họ, nét, giãn chữ (em) đã thử với tiếng Việt. */
 export type Vai = { ho: string; net: number; nghieng?: boolean; gian: number; /** khe từ cộng thêm, em */ gianTu?: number; /** ép ngang, 1 = nguyên */ ep?: number };
 export const VAI = {
+  matManh: { ho: "MoKhoiMat", net: 300, nghieng: true, gian: -0.055, gianTu: 0.015 }, matDam: { ho: "MoKhoiMat", net: 600, gian: -0.055 }, // 027
   popDam: { ho: "MoPoppins", net: 800, gian: -0.05 }, popDam7: { ho: "MoPoppins", net: 700, gian: -0.052 },
   khoiThoSit: { ho: "MoKhoiTho", net: 900, gian: -0.076 }, // 010 «The Lehigh»: cùng font 006, siết hơn
   khoiTho: { ho: "MoKhoiTho", net: 900, gian: -0.053 }, // 006: chữ thường to 0,77 chữ hoa, đuôi ngắn

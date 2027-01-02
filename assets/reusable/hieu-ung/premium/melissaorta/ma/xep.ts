@@ -20,7 +20,8 @@ export type Mieng = {
   /** từ đảo màu và chữ neon mặc định không bóng; khai ở đây thì có */ bong?: Bong | null;
   /** từ đảo màu (#rrggbb): độ rõ là độ rõ theo ánh sáng tuyến tính như gốc, xem tron-tuyen.ts; "rong" = chữ vắt qua cả nền đen lẫn nền sáng */ tuyen?: boolean | "rong" | "sang";
   /** từ đảo màu: kéo nền dưới chữ sáng hẳn lên trước khi đảo, 0-1. Tường xám vừa (190) thì chữ ra gần đen như gốc thay vì xám nâu */ dam?: number;
-  /** từ đảo màu: sau khi đảo thì nhân độ sáng `nhan` lần (gốc 111 đo được 1,6; đảo trần ra màu đục), rồi không cho tối hơn màu `san` trên nền sáng */ ruc?: { nhan: number; san?: string };
+  /** từ đảo màu: sau khi đảo thì nhân độ sáng `nhan` lần (gốc 111 đo được 1,6; đảo trần ra màu đục), rồi không cho tối hơn màu `san` trên nền sáng */ ruc?: { nhan: number; san?: string; /** color-burn với xám này (0-255) trước khi nhân: kéo tương phản mà vẫn đơn điệu, nền càng sáng chữ càng tối (027) */ dot?: number; /** khử màu: tường ngả xanh thì chữ đảo không ngả nâu (027) */ xam?: boolean };
+  /** từ đảo màu ra một màu rực thay vì âm bản: [chia ra đỏ, lục; xanh giữ cố định], nền tối chữ sáng hơn, nền sáng chữ trầm hơn (027 «bath» vàng) */ nhuom?: readonly [do_: number, luc: number, lam: number];
 };
 export type Nhom = { mieng: Mieng[]; cot: Cot };
 

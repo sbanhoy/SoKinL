@@ -10,7 +10,7 @@ import { type Cum, tuTrong } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
 import { type BonGoc, type Diem, gocLuc, maTran } from "../mat";
 import { type TenVai, VAI, type Vai, doChu, useFontSan } from "../phong";
-import { type HangXep, type Nhom, type Ton, beNgangNhom, chu, doc, gop, ngang } from "../xep";
+import { type HangXep, type Nhom, type Ton, beNgangNhom, chu, doc, doi, gop, hop as hopNhom, ngang } from "../xep";
 
 const themVai = (ten: string, v: Vai) => { (VAI as Record<string, Vai>)[ten] = v; return ten as TenVai; };
 const NGHIENG7 = themVai("kaNghieng7", { ho: "MoInterTight", net: 760, nghieng: true, gian: -0.05 });
@@ -32,18 +32,38 @@ export const mayTien = (goc: BonGoc, tam: Diem, tiLe: (k: number) => number, soK
 const SO_HIEN = vaoRieng((k) => ({ duc: 0.95 * tra([0.1, 0.4, 0.7, 0.9, 1], k), nhoeX: tra([4, 2, 1, 0], k) }));
 const TU_HIEN = vaoRieng((k) => ({ duc: 0.95 * tra([0.05, 0.22, 0.4, 0.7, 0.88, 1], k) }));
 const TAY_HIEN = vaoRieng((k) => ({ duc: tra([0.05, 0.25, 0.5, 0.6, 0.7, 0.85, 1], k), nhoeX: tra([22, 18, 14, 9, 4, 1.8, 0], k) }));
+/** 028 đo lại 02/01/2027, chữ cỡ 200, chân dòng chữ ở y = 0. Số và chữ nằm trên cùng một mặt tường; số rõ trước, chữ sau 2 khung, cả khối tắt cùng lúc trong 9 khung. */
+export const TREN_TUONG = { x: 393, y: -174.3, co: 383.5 } as const;
+const SO_TUONG = vaoRieng((k) => ({ duc: tra([0.16, 0.31, 0.47, 0.68, 0.95, 1], k) }));
+const CHU_TUONG = vaoRieng((k) => ({ duc: tra([0.05, 0.15, 0.33, 0.63, 0.95, 1], k) }));
+const RA_TUONG = [1, 0.85, 0.74, 0.62, 0.52, 0.42, 0.33, 0.22, 0.12, 0.04];
+/** rộng của «bathrooms» cỡ 200: số đứng theo tỉ lệ này khi từ dài ngắn khác đi */
+const RONG_028 = 964;
+const SO_VANG: Ton = { ruot: "linear-gradient(180deg,var(--so-tren,#FCC60D) 36%,var(--so-duoi,#FDB70A) 64%)" };
+/** Dòng chữ (một hay nhiều dòng) dưới, số to trên; dấu Việt của dòng chữ cao hơn nét cao thì số tự nhích lên. */
+export const soTrenTuong = (so: string, tu: string[], dat: { x: number; y: number; co: number } = TREN_TUONG): Nhom => {
+  const dong = tu.map((s) => chu(s, "tuongDam", 200, CHU_TUONG, { lop: 4 }));
+  const duoi = dong.length > 1 ? doc(dong.map((n, i): HangXep => ({ n, khe: i ? 44 : 0, deNang: 0 }))) : gop(dong);
+  const o = hopNhom(duoi); const n = chu(so, "tuongDam", dat.co, SO_TUONG, { ton: SO_VANG, lop: 5 }); const s = hopNhom(n);
+  const rong = o.phai - o.trai; const nuaSo = (s.phai - s.trai) / 2;
+  const tam = dat.x + (rong >= RONG_028 * 0.94 && rong <= RONG_028 * 1.06 ? 0 : ((rong - RONG_028) * (dat.x + s.trai + nuaSo)) / RONG_028);
+  const x = Math.min(Math.max(tam, o.trai - s.trai), Math.max(o.trai - s.trai, o.phai - s.phai));
+  const y = Math.min(dat.y, dat === TREN_TUONG ? o.dinh - 12 - s.day : dat.y);
+  return gop([doi(n, x, y), { ...duoi, mieng: duoi.mieng.map((m) => ({ ...m, hang: m.hang + 1 })) }]);
+};
 const wallNumber: KieuMo = {
   nguon: "028 «3 / bathrooms» số vàng trên từ; 057 và 047 số cạnh chữ viết tay",
   dung: (cau, o) => {
     const coSo = cau.some((d) => co_(d, "khoa"));
     const laSo = (c: Cum, i: number) => (coSo ? c.loai === "khoa" : i === 0 && /^[\d.,]+$/.test(c.s));
+    if (cau.length > 1 && cau[0].length === 1 && laSo(cau[0][0], 0) && cau.slice(1).every((d, i) => d.every((c) => c.loai !== "mem" && !laSo(c, i + 1)))) return soTrenTuong(boGach(loi(cau[0])), cau.slice(1).map((d) => boGach(loi(d))));
     const hang = cau.map((d, i): Nhom => ngang(d.map((c) => (laSo(c, i) ? chu(c.s, d.length > 1 ? GROT8 : NGHIENG7, d.length > 1 ? 250 : 350, SO_HIEN, { ton: d.length > 1 ? (o.nen === "sang" ? "den" : "trang") : { ruot: "linear-gradient(180deg,#FAC814 34%,#F8AE10 66%)" }, bong: d.length > 1 ? null : [2, 3, 2.5, 0.32], lop: 5 })
       : c.loai === "mem" ? chu(c.s, "greatVibes", 330, TAY_HIEN, { ton: o.nen === "sang" ? { mau: "#0C120E" } : "trang", bong: null, vien: 1.5 }) : chu(c.s, NGHIENG7, 230, TU_HIEN))), 22));
     const rong = Math.max(...hang.map(beNgangNhom));
     // số đứng trên khoảng 0,6 bề ngang của từ, đáy chạm đỉnh nét cao
     return doc(hang.map((n, i): HangXep => { const so = laSo(cau[i][0], i) && cau[i].length === 1; const w = beNgangNhom(n); return { n, khe: i ? 30 : 8, de: i ? undefined : 6, lui: so ? kep(0.66 * rong - w / 2, 0, Math.max(0, rong - w)) : 0 }; }));
   },
-  nhip: (i) => i * 2.6, ra: (g) => (g >= 10 ? null : { duc: 1 - g / 10 }), raLech: () => 0, bong: [2, 3, 2.5, 0.32],
+  nhipGoc: true, nhip: (i, m) => (m.vai === "tuongDam" ? (m.hang ? 2 : 0) : i * 2.6), ra: (g) => (g >= RA_TUONG.length ? null : { duc: tra(RA_TUONG, g) }), raLech: () => 0, bong: [2, 3, 2.5, 0.32],
 };
 
 // ───────── 2. floor-glossy-pyramid (117 «and closing / cost / incentives») ─────────

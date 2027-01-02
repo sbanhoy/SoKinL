@@ -2,11 +2,22 @@
 
 Số cộng danh từ dán lên tường hoặc đứng trên bàn, phóng to theo cú máy tiến.
 
-**Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo lại theo gốc 028 ngày 02/01/2027, anh Long duyệt 02/01/2027
 
 ## Tiếng
 
 **C Hơi thở (Breath Whoosh)** · kêu: con số hiện · vì sao: dán tường, trôi theo máy. Mốc máy: `C@mo+2:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
+
+## Đo lại 02/01/2027 theo 028 (thắng mọi số ở dưới)
+
+- **Dùng khi:** dòng đầu chỉ có một con số, dòng dưới là danh từ: `*3*|phòng ngủ`. Số cạnh chữ viết tay (`*3* _phòng_`, mốc 057 và 047) giữ cách dựng cũ, chưa đo lại.
+- **Font:** Khối Tường (`KhoiTuongVN-Italic-700`, từ Stack Sans Text, dấu Poppins, chữ số Archivo, đều OFL), giãn -0,071, khe từ cộng 0,04. Không phải Inter Tight hay Helvetica.
+- **Bố cục** (chữ cỡ 200, chân dòng chữ ở 0): số cỡ 383,5, x 393, chân số y -174,3; từ dài ngắn khác đi thì x theo tỉ lệ, chữ có dấu cao thì số tự nhích lên. Số và chữ chung một mặt tường.
+- **Màu:** số vàng (252,198,13) xuống (253,183,10), đổi được bằng biến CSS `--so-tren`, `--so-duoi`. Chữ trắng, bóng nhẹ.
+- **Nhịp (30 hình/giây):** cả cụm vào một phát (`nhipGoc`, `mot-phat.json`). Số rõ dần 0,16 0,31 0,47 0,68 0,95 1; chữ sau 2 khung, 0,05 0,15 0,33 0,63 0,95 1. Không trượt, không nhoè. Ra: cả khối mờ cùng lúc trong 9 khung.
+- **Mặt tường:** truyền `dan` (bốn góc từng khung) thì chữ dính tường; trong gốc, 10 khung đầu sau loé trắng chữ trượt vào rồi mới dính. Không có `dan` thì chữ thẳng.
+- **Chữ Việt:** đã thử «2,5 / tỷ đồng», «36 / tiện ích / nội khu», «85 / mét vuông sử dụng», «2 / WC», «12 / căn hộ». Dấu phẩy trong số đã nới trong font; hai dòng chữ cách nhau đủ cho dấu nặng.
+- **Khác gốc:** một mép số 3 lệch khoảng 10 đến 18 px ở khung 12 và 45 đến 48; bóng chữ trong lúc loé trắng đậm hơn gốc.
 
 ## Công thức (đọc mắt, chưa dựng thử)
 

@@ -34,6 +34,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoNem", "NemSerifVN-900.ttf", { weight: "900", style: "italic" }], // 088: Source Serif 4 Black Italic, chữ S vót nhọn chân nêm theo gốc (assets/reusable/fonts/nem-serif)
   ["MoSapChay", "SapChayVN.ttf", {}], ["MoXoanOc", "XoanOcVN.ttf", {}], // 054: chữ sáp chảy và serif có O xoắn ốc, H đuôi vẩy, vẽ theo khung gốc (assets/reusable/fonts/sap-chay, xoan-oc)
   ["MoTiro", "TiroVN-Italic.ttf", { weight: "400", style: "italic" }], // 097 «Buyers»: Tiro Italic, đúng font gốc, đã thêm dấu Việt (assets/reusable/fonts/tiro-vn)
+  ["MoKhoiSan", "KhoiSanVN-900.ttf", { weight: "900" }], // 066: thân Kumbh Sans 900 làm đậm thêm, G và S dáng Montserrat (assets/reusable/fonts/khoi-san)
   ["MoKhoiDao", "KhoiDaoVN-600.ttf", { weight: "600" }], ["MoKhoiDao", "KhoiDaoVN-Italic-620.ttf", { weight: "620", style: "italic" }], // 020: thân Inter Tight, từng chữ cái đo theo gốc; e c cắt ngang, l đuôi cong, chấm i to (assets/reusable/fonts/khoi-dao)
   ["MoNemXien", "NemXienVN-800.ttf", { weight: "800", style: "italic" }], // 071 «my / land»: nét dò từ khung gốc, chữ còn lại từ Newsreader Italic 800 (assets/reusable/fonts/nem-xien)
   ["MoKhoiNguc", "KhoiNgucVN-900.ttf", { weight: "900" }], // 011 «¡Atención / Lehigh / Acres»: thân Khối Thô, nét ngang dày hơn, s League Spartan, khe từng cặp chữ đo theo gốc (assets/reusable/fonts/khoi-nguc)
@@ -70,7 +71,7 @@ export const VAI = {
   castoro: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
   thanh: { ho: "MoInter", net: 700, gian: -0.005 }, // chữ khoét trong thanh (041)
   grotThuong: { ho: "MoInterTight", net: 400, gian: -0.035 }, grotManhNghieng: { ho: "MoInterTight", net: 300, nghieng: true, gian: -0.04 },
-  sanDam: { ho: "MoLexend", net: 900, gian: 0 }, // nằm sàn, dán tường (066)
+  sanDam: { ho: "MoKhoiSan", net: 900, gian: 0.014 }, sanXa: { ho: "MoKhoiSan", net: 900, gian: 0.14 }, // nằm sàn (066): dòng gần, dòng xa
   hepSo: { ho: "MoInterTight", net: 700, gian: -0.02, ep: 0.845 }, hepDonVi: { ho: "MoInterTight", net: 700, gian: -0.01, ep: 0.887 }, oswald: { ho: "MoOswald", net: 400, gian: 0.02 }, // 101
   sapChay: { ho: "MoSapChay", net: 400, gian: 0 }, xoanOc: { ho: "MoXoanOc", net: 400, gian: 0 }, // 054
   daoDung: { ho: "MoKhoiDao", net: 600, gian: -0.045 }, daoXien: { ho: "MoKhoiDao", net: 620, nghieng: true, gian: -0.045 }, // 020

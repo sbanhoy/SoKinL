@@ -3,6 +3,7 @@ import { type RaRieng, type Vao, VAO, bangBezier } from "./dong";
 import { co_, loi, noRong, tachKyTu } from "./do-nghe";
 import type { Cum } from "./khoa";
 import type { KieuMo } from "./kieu";
+import { NAM_SAN } from "./nam-san";
 import { type TenVai, doChu } from "./phong";
 import { type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, doi, gop } from "./xep";
 
@@ -109,15 +110,7 @@ export const KIEU_MAT: Record<string, KieuMo> = {
     }, LUI_MAT.dau),
     nhip: () => 0, ra: (g, _h, r) => raMatDau(g, r?.D === 1), raLech: () => 0, bong: [0, 0, 0, 0],
   },
-  "floor-lying-type": {
-    nguon: "066 «SOUGHT - AFTER / NEIGHBORHOODS» trên sàn",
-    dung: (cau) => {
-      const hang = cau.map((d) => tachKyTu(HOA(loi(d)), "sanDam", 170, VAO.san, { ton: co_(d, "khoa") ? "den" : { mau: "rgba(255,255,255,.88)" }, bong: null }));
-      const rong = Math.max(...hang.map(beNgangNhom));
-      return doc(hang.map((n): HangXep => ({ n, khe: 34, lui: (rong - beNgangNhom(n)) / 2 })));
-    },
-    nhip: (_i, m, j) => 3 + m.hang + j * 1.1, ra: "mo", raLech: () => 0, bong: [0, 0, 0, 0],
-  },
+  "floor-lying-type": NAM_SAN,
   "roofline-standing-letters": {
     nguon: "101 «UNDER / 1,800 / SQFT»",
     dung: (cau) => {

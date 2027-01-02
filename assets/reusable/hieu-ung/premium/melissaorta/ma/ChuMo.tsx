@@ -112,6 +112,8 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
   const dungGiua = s.xoay || s.lat !== 1 || s.co !== 1 ? `translateX(${giua - LE * m.co}px) rotate(${s.xoay.toFixed(3)}deg) scale(${(s.lat * s.co).toFixed(4)},${s.co.toFixed(4)}) translateX(${LE * m.co - giua}px) ` : "";
   /** loe quanh chân trái của dòng, gộp chung một phép biến hình với mặt tường: lồng bên trong thì chữ bị mềm đi 12% */
   const loe = mat && m.loe ? ` translate(${x.toFixed(2)}px,${(y + s.y + cuonY).toFixed(2)}px) matrix3d(1,0,0,${(m.loe / m.co).toFixed(8)},0,1,0,0,0,0,1,0,0,0,0,1) translate(${(-x).toFixed(2)}px,${(-y - s.y - cuonY).toFixed(2)}px)` : "";
+  /** dòng nằm sàn có độ chụm riêng, quanh giữa dòng ở chân chữ (066) */
+  const nga = mat && m.san && (m.san.ep !== 1 || m.san.sau) ? ` translate(${(x + m.san.giua * m.co).toFixed(2)}px,${(y + cuonY).toFixed(2)}px) matrix3d(1,0,0,0,0,${m.san.ep},0,${(m.san.sau / m.co).toFixed(8)},0,0,1,0,0,0,0,1) translate(${(-x - m.san.giua * m.co).toFixed(2)}px,${(-y - cuonY).toFixed(2)}px)` : "";
   const trong = `${dungGiua}${m.xoay ? `rotate(${m.xoay}deg) ` : ""}${v.ep ? `scaleX(${v.ep})` : ""}`;
   const tron = !laDao(m.ton) || lop === "bong" ? undefined : lop === "dam" || lop === "nhan" ? "color-dodge" : lop === "san" ? "lighten" : lop === "dot" ? "color-burn" : lop === "nhuom" ? "screen" : lop === "xoa" ? "multiply" : lop === "xam" ? "saturation" : "difference";
   const than = (
@@ -121,7 +123,7 @@ export const VeLop: React.FC<VeProps> = ({ m, s, bong, lop, x, y, cuonY, duc, ta
     </div>
   );
   // trộn màu phải nằm ở thẻ ngoài cùng, phối cảnh nằm trong
-  return mat ? <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: 1, transformOrigin: "0 0", transform: mat + loe, mixBlendMode: tron }}>{than}</div> : than;
+  return mat ? <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: 1, transformOrigin: "0 0", transform: mat + loe + nga, mixBlendMode: tron }}>{than}</div> : than;
 };
 /** Chữ nhuộm: mỗi kênh ra 255 - s·nền, riêng lam ra một mức cố định. Độ rõ d dựng bằng đảo một kênh ở độ rõ e, rồi screen: đúng bằng trộn thường chữ đã nhuộm với nền, không bị xỉn lúc đang rõ dần. */
 const VeNhuom: React.FC<Omit<VeProps, "lop">> = (p) => {
@@ -272,7 +274,7 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
         const bong0 = m.bong !== undefined ? m.bong : laDao(m.ton) || m.ton === "den" ? null : coBong(K.bong, Math.min(1, khoi.k));
         const bong: Bong | null = bong0 && K.bongLuc ? [bong0[0], bong0[1], bong0[2], bong0[3] * K.bongLuc(k)] : bong0;
         const mVe = typeof m.ton === "object" && "ruot" in m.ton && m.ton.doi ? { ...m, ton: { ...m.ton, ruot: m.ton.doi(k - giay[i]) } } : m;
-        const p = { m: mVe, s, x: gx + m.x, y: hy + m.y, cuonY: cuon.y, duc, tam, mat, ca: K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca };
+        const p = { m: mVe, s: m.san ? { ...s, x: s.x * m.co, y: s.y * m.co } : s, x: gx + m.x, y: hy + m.y, cuonY: cuon.y, duc, tam, mat, ca: K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca };
         if (luot === "chu" && m.bangMau && !mat) {
           const tren = thuTu.slice(thuTu.findIndex((t) => t.i === i) + 1).flatMap((t): ManhBang[] => { const u = luc(t.m, t.i); return u && t.m.bangMau ? [{ m: t.m, s: u, x: gx + t.m.x, y: hy + t.m.y }] : []; });
           return <VeBang key={i} m={m} s={s} x={gx + m.x} y={hy + m.y} bang={m.bangMau} duc={duc} tren={tren} nenCon={nenCon?.(khung) ?? 1} />;

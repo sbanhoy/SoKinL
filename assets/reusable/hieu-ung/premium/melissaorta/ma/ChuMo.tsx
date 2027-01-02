@@ -8,6 +8,7 @@ import { type Ra, type RaRieng, type TrangThai, banHut, dangTat, trangThai } fro
 import { chiaTu, demTu, tachCau } from "./khoa";
 import { KIEU_MO, type KieuMo, type TuyChon, tenKieu } from "./kieu";
 import { type BonGoc, gocLuc, maTran } from "./mat";
+import { type ManhBang, VeBang } from "./BangMau";
 import { TiaSang } from "./TiaSang";
 import { type ManhTia, TiaToa } from "./TiaToa";
 import { baKenh, mucSan } from "./tron-tuyen";
@@ -168,6 +169,8 @@ export type ChuMoProps = Partial<TuyChon> & {
   bam?: (khung: number) => { tiLe?: number; quanh?: [number, number]; x?: number; y?: number; /** px nhoè dọc thêm vì cảnh chạy */ nhoeY?: number; /** nhoè dọc trên mỗi px cách `quanh`, khi máy phóng nhanh */ nhoeToa?: number };
   /** cú lắc, đung đưa của cả khối bắt đầu muộn bấy nhiêu khung (30 hình/giây): đặt bằng mốc từ nhấn khi từ nhấn nói sau, để từ nhấn mới là chữ mang cú lắc như gốc */
   khoiTre?: number;
+  /** chỉ cho kiểu tra bảng màu (111): nền đang bị phủ tối thì còn bao nhiêu phần sáng ở khung này, mặc định 1 = không phủ */
+  nenCon?: (khung: number) => number;
   /** false cho video minimal (UU-TIEN.md cấm chớp) */
   chop?: boolean;
 };
@@ -195,7 +198,7 @@ const gioVao = (K: KieuMo, khoi: Khoi, soTu: number, moc: number[] | undefined, 
   return khoi.mieng.map((m, i) => { const { tu, j } = cho[m.theoTruoc ? i - 1 : i]; return (moc[tu] * 30) / fps + (m.cungTu ? 0 : j); });
 };
 
-export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau, bam, khoiTre = 0 }) => {
+export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop = true, nen = "toi", luiDuoi = 0, dan, dinhDau, bam, khoiTre = 0, nenCon }) => {
   const { fps } = useVideoConfig();
   const m60 = fps / 60;
   const khung = useCurrentFrame();
@@ -238,6 +241,8 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
     const s = theoTre && trangThai({ k: k - giay[i], vao: theoTre.vao(tre, m), ra: ktK === undefined ? undefined : { kieu: "rieng", k: ktK + K.raLech(i, n, m, tre) - giay[i], ham: (g) => theoTre.ra(g, tre, m) } });
     return s ? [{ m, s, x: gx + m.x, y: hy + m.y, t: 2 * (k - giay[i]) }] : [];
   }) : [];
+  /** Trạng thái của một mảnh lúc này, cho kiểu tra bảng màu: mảnh dưới phải biết mảnh trên đang ở đâu để khoét. */
+  const luc = (m: Mieng, i: number) => trangThai({ k: k - giay[i], vao: m.vao, ra: ktK === undefined || typeof K.ra !== "function" ? undefined : { kieu: "rieng", k: ktK + K.raLech(i, n, m, giay[i] - dauTien) - giay[i], ham: (g) => (K.ra as RaRieng)(g, m.hang, m.ra) } });
   const thuTu = khoi.mieng.map((m, i) => ({ m, i })).sort((a, b) => (a.m.lop ?? 0) - (b.m.lop ?? 0) || a.i - b.i);
   return (
     <>
@@ -266,6 +271,10 @@ export const ChuMo: React.FC<ChuMoProps> = ({ kieu, cau, hop, bd, kt, moc, chop 
         const bong: Bong | null = bong0 && K.bongLuc ? [bong0[0], bong0[1], bong0[2], bong0[3] * K.bongLuc(k)] : bong0;
         const mVe = typeof m.ton === "object" && "ruot" in m.ton && m.ton.doi ? { ...m, ton: { ...m.ton, ruot: m.ton.doi(k - giay[i]) } } : m;
         const p = { m: mVe, s, x: gx + m.x, y: hy + m.y, cuonY: cuon.y, duc, tam, mat, ca: K.lacTu ? { ...ca, xoay: (ca?.xoay ?? 0) + K.lacTu(k - giay[i], m.hang === hangCuoi) } : ca };
+        if (luot === "chu" && m.bangMau && !mat) {
+          const tren = thuTu.slice(thuTu.findIndex((t) => t.i === i) + 1).flatMap((t): ManhBang[] => { const u = luc(t.m, t.i); return u && t.m.bangMau ? [{ m: t.m, s: u, x: gx + t.m.x, y: hy + t.m.y }] : []; });
+          return <VeBang key={i} m={m} s={s} x={gx + m.x} y={hy + m.y} bang={m.bangMau} duc={duc} tren={tren} nenCon={nenCon?.(khung) ?? 1} />;
+        }
         return luot === "bong" ? (bong ? <VeLop key={`b${i}`} {...p} bong={bong} lop="bong" /> : null) : <VeMieng key={i} {...p} bong={K.bongDuoi ? null : bong} />;
       }))}
       {manhTia.length ? <TiaToa manh={manhTia} /> : null}

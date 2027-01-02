@@ -39,6 +39,7 @@ const TEP: Array<[string, string, FontFaceDescriptors]> = [
   ["MoKhoiNguc", "KhoiNgucVN-900.ttf", { weight: "900" }], // 011 «¡Atención / Lehigh / Acres»: thân Khối Thô, nét ngang dày hơn, s League Spartan, khe từng cặp chữ đo theo gốc (assets/reusable/fonts/khoi-nguc)
   ["MoSoNguc", "SoNguc-900.ttf", { weight: "900" }], // 011: chỉ có chữ số, vẽ theo khung gốc (assets/reusable/fonts/so-nguc-melissa)
   ["MoKhoiMat", "KhoiMatVN-Italic-300.ttf", { weight: "300", style: "italic" }], ["MoKhoiMat", "KhoiMatVN-600.ttf", { weight: "600" }], // 027 «primary / bath»: Inter, nét đứng và chữ t hạ bằng nhau, nghiêng 10 độ (assets/reusable/fonts/khoi-mat)
+  ["MoKhoiMai", "KhoiMaiVN-770.ttf", { weight: "770" }], ["MoKhoiMai", "KhoiMaiVN-Italic-500.ttf", { weight: "500", style: "italic" }], // 111 «Duplex», «Lehigh»: Inter và Inter Tight, chữ e g cắt ngang, khe từng chữ đo theo gốc (assets/reusable/fonts/khoi-mai)
   ["MoBaloo", "Baloo2-ExtraBold.ttf", { weight: "800" }], ["MoOswald", "Oswald-VF.ttf", { weight: "200 700" }], ["MoBodoni", "LibreBodoni-Italic-VF.ttf", { weight: "400 700", style: "italic" }],
 ];
 

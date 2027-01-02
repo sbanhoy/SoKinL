@@ -2,7 +2,19 @@
 
 Chữ nằm bẹp trên sàn hoặc mặt đất, xoay và co đúng theo máy.
 
-**Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** mốc 066 khớp 84/100
+**Họ:** Dán vào kiến trúc · **Điểm:** 4/5 · **Đã dựng nhại:** rồi, đo lại theo gốc 066 ngày 02/01/2027, anh Long duyệt 02/01/2027
+
+## Đo lại 02/01/2027 theo 066 (thắng mọi số của mốc 066 ở dưới)
+
+- **Dùng khi:** có mảng sàn trống và đo được bốn góc sàn theo từng khung (truyền `dan`). Hai dòng, dòng dưới là từ khoá: `khu dân cư|*đáng sống nhất*`. Mốc 031 (neon) và 048 (nhìn từ trên) chưa đo lại.
+- **Font:** Khối Sàn (`KhoiSanVN-900`, từ Kumbh Sans 900 làm đậm thêm, G và S dáng Montserrat, dấu Montserrat, đều OFL), viết hoa hết. Không phải Lexend.
+- **Bố cục:** mỗi dòng chụm phối cảnh riêng. Dòng trên cỡ 1,45 lần dòng dưới, cao 1,89 lần, chụm thêm 0,2816 mỗi em, khe chữ 0,14 em; dòng dưới theo đúng mặt sàn, khe chữ 0,014.
+- **Màu:** dòng trên #F4FBFB, từ khoá #030405, đặc, không bóng.
+- **Nhịp:** cả cụm vào một phát (`nhipGoc`, `mot-phat.json`). Hai dòng cùng ló, sáng dần trái sang phải, rõ hẳn sau 20 khung (30 hình/giây); cả dòng thu từ 1,14 về 1 và trượt về phía người xem. Không nhoè.
+- **Ra:** loé trắng xoá, tắt hẳn trong 4 khung (30 hình/giây).
+- **Chữ Việt:** đã xem hình «mặt sàn» (một dòng), «sảnh lớn / nền đá / bóng loáng» (ba dòng), «sân / rộng», «chỉ từ 2,5 tỷ / ở ngay», «một mặt bằng / hộ gia đình», «khu vườn nhiệt đới / ngay dưới chân nhà». Hai mép nghiêng mạnh: dấu huyền ở mép trái trông như dấu sắc, dấu sắc ở mép phải ngả ngược lại, nên chọn câu có dấu khó nằm gần giữa. Ba dòng thì hai dòng trên nhỏ và nhạt, nên ưu tiên hai dòng.
+- **Trong kit:** `TuDong` chưa truyền `dan` và chưa có bước đo mặt sàn, nên máy chưa tự chọn kiểu này. Thiếu `dan` thì chữ đứng thẳng, không nằm sàn.
+- **Khác gốc:** lúc loé, gốc cháy chữ từ hai mép vào và ngả nâu, bản này mờ đều, xám.
 
 ## Tiếng
 

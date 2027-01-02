@@ -2,7 +2,16 @@
 
 Khối 4 mảnh chữ khoá chặt, mỗi mảnh bay vào từ một hướng, màu tự đảo theo nền sáng tối phía sau.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo lại theo gốc 111 ngày 02/01/2027, anh Long duyệt 02/01/2027
+
+## Đo lại 02/01/2027 theo 111 (thắng mọi số ở dưới)
+
+- **Nhịp:** gốc 29,97 hình/giây. Cả cụm vào một phát (`nhipGoc`, `mot-phat.json`): từ khoá từ dưới lên trước, hai từ serif từ trái sau 1 khung, dòng thường từ phải sau 3 khung. Ra mờ tại chỗ, mỗi mảnh 5 khung: dòng thường, từ khoá sau 2 khung, serif sau 4 khung; khung thứ 9 là hết.
+- **Font:** Khối Mai (`KhoiMaiVN`, từ Inter và Inter Tight, OFL): từ khoá nét 770, dòng thường nét 500 nghiêng; serif là Castoro nghiêng. Cả khối ép ngang khoảng 0,91.
+- **Màu:** KHÔNG phải mix-blend difference. Màu chữ chỉ theo độ sáng nền, tra bảng 18 mức (`bangMau`, `BangMau.tsx`): nền tối chữ gần trắng, nền vừa chữ vàng hoặc xanh ngọc, nền sáng chữ nâu vàng hoặc xanh dương. Mảnh trên khoét khỏi mảnh dưới nên chỗ đè không ra vết đen. Không dán lên mặt phẳng (`dan`) được.
+- **Phủ tối:** không cần. Cảnh nào có phủ tối thì truyền `nenCon` (phần sáng còn lại).
+- **Chữ Việt:** câu có dấu chừa khe 6 px và dời ngang cho đuôi chữ, dấu rơi vào khe. Câu không dấu giữ số đo gốc, đuôi y đè từ khoá.
+- Câu dài («Biệt thự / gần Nguyễn Huệ») vẫn vừa hộp nhưng chữ nhỏ hẳn: dòng cuối nên từ 3 tiếng trở xuống.
 
 ## Tiếng
 
@@ -16,7 +25,7 @@ Phủ nền đen 35% trong 8 khung. Hộp gốc (160,410): your serif nghiêng c
 
 Câu chốt tên sản phẩm và địa điểm trên cảnh bay hoặc cảnh có nền nhiều mảng sáng tối.
 
-**Cân nhắc lại khi** (gợi ý của người chép, không phải luật): nền sáng 45-55% hoặc nhiều mảng màu vụn; công cụ dựng không trộn lớp được.
+**Cân nhắc lại khi** (gợi ý của người chép, không phải luật): nền sáng 45-55% hoặc nhiều mảng màu vụn; công cụ dựng không có `backdrop-filter`.
 
 ## Việt hoá
 

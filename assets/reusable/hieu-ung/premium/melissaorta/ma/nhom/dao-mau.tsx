@@ -26,6 +26,7 @@ const VAI_THEM = {
   daoSo: { ho: "MoSoNguc", net: 900, gian: 0 }, // «19», «10» 011: số có mỏ xéo, đuôi 9 thẳng, lỗ tròn nhỏ; Poppins sai dáng (anh Long 29/12)
   nguc: { ho: "MoKhoiNguc", net: 900, gian: 0 }, ngucSit: { ho: "MoKhoiNguc", net: 900, gian: -0.03 }, ngucKhit: { ho: "MoKhoiNguc", net: 900, gian: -0.05 /* gốc hở 5-8 px giữa hai chữ cái; -0,08 khớp bề ngang nhưng nét dày làm dính chữ */ }, // 011, dò khớp từng chữ cái 02/01/2027
   canhTo: { ho: "MoPoppins", net: 700, gian: -0.091 }, canhNho: { ho: "MoPoppins", net: 700, gian: -0.0825 }, // «NOT / HERE» 038, dò khớp từng điểm ảnh 02/01/2027
+  maiDam: { ho: "MoKhoiMai", net: 770, gian: -0.0703, ep: 0.897 }, maiXien: { ho: "MoKhoiMai", net: 500, nghieng: true, gian: -0.0359, ep: 0.919 }, maiSerif: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068, ep: 0.911 }, // «Duplex», «Lehigh», «your» «in» 111: dò khớp từng chữ cái 02/01/2027, cả khối bị ép ngang
   daoSerifManh: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
 } as const satisfies Record<string, Vai>;
 Object.assign(VAI, VAI_THEM);
@@ -58,33 +59,52 @@ const raMo = (dai: number, x = 0): RaRieng => (g) => (g >= dai ? null : { duc: 1
 const raBay = (cao: number, dai: number, mu: number, nhoe: number): RaRieng => (g) => (g >= dai ? null : { y: -cao * Math.pow(g / dai, mu), nhoeY: nhoe * (g / dai), duc: 1 - Math.pow(g / dai, 2.6) });
 
 /* ---------- 1. difference-lockup-converge (111) ---------- */
-const DUONG = [1, 0.8, 0.65, 0.43, 0.31, 0.23, 0.15, 0.08, 0.04, 0.015, 0]; // đo đỉnh chữ D từng khung
-const hoiTu = (D: number, huong: Vao["huong"], nhoe: number) => bang(DUONG.map((x) => x * D), huong, 9, nhoe);
-const HOI = { khoa: hoiTu(152, "len", 0.45), tren: hoiTu(100, "phai", 0.9), canh: hoiTu(65, "phai", 1.2), duoi: hoiTu(140, "trai", 0.7) };
+/** Đo từng khung 29,97 hình/giây (02/01/2027, dong/36/v3/chay36.py), số cuối là lúc yên. Mỗi mảnh: quãng còn lại (px), nhoè theo hướng đi, độ rõ. */
+type DuongHoi = { di: readonly number[]; nhoe: readonly number[]; ro: readonly number[]; /** phần màu đã theo nền (pha36.py) */ pha: readonly number[]; ngang?: readonly number[] };
+const DI_MEM = { di: [147.5, 92.5, 56.9, 33.5, 17.6, 7.6, 2, 0.3, 0], nhoe: [19, 15.3, 8.6, 5.1, 3.2, 2, 1.3, 0.4, 0] };
+const RO_MEM = [0.2, 0.47, 0.81, 0.95, 1], PHA_MEM = [0, 0, 0.06, 0.2, 0.35, 0.56, 0.76, 0.9, 0.95, 1];
+const HOI_TU = {
+  khoa: { di: [155.1, 118.2, 89.1, 66, 47.5, 33, 21.9, 13.2, 7.2, 3.5, 1.2, 0.2, 0], nhoe: [14, 10.4, 7.6, 5.9, 4.4, 2.9, 2.7, 1, 0.4, 0], ngang: [4, 2.6, 1.8, 1.7, 1.2, 0.6, 0.5, 0], ro: [0.45, 0.67, 0.76, 0.87, 0.92, 0.96, 0.97, 0.99, 1], pha: [0, 0.04, 0.18, 0.3, 0.42, 0.52, 0.69, 0.76, 0.83, 0.91, 1] },
+  tren: { ...DI_MEM, ro: RO_MEM, pha: PHA_MEM },
+  canh: { ...DI_MEM, ro: RO_MEM, pha: PHA_MEM },
+  duoi: { di: [140, 81.1, 45.6, 23.5, 9.9, 2.6, 0.5, 0], nhoe: [23, 14.9, 9.1, 5.4, 3.3, 1.3, 0.5, 0], ro: [0.38, 0.83, 0.97, 1], pha: [0, 0.01, 0.1, 0.34, 0.62, 0.79, 0.87, 0.94, 1] },
+} satisfies Record<string, DuongHoi>;
+const vaoHoi = (d: DuongHoi, huong: "len" | "phai" | "trai"): Vao => ({ D: d.di[0], r: 0.7, mo: 9, huong, nhoe: 0, tuDo: (k) => {
+  const [x, n] = [noi(d.di, k), noi(d.nhoe, k)];
+  return { duc: noi(d.ro, k), phaMau: noi(d.pha, k), ...(huong === "len" ? { y: x, nhoeY: n, nhoeX: noi(d.ngang ?? [0], k) } : { x: huong === "phai" ? -x : x, nhoeX: n }) };
+} });
+const HOI = { khoa: vaoHoi(HOI_TU.khoa, "len"), tren: vaoHoi(HOI_TU.tren, "phai"), canh: vaoHoi(HOI_TU.canh, "phai"), duoi: vaoHoi(HOI_TU.duoi, "trai") };
 const BONG_HOI: Mieng["bong"] = [3, 4, 4, 0.5];
-/** Gốc 111: nền tối và trung tính chữ sáng kịch trần, chỉ nền thật sáng mới sẫm về nâu vàng hoặc xanh dương. */
-const RUC_VANG: Mieng["ruc"] = { nhan: 1.6, san: "#C9A02E" };
-const RUC_NGOC: Mieng["ruc"] = { nhan: 1.6, san: "#4A7FB3" };
+/** Màu chữ theo độ sáng nền 0, 15, ... 255, đo 11 khung yên (mau36b.py, dung sai 2-9 mức). Gốc chỉ có nền tới 165, từ đó trở lên giữ nguyên mức cuối. */
+const BANG_VANG: Mieng["bangMau"] = [[250, 250, 230], [250, 250, 226], [250, 250, 219], [250, 248, 191], [250, 246, 168], [250, 246, 161], [244, 241, 150], [230, 224, 123], [212, 195, 85], [193, 162, 42], [187, 153, 30], [187, 153, 30], [187, 153, 30], [187, 153, 30], [187, 153, 30], [187, 153, 30], [187, 153, 30], [187, 153, 30]];
+const BANG_NGOC: Mieng["bangMau"] = [[238, 251, 251], [234, 251, 249], [206, 250, 245], [182, 250, 243], [170, 250, 242], [165, 250, 240], [161, 249, 238], [136, 222, 220], [62, 118, 158], [51, 97, 139], [48, 93, 135], [45, 92, 133], [45, 92, 133], [45, 92, 133], [45, 92, 133], [45, 92, 133], [45, 92, 133], [45, 92, 133]];
+const LOP_HOI = { khoa: 1, thuong: 2, mem: 8, tren: 9 } as const;
+/** Cỡ chữ và bước chân đo ở khung yên: từ khoá 190,9; dòng thường 186,8; serif đứng riêng 144,9; serif đứng cùng dòng 199,9 và nâng 52. */
 const lockup: KieuMo["dung"] = (tho) => {
   const cau = canKhoa(tho);
-  const ve = (d: Cum[]) => (d.every((c) => c.loai === "mem")
-    ? chu(loi(d), vai("daoSerifManh"), 178, HOI.tren, { ton: { dao: "#B0FFF5" }, lop: 9, bong: BONG_HOI, ruc: RUC_NGOC })
+  const them = (bangMau: Mieng["bangMau"], lop: number): Partial<Mieng> => ({ ton: { dao: "#ffffff" }, lop, bong: BONG_HOI, bangMau, mauGoc: bangMau === BANG_VANG ? [205, 201, 126] : [130, 195, 186] });
+  const memThuan = (i: number) => cau[i].every((c) => c.loai === "mem");
+  const ve = (d: Cum[], i: number) => (memThuan(i)
+    ? chu(loi(d), vai("maiSerif"), 144.9, HOI.tren, them(BANG_NGOC, LOP_HOI.tren))
     : tron(d, (c) => {
-      if (c.loai === "khoa") return chu(c.s, "grotDam", 200, HOI.khoa, { ton: { dao: "#FFFFB0" }, lop: 1, bong: BONG_HOI, ruc: RUC_VANG });
+      if (c.loai === "khoa") return chu(c.s, vai("maiDam"), 190.9, HOI.khoa, them(BANG_VANG, LOP_HOI.khoa));
       // chữ cao, dấu trên thì không nâng: nâng là đâm vào chân từ khoá (anh Long 27/12: xen vào nhau nhưng không đè nhau)
-      if (c.loai === "mem") return doi(chu(c.s, "castoro", 240, HOI.canh, { ton: { dao: "#F4FFFB" }, lop: 8, bong: BONG_HOI, ruc: RUC_NGOC }), 0, /^[aceghmnopqrsuvwxyzạẹọụịi]+$/.test(c.s) && !/i.$|h/.test(c.s) ? -50 : 0);
-      return chu(c.s, vai("daoNghieng5"), 200, HOI.duoi, { ton: { dao: "#B0FFF5" }, lop: 2, bong: BONG_HOI, ruc: RUC_NGOC });
-    }, 20));
+      if (c.loai === "mem") return doi(chu(c.s, vai("maiSerif"), 199.9, HOI.canh, them(BANG_NGOC, LOP_HOI.mem)), 0, /^[aceghmnopqrsuvwxyzạẹọụịi]+$/.test(c.s) && !/i.$|h/.test(c.s.replace(/^in$/, "n")) ? -52 : 0);
+      return chu(c.s, vai("maiXien"), 186.8, HOI.duoi, them(BANG_NGOC, LOP_HOI.thuong));
+    }, 18));
   const cac = cau.map(ve);
-  const thut = (i: number) => (cau[i][0].loai === "mem" ? 0 : co_(cau[i], "khoa") ? 76 : 96);
+  const thut = (i: number) => (memThuan(i) ? 0 : co_(cau[i], "khoa") ? 76 : cau[i].some((c) => c.loai === "mem") ? 0 : 163);
+  const viet = cau.some((d) => /[^\x00-\x7f]/.test(loi(d)));
   return doc(cac.map((n, i): HangXep => {
-    const memThuan = cau[i].every((c) => c.loai === "mem");
-    if (!memThuan) return { n, khe: 6, lui: thut(i), nguong: 0, cacLui: [-40, -28, -16, 16, 28, 40, 52].map((x) => Math.max(0, thut(i) + x)) }; // dời ngang để đuôi y, g rơi vào khe, không đè nét
+    const buoc = i === 0 ? 0 : memThuan(i) ? 140 : memThuan(i - 1) ? 122.6 : 159.8;
     const canh = cac[i + 1] ?? cac[i - 1];
-    const phai = canh ? thut(i + 1 < cac.length ? i + 1 : i - 1) + beNgangNhom(canh) + 40 - beNgangNhom(n) : 0;
-    return { n, khe: 20, buoc: 88, lui: Math.max(0, phai), nguong: 0, cacLui: [0, 20, 40, 60, 80, 100, 120, 140].map((x) => Math.max(0, phai - x)) }; // canh phải, thò ra ngoài từ to 40 px
+    const lui = memThuan(i) && canh ? Math.max(0, thut(i + 1 < cac.length ? i + 1 : i - 1) + beNgangNhom(canh) + 43 - beNgangNhom(n)) : thut(i); // serif đứng riêng: canh phải, thò ra ngoài từ to 43 px
+    if (!viet) return { n, khe: -60, de: 60, deDau: 60, deNang: 60, buoc, lui, cacLui: [] }; // câu không dấu: đúng số đo gốc, đuôi y đè từ khoá
+    return { n, khe: 6, deDau: 6, deNang: 6, buoc, lui, nguong: buoc, cacLui: [0, -40, -28, -16, 16, 28, 40, 52].map((x) => Math.max(0, lui + x)) }; // dời ngang để dấu, đuôi y g rơi vào khe; chỗ đè lên nhau bị đảo thành vết đen
   }));
 };
+const LUC_HOI = (m: Mieng) => (m.lop === LOP_HOI.khoa ? 0 : m.lop === LOP_HOI.thuong ? 3 : 1);
+const RA_HOI: RaRieng = (g) => (g >= 5 - 1e-6 ? null : { duc: 1 - (g + 1) / 6 });
 
 const noi = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, k - i)); };
 /* ---------- 2. difference-pastel-keyword (097, 043, 108, 042) ---------- */
@@ -346,7 +366,7 @@ const GOC_PASTEL = { ra: raMo(4), raLech: () => 0, bong: BONG_NHO } as const;
 export const KIEU: Record<string, KieuMo> = {
   "difference-lockup-converge": {
     nguon: "111 «your / Duplex / in Lehigh»; *từ khoá* từ dưới, _serif_ từ trái, dòng thường từ phải; nền làm tối 35%",
-    dung: lockup, nhip: (_i, m) => m.hang + (m.lop === 1 ? 0 : m.lop === 9 ? 1 : m.lop === 8 ? 0 : 1.5), ra: raMo(6), raLech: (i, n) => (n - 1 - i) * 2, bong: [3, 4, 4, 0.5],
+    bongDuoi: true, nhipGoc: true, dung: lockup, nhip: (_i, m) => LUC_HOI(m), ra: RA_HOI, /* dòng thường tan trước, rồi từ khoá, rồi serif */ raLech: (_i, _n, m) => (m.lop === LOP_HOI.thuong ? 0 : m.lop === LOP_HOI.khoa ? 2 : 4), bong: [3, 4, 4, 0.5],
   },
   "difference-pastel-keyword": {
     nhipGoc: true,

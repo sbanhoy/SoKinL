@@ -30,7 +30,7 @@ Cắt gọn 18/12/2026 (anh Long gật): chỉ giữ trạng thái + bẫy hay d
 1. Video nghiệm thu trọn quy trình: **xong 01/01/2027** (Janu ver3e).
 2. **Nhạc:** chưa tự sinh. Có 10 bài sẵn (`$MTH_MUSIC_DIR`) và kho CC0 (`tools/music-pick.sh`). ACE-Step chưa cài trên VPS (cần ≥ 12 GB trống, máy 2 nhân); Flow tốn credit, phải có anh duyệt.
 3. Anh nhận xét bản thử `vid1214-skillcon` (bản mới nhất v4, 18/12).
-4. Content ID nhạc «02 Long Bed» chưa kiểm, bắt buộc trước khi đăng.
+4. Content ID nhạc «02 Long Bed» **chưa kết luận**, bắt buộc trước khi đăng. Xem 02/01/2027: trang bài trên Pixabay không có chữ nào về Content ID, có nhãn «AI generated»; FAQ Pixabay nói bài đã đăng ký thì có biểu tượng khiên và nút «Download certificate». Trình duyệt của máy bị Pixabay chặn (403) nên chưa nhìn được khiên: phải mở bằng Chrome đã đăng nhập. Không có khiên vẫn chưa chắc; chắc nhất là tải video lên YouTube ở chế độ riêng tư rồi xem mục Bản quyền.
 5. C1: bản tác giả và master lượt 1 không có trên VPS nên bản vá 30/12 mới thử trên chữ vẽ biết trước độ đậm, chưa chạy lại trên hai video hiệu chuẩn gốc.
 
 ## Chạy trên Mac (cũ, trước 29/12)

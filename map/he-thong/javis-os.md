@@ -1,6 +1,6 @@
 ---
 loai: he-thong
-cap_nhat: 2026-12-30
+cap_nhat: 2027-01-02
 nguon: ~/javis-os/compose.yml; settings.json (đọc 29/12); sokinl-ws/.agents/state/HANDOFF-team-javis.md
 chu_so_huu: anh-long
 ---
@@ -28,7 +28,7 @@ chu_so_huu: anh-long
 - Javis đọc được 245 trang tài liệu xưởng đã lọc: bản đồ này (45 trang), skill, kit, tài liệu Studio. Muốn hỏi về xưởng thì chọn bộ não «SoKinL» ở góc trái trên; «Brain Default» vẫn là não mặc định.
 - Là bản chép, không phải thư mục gốc: `~/javis-os/tai-lieu/sokinl`, gắn chỉ đọc vào `/brains/SoKinL/sources/sokinl`. Bộ nhớ và wiki của bộ não này Javis vẫn ghi được.
 - Tài liệu xưởng đổi thì chạy tay `bash ~/javis-os/tai-lieu/cong-cu/cap-nhat.sh`, không cần khởi động lại. Repo lấy từ bản đã commit. Gặp thứ giống khoá, số điện thoại, địa chỉ máy thì lệnh tự dừng.
-- Danh sách trang: `giu-map.txt`, `giu-repo.txt` cạnh lệnh đó. Thêm trang mới phải soi khoá và thông tin khách trước, vì nội dung Javis đọc được gửi tới não đang dùng.
+- Danh sách trang: `giu-map.txt`, `giu-repo.txt`, `giu-skill.txt` cạnh lệnh đó. `giu-skill.txt` (anh Long duyệt 02/01/2027) là trang skill chỉ có ở `~/kho-mac/skills` nên `sources/du-an/skills` không có: hiện gồm `SKILL.md` của `sokinl-tach-loi` và `sokinl-thumbnail-intro`, không kèm script. Thêm trang mới phải soi khoá và thông tin khách trước, vì nội dung Javis đọc được gửi tới não đang dùng.
 - Hỏi thử: `sudo -n docker exec -i javis timeout 110 python3 - hoi < ~/javis-backup-20261229-sokinl/hoi-sokinl.py`; đổi `hoi` thành `ghi` để thử ghi, phải bị từ chối.
 - Gỡ: bỏ dòng `tai-lieu/sokinl` trong `compose.yml` rồi áp cấu hình.
 

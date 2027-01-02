@@ -24,6 +24,7 @@ const VAI_THEM = {
   daoTay: { ho: "MoLuxurious", net: 400, gian: -0.01, gianTu: 0.06 }, // «Price» 042
   daoCastoro: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0177 }, // «wait» 121: dò khớp từng điểm ảnh 01/01/2027
   daoSo: { ho: "MoSoNguc", net: 900, gian: 0 }, // «19», «10» 011: số có mỏ xéo, đuôi 9 thẳng, lỗ tròn nhỏ; Poppins sai dáng (anh Long 29/12)
+  nguc: { ho: "MoKhoiNguc", net: 900, gian: 0 }, ngucSit: { ho: "MoKhoiNguc", net: 900, gian: -0.03 }, ngucKhit: { ho: "MoKhoiNguc", net: 900, gian: -0.05 /* gốc hở 5-8 px giữa hai chữ cái; -0,08 khớp bề ngang nhưng nét dày làm dính chữ */ }, // 011, dò khớp từng chữ cái 02/01/2027
   daoSerifManh: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
 } as const satisfies Record<string, Vai>;
 Object.assign(VAI, VAI_THEM);
@@ -209,20 +210,23 @@ const nhayDen: KieuMo["dung"] = (cau) => {
 const BONG_020: Mieng["bong"] = [0, 5.4, 2.4, 0.26];
 
 /* ---------- 5. difference-blend-chest-stack (011) ---------- */
-// 29/12 đo từng khung bằng bam33.py (work/2026-12-27-ttg-pro/dong/33): số = còn cách chỗ yên bao nhiêu px, vào từ trái. Dòng một và ba trườn gần 50 khung mới đứng hẳn;
-// dòng hai lao vào rồi đưa qua đưa lại suốt lúc giữ, không đứng im.
-const XA_MOT = [200, 182, 166.2, 154.5, 139.1, 127.8, 117.2, 107.5, 98.9, 90.5, 83.2, 76.7, 70.4, 64.6, 59.4, 54.7, 50.3, 46.3, 42.5, 39.1, 35.8, 32.9, 30.1, 27.5, 25.1, 23, 20.9, 19.1, 17.2, 15.7, 14.1, 12.8, 11.5, 10.3, 9.2, 8.2, 7.2, 6.4, 5.6, 4.9, 4.2, 3.7, 3.1, 2.7, 2.1, 1.8, 1.4, 1.1, 0.9, 0.7, 0.4, 0.3, 0.2, 0.1, 0];
-const XA_HAI = [336.3, 325.2, 312.8, 299.4, 284.2, 268.9, 252.4, 233.8, 213.4, 192.3, 171.7, 150.7, 129.1, 109.8, 93.4, 77.1, 62.5, 49.3, 38.3, 29.1, 21.6, 16.1, 12.6, 10.6, 9.9, 10.1, 11.2, 12.8, 14.8, 16.7, 18.5, 20.1, 21.2, 21.9, 22, 21.6, 20.6, 19.3, 17.4, 15.4, 13.1, 10.9, 8.6, 6.4, 4.5, 2.6, 1.2, 0, -0.8, -1.3, -1.6, -1.6, -1.4, -1.2];
-const XA_BA = [222, 205, 189, 173, 158.2, 146.4, 133.4, 121.3, 112.1, 102.6, 93.5, 85, 77.7, 70.8, 65, 59.3, 54.2, 49.3, 44.9, 40.7, 37.1, 33.4, 30.3, 27.4, 24.8, 22.3, 20.1, 17.9, 16, 14.1, 12.6, 11, 9.7, 8.4, 7.3, 6.3, 5.4, 4.5, 3.8, 3, 2.5, 1.9, 1.4, 1, 0.7, 0.4, 0.2, -0.1];
+// Đo lại 02/01/2027 (dong/33/v3: do33.py, do33b.py, bang33.py). Gốc 59,94 hình/giây, mỗi số một KHUNG 60 (bảng 29/12 bị đọc theo nhịp 30 nên chữ chạy chậm gấp đôi).
+// XA = còn cách chỗ yên bao nhiêu px (vào từ trái); VET = bề dài vệt màn trập, px; RO = độ rõ (dòng ba: theo ánh sáng tuyến tính). Dòng hai lao vào, vọt lại, đưa qua một nhịp rồi mới đứng.
+const XA_MOT = [196, 187.3, 173.3, 156.2, 142.3, 129.3, 117.4, 107.7, 99.3, 91.1, 83.5, 76.9, 70.8, 65.1, 59.7, 54.9, 50.5, 46.5, 42.8, 39.2, 35.9, 32.9, 30.1, 27.5, 25.2, 23, 21, 19.1, 17.4, 15.8, 14.3, 12.9, 11.6, 10.4, 9.3, 8.3, 7.3, 6.5, 5.7, 5, 4.2, 3.7, 3.1, 2.6, 2.2, 1.8, 1.4, 1.2, 0.9, 0.7, 0.4, 0.3, 0.2, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+const XA_HAI = [338, 327.6, 315.3, 301.5, 286.5, 270.8, 254.6, 236.2, 217.2, 197.7, 177, 155.5, 136.1, 115.8, 97.7, 81, 65.5, 51.7, 40.9, 31.5, 24, 18.3, 14.6, 12.3, 11.5, 11.7, 12.9, 14.5, 16.4, 18.4, 20.2, 21.8, 22.8, 23.5, 23.6, 23.2, 22.3, 21, 19.1, 17.1, 14.9, 12.6, 10.3, 8, 6.1, 4.2, 2.7, 1.6, 0.8, 0.2, 0];
+const XA_BA = [240.5, 224.6, 206.3, 186.2, 169.2, 153.4, 139.6, 126.7, 115.3, 104.8, 95.5, 86.7, 79.2, 72.3, 66.1, 60, 54.6, 49.7, 45.4, 41.1, 37.3, 33.8, 30.5, 27.9, 25.2, 22.6, 20.3, 18.3, 16.3, 14.5, 12.9, 11.4, 10, 8.7, 7.6, 6.6, 5.7, 4.9, 4.1, 3.3, 2.8, 2.3, 1.8, 1.3, 1, 0.7, 0.5, 0.3, 0.1, 0, 0];
+const VET_MOT = [22.7, 34.7, 38.8, 32.1, 29, 26.9, 23.5, 20.5, 19.3, 18.1, 15.9, 14.5, 13.4, 12.9, 11.6, 11.1, 10.1, 10.2, 10.2, 8.7, 7.7, 7.4, 6.6, 6.2, 5.5, 4.9, 4.6, 4.1, 3.9, 3.4, 2.8, 2.5, 2.5, 0, 0, 0, 0];
+const VET_HAI = [20.1, 31.8, 32.7, 32.9, 34.4, 35.7, 38, 39.8, 42.6, 44, 44.2, 45.1, 45.1, 42.8, 40, 37.2, 33.6, 28.4, 22.8, 18.3, 13.8, 10.7, 7.3, 3.3, 0];
+const VET_BA = [24.2, 37, 36.4, 32.2, 28, 24.5, 21.2, 19.3, 16.9, 15.5, 14.7, 13.1, 12.6, 10.9, 9.6, 10, 9.9, 9.5, 8.4, 7.7, 6.9, 5.8, 5.5, 7.2, 0];
+const RO_MOT = [0.27, 0.49, 0.63, 0.72, 0.78, 0.82, 0.85, 0.87, 0.9, 0.9, 0.91, 0.92, 0.92, 0.93, 0.94, 0.94, 0.94, 0.95, 0.96, 0.96, 0.96, 0.97, 0.97, 0.97, 0.97, 0.97, 0.98, 0.98, 0.98, 0.98, 0.98, 0.98, 0.98, 1];
+const RO_HAI = [0.4, 0.67, 0.81, 0.89, 0.93, 0.97, 1];
+const RO_BA = [0.08, 0.24, 0.37, 0.47, 0.55, 0.62, 0.68, 0.72, 0.74, 0.76, 0.79, 0.83, 0.84, 0.85, 0.86, 0.89, 0.91, 0.92, 0.93, 0.94, 0.94, 0.95, 0.95, 0.96, 0.96, 0.96, 0.96, 0.97, 0.97, 0.97, 0.98, 0.98, 0.98, 0.98, 1];
 const tra = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); return b[i] + ((b[i + 1] ?? b[i]) - b[i]) * Math.min(1, Math.max(0, k - i)); };
-/** Nhoè ngang đo được bằng 0,8 lần tốc độ (px mỗi khung). */
-const nhoeTheo = (b: readonly number[], k: number) => 0.8 * Math.abs(tra(b, k + 0.5) - tra(b, Math.max(0, k - 0.5))) * (k < 0.5 ? 1 / (k + 0.5) : 1);
-const truotVao = (xa: readonly number[], ro: readonly number[]): Vao => ({ D: xa[0], r: 0.7, mo: 1, huong: "phai", nhoe: 0, tuDo: (k) => ({ x: -tra(xa, k), nhoeX: nhoeTheo(xa, k), duc: tra(ro, k) }) });
-const NGUC = {
-  mot: truotVao(XA_MOT, [0.35, 0.45, 0.55, 0.64, 0.71, 0.75, 0.79, 0.82, 0.84, 0.86, 0.88, 0.9, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1]),
-  hai: truotVao(XA_HAI, [0.25, 0.5, 0.66, 0.78, 0.8, 0.83, 0.86, 0.9, 0.93, 0.95, 0.97, 0.99, 1]),
-  ba: truotVao(XA_BA, [0.3, 0.45, 0.58, 0.67, 0.72, 0.78, 0.83, 0.88, 0.91, 0.94, 0.96, 0.98, 1]),
-};
+/** Vệt màn trập của hai cụm nối: 2,4 lần tốc độ (px mỗi khung 60). */
+const vetTheo = (b: readonly number[], f: number) => 2.4 * Math.abs(tra(b, f + 0.5) - tra(b, Math.max(0, f - 0.5))) * (f < 0.5 ? 1 / (f + 0.5) : 1);
+/** `k` tính theo nhịp 30, bảng theo khung 60 nên đọc ở 2k. */
+const truotVao = (xa: readonly number[], ro: readonly number[], vet?: readonly number[]): Vao => ({ D: xa[0], r: 0.7, mo: 1, huong: "phai", nhoe: 0, tuDo: (k) => ({ x: -tra(xa, 2 * k), hopX: vet ? tra(vet, 2 * k) : vetTheo(xa, 2 * k), duc: tra(ro, 2 * k) }) });
+const NGUC = { mot: truotVao(XA_MOT, RO_MOT, VET_MOT), hai: truotVao(XA_HAI, RO_HAI, VET_HAI), ba: truotVao(XA_BA, RO_BA, VET_BA) };
 /** Hai cụm nối của cùng câu («Este 19 / de diciembre», «a las / 10 A.M»): mỗi dòng một đường vào, một đường ra. */
 const XA_NOI = {
   ngayTren: [222, 200.7, 177.9, 154.9, 133.4, 116.1, 100.8, 87.5, 75.9, 65.9, 57.3, 49.8, 43.1, 37, 31.9, 27.4, 23.3, 19.7, 16.5, 13.9, 11.4, 9.3, 7.5, 6.1, 4.7, 3.5, 2.6, 1.8, 1.3, 0.8, 0.4, 0.3, 0.1, 0],
@@ -238,48 +242,50 @@ const NOI = {
 const LUOT_NGAY = [[0, 0, 0.1, 0.5, 0.9, 1.6, 2.4, 3.6, 4.7, 6.4, 8.1, 10.3, 12.6, 15.5, 18.4, 22.1, 26, 30.9, 35.8, 41.9, 48.2, 55.6, 64, 73.3, 84.1, 96.1, 109.7, 124.5, 140.5, 160.2, 181.5, 204, 224.1, 248, 274], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.2, 0.6, 1.3, 2.4, 3.9, 5.8, 8.2, 11.1, 14.7, 19, 24.2, 30.4, 37.6, 46.1, 56.2, 68.2, 82.6, 100.2, 119.9, 141.8, 165, 188.1, 214]];
 const LUOT_GIO = [[0, 0.1, 0.2, 0.5, 1.1, 1.7, 2.5, 3.4, 4.6, 5.9, 7.5, 9.2, 11.3, 13.5, 16.2, 19, 22.3, 25.9, 30.2, 34.6, 39.9, 45.4, 51.8, 58.6, 66.7, 74.9, 84.6, 94.7, 106.7, 119.1, 132.8, 149, 168.5, 190, 212, 232], [0, 0.1, 0.3, 0.5, 1, 1.4, 2.1, 2.9, 3.8, 5, 6.3, 7.8, 9.5, 11.4, 13.7, 16.1, 18.9, 22, 25.4, 29.3, 33.6, 38.3, 43.7, 49.5, 56.1, 63.6, 71.9, 81.1, 90.9, 101.9, 114.6, 129, 145.5, 164.5, 185.5, 207.5]];
 const MO_LUOT = [1, 0.98, 0.95, 0.91, 0.87, 0.83, 0.78, 0.73, 0.65, 0.53, 0.38, 0.25, 0.14, 0];
-const raLuot = (bs: readonly (readonly number[])[], tre: readonly number[]): RaRieng => (g, hang = 0) => {
+const raLuot = (bs: readonly (readonly number[])[], tre: readonly number[]): RaRieng => (g30, hang = 0) => {
+  const g = 2 * g30; // bảng theo khung 60
   const j = Math.min(bs.length - 1, hang); const b = bs[j]; const duc = tra(MO_LUOT, g - b.length + MO_LUOT.length - tre[j]);
-  return g >= b.length || duc <= 0 ? null : { x: tra(b, g), nhoeX: nhoeTheo(b, g), duc };
+  return g >= b.length || duc <= 0 ? null : { x: tra(b, g), hopX: vetTheo(b, g), duc };
 };
-/** Hai lớp của chữ nửa đảo cùng mờ `d` thì gộp lại rõ hơn `d`: trả độ rõ từng lớp để cả chữ rõ đúng D. */
-const roNua = (D: number) => (1.65 - Math.sqrt(2.7225 - 2.6 * D)) / 1.3;
-/** Cụm một mờ tại chỗ trong bốn khung, khung đầu đã bớt rõ; dòng hai là chữ nửa đảo. */
-const RA_TAI_CHO: RaRieng = (g, hang = 0) => (g >= 4 ? null : { duc: hang === 1 ? roNua(tra([0.96, 0.85, 0.64, 0.3, 0], g)) : tra(hang ? [0.9, 0.77, 0.62, 0.36, 0] : [0.87, 0.69, 0.5, 0.23, 0], g) });
-/** Bóng ma kéo sau chữ (anh Long chấm 27/12: «ảnh ảo mờ dài hơn»): bản sao trễ `tre` khung, nhoè ngang rất dài, tan khi chữ về chỗ. */
-const boBang = (b: readonly number[], k: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(k))); return b[i] + ((b[i + 1] ?? 0) - b[i]) * (k - Math.floor(k)); };
-const bongMa = (b: readonly number[], tre: number, dam: number): Vao => ({ D: 0, r: 0.5, mo: 1, huong: "phai", nhoe: 0, tuDo: (k) => {
-  const x = k < tre ? b[0] + (tre - k) * (b[0] - b[1]) * 0.8 : boBang(b, k - tre); const v = Math.max(0, x - boBang(b, k));
-  return { x: -x, nhoeX: 14 + 0.42 * v, duc: Math.min(1, 0.35 + k / 4) * dam * Math.min(1, Math.max(0, v - 18) / 45) };
-} });
-const keoBong = (s: string, co: number, b: readonly number[]): Nhom[] => [[1.5, 0.4], [3, 0.22]].map(([t, d]) => chu(s, "popDam", co, bongMa(b, t, d), { ton: { mau: "#F2F2F2" }, lop: 0, soTu: 0, theoTruoc: true, bong: null }));
+/** Chữ nửa đảo = lớp đảo nền, phủ 65% trắng. Lúc mờ gốc trộn theo ánh sáng tuyến tính: độ rõ từng lớp dò theo mỗi nấc 0,1 của độ rõ cả chữ. */
+const LOP_DAO = { tre: 0, D: 1, het: 0, mu: 0 }, LOP_PHU = { tre: 0, D: 2, het: 0, mu: 0 }; // đánh dấu hai lớp để lối ra nhận ra
+const RO_DAO = [0, 0.03, 0.082, 0.14, 0.201, 0.269, 0.348, 0.445, 0.57, 0.742, 1];
+const RO_PHU = [0, 0.017, 0.055, 0.107, 0.168, 0.237, 0.312, 0.392, 0.475, 0.562, 0.65];
+/** Cụm một mờ tại chỗ trong bốn khung 60, khung đầu đã bớt rõ; độ rõ nhân vào sau nên dòng hai để nguyên, từng lớp tự đổi. */
+const MO_TAI_CHO = [[0.893, 0.721, 0.543, 0.274, 0], [0.979, 0.851, 0.676, 0.353, 0], [0.86, 0.61, 0.36, 0.11, 0]] as const; // dòng ba đo được 0,81 0,549 0,307 0,082; nhích lên vì phép bù ba kênh ra nhạt trên áo đen
+const RA_TAI_CHO: RaRieng = (g, hang = 0, lop) => {
+  if (2 * g >= 4 - 1e-6) return null;
+  const D = tra(MO_TAI_CHO[Math.min(2, hang)], 2 * g);
+  return { duc: lop?.D === 1 ? tra(RO_DAO, 10 * D) : lop?.D === 2 ? tra(RO_PHU, 10 * D) / 0.65 : D };
+};
 /** 65% trắng thường phủ lên 100% đảo màu: đè chữ trắng ra xám #A6A6A6, đè da ra xanh nhạt. */
-const nuaDao = (s: string, co: number, vaoDo: Vao, chop?: readonly number[]): Nhom => {
-  const laSo = /^[\d.,%:/-]+$/.test(s); const kieu = laSo ? vai("daoSo") : "popDam"; const c = laSo ? 0.97 * co : co; // số thấp bằng chữ hoa bên cạnh
-  const vao: Vao = { ...vaoDo, tuDo: (k) => { const t = vaoDo.tuDo?.(k) ?? {}; return { ...t, duc: roNua(t.duc ?? 1) }; } };
+const nuaDao = (s: string, co: number, vaoDo: Vao, chop?: readonly number[], thuong: TenVai = vai("ngucSit")): Nhom => {
+  const laSo = /^[\d.,%:/-]+$/.test(s); const kieu = laSo ? vai("daoSo") : thuong; const c = co;
+  const vao = (b: readonly number[], m: number): Vao => ({ ...vaoDo, tuDo: (k) => { const t = vaoDo.tuDo?.(k) ?? {}; return { ...t, duc: tra(b, 10 * (t.duc ?? 1)) / m }; } });
   return gop([
-    chu(s, kieu, c, vao, { ton: TRANG, lop: 5, chop, chopDai: 2 }),
-    chu(s, kieu, c, vao, { ton: { mau: "rgba(255,255,255,.65)" }, lop: 6, soTu: 0, theoTruoc: true, bong: null, chop, chopDai: 2 }),
+    chu(s, kieu, c, vao(RO_DAO, 1), { ton: TRANG, lop: 5, chop, chopDai: 1, ra: LOP_DAO }),
+    chu(s, kieu, c, vao(RO_PHU, 0.65), { ton: { mau: "rgba(255,255,255,.65)" }, lop: 6, soTu: 0, theoTruoc: true, bong: null, chop, chopDai: 1, ra: LOP_PHU }),
   ]);
 };
+const DAO_NGUC: Mieng["ton"] = { dao: "#F6F6F6" };
 const nguc: KieuMo["dung"] = (tho) => {
   const cau = canKhoa(tho);
   let rongTren = 0;
   return doc(cau.map((d, i): HangXep => {
     const khoa = co_(d, "khoa");
-    const n = khoa ? gop([chu(loi(d), "popDam", 134, NGUC.ba, { ton: TRANG, lop: 9 }), ...keoBong(loi(d), 134, XA_BA)])
-      : i === 0 ? gop([chu(loi(d), "popDam", 104, NGUC.mot, { lop: 1 }), ...keoBong(loi(d), 104, XA_MOT)]) : gop([nuaDao(loi(d), 172, NGUC.hai), ...keoBong(loi(d), 172, XA_HAI)]);
-    const lui = khoa ? Math.max([20, 0, 130, 90][i % 4], rongTren + 39 - beNgangNhom(n)) : [23, 0, 130, 90][i % 4]; // từ cuối thò phải hơn từ to 39 px
+    const n = khoa ? chu(loi(d), vai("nguc"), 113.8, NGUC.ba, { ton: DAO_NGUC, lop: 9, tuyen: "rong" })
+      : i === 0 ? chu(loi(d), vai("nguc"), 90.85, NGUC.mot, { lop: 1, bong: null }) : nuaDao(loi(d), 151.5, NGUC.hai);
+    const lui = khoa ? Math.max([20, 0, 130, 90][i % 4], rongTren + 40.2 - beNgangNhom(n)) : [19.1, 0, 130, 90][i % 4]; // từ cuối thò phải hơn từ to 40,2 px
     rongTren = beNgangNhom(n);
     if (i === 0) return { n, khe: 9, lui };
-    return { n, khe: 3, de: khoa ? 17 : 46, cat: khoa ? 12 : undefined, buoc: khoa ? 76 : 100, lui, nguong: khoa ? 128 : 160, cacLui: [0, 24, 48, 72, 96].map((x) => lui + x) };
+    return { n, khe: 3, de: khoa ? 17 : 46, cat: khoa ? 12 : undefined, deDau: 0 /* dấu đảo màu đè chữ trên là mất dấu */, buoc: khoa ? 70.2 : 90.9, lui, nguong: khoa ? 128 : 160, cacLui: [0, 24, 48, 72, 96].map((x) => lui + x) };
   }));
 };
 /** Cụm nối hai dòng, canh giữa. Chỉ *từ khoá* (con số) là nửa đảo màu; `chop` = khung tắt của riêng con số. */
 const cumNoi = (vao: readonly Vao[], co: readonly number[], buoc: number, chop?: readonly number[]): KieuMo["dung"] => (cau) => {
   // khe đo ở gốc: mỏ số 1 đứng cuối dòng chui sát chữ trước 4 px («Este 19»); số đứng đầu dòng hở 9 px («10 A.M»)
   const khe = (d: Cum[], j: number) => (j ? (co_(d, "khoa") ? 0.08 : 0.05) : /^1/.test(d[d.length - 1].s) && d[d.length - 1].loai === "khoa" ? 0.03 : 0.09);
-  const cac = cau.map((d, i) => { const j = Math.min(1, i); return tron(d, (c) => (c.loai === "khoa" ? nuaDao(c.s, co[j], vao[j], chop) : chu(c.s, "popDam", co[j], vao[j], { lop: 1 })), khe(d, j) * co[j]); });
+  const cac = cau.map((d, i) => { const j = Math.min(1, i); return tron(d, (c) => (c.loai === "khoa" ? nuaDao(c.s, co[j], vao[j], chop, vai("ngucKhit")) : chu(c.s, vai("ngucKhit"), co[j], vao[j], { lop: 1, bong: null })), khe(d, j) * co[j]); });
   const rong = mepRong(cac);
   return doc(cac.map((n, i): HangXep => ({ n, khe: 3, de: i && /[gjpqy]/.test(loi(cau[i - 1])) ? -4 : 10 /* đuôi g, y cùng màu trắng: không cho chạm dòng dưới */, buoc: buoc * co[Math.min(1, i)], lui: (rong - beNgangNhom(n)) / 2, cacLui: [] })));
 };
@@ -376,15 +382,17 @@ export const KIEU: Record<string, KieuMo> = {
   "difference-blend-chest-stack": {
     nhipGoc: true,
     nguon: "011 «¡Atención / Lehigh / Acres»: trắng thường, nửa đảo, đảo hẳn",
-    dung: nguc, nhip: (_i, m) => (m.hang ? 13 : 0), ra: RA_TAI_CHO, raLech: () => 0, bong: [2, 3, 5, 0.16],
+    dung: nguc, nhip: (_i, m) => (m.hang ? 6.5 : 0), ra: RA_TAI_CHO, raLech: () => 0, bong: [2, 3, 5, 0.16],
   },
   "chest-date-sweep-pair": {
+    nhipGoc: true,
     nguon: "011 cụm hai «Este *19* / de diciembre»: nối sau difference-blend-chest-stack; con số chớp tắt ba lần",
-    dung: cumNoi(NOI.ngay, [129, 108], 0.76, [24, 28, 32]), nhip: (_i, m) => (m.hang ? 21 : 0), ra: raLuot(LUOT_NGAY, [0, 1]), raLech: () => -23, bong: [2, 3, 5, 0.16],
+    dung: cumNoi(NOI.ngay, [117.8, 101.6], 0.744, [12, 14, 16]), nhip: (_i, m) => (m.hang ? 10.5 : 0), ra: raLuot(LUOT_NGAY, [0, 1]), raLech: () => -11.5, bong: [2, 3, 5, 0.16],
   },
   "chest-time-sweep-pair": {
+    nhipGoc: true,
     nguon: "011 cụm ba «a las / *10* A.M»: câu chốt, hai dòng vào cùng lúc",
-    dung: cumNoi(NOI.gio, [125, 111], 0.765), nhip: () => 0, ra: raLuot(LUOT_GIO, [0, 0]), raLech: () => -23, bong: [2, 3, 5, 0.16],
+    dung: cumNoi(NOI.gio, [119.5, 101.6], 0.744), nhip: () => 0, ra: raLuot(LUOT_GIO, [0, 0]), raLech: () => -11.5, bong: [2, 3, 5, 0.16],
   },
   "difference-blend-over-scene": {
     gian: { popDam7: -0.07 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv

@@ -57,3 +57,5 @@ Hiện từng ký tự phải tách theo ký tự NFC để dấu đi cùng ch�
 Ảnh gốc cắt dày: `work/2026-12-24-chu-melissaorta/day/071-glass-refraction-serif/`, `work/2026-12-24-chu-melissaorta/day/076-front-chest-split-tone/`
 
 Luật chung: `../QUY-TAC-CHU.md`.
+
+**Nhánh Poppins (076), 02/01/2027:** dấu của từ khoá luôn hở dòng trên một sợi; dòng trên có đuôi g, j, p, q, y thì đo trọn đuôi rồi dòng dưới mới xếp. Hai màu đè nhau là ra vệt đen.

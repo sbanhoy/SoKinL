@@ -2,7 +2,7 @@
 
 Chữ trắng trước ngực hoà trộn Difference: trắng trên áo đen, xanh lam trên da.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, v2, anh Long duyệt 29/12/2026 («Giống rồi»)
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, v3 đo lại 02/01/2027, anh Long duyệt 02/01/2027
 
 - **Trong video thật:** cả câu vào một phát, giữ nhịp gốc (`nhipGoc`); khai ở `chu/dung/mot-phat.json` (anh Long 01/01/2027).
 
@@ -14,7 +14,15 @@ Chữ trắng trước ngực hoà trộn Difference: trắng trên áo đen, xa
 
 2-3 dòng nét 700-900, cao hoa 60-106 px, đường chân 0.85-1.1 lần cao hoa, xếp bậc thang lệch tới 160 px. Dòng Difference 100% ra #3F7E98 đến #5D95A8 trên da. Bản nhẹ: 65% trắng thường cộng 35% Difference, ra #C6D9E3. Vào: trượt từ trái 200-320 px, nhoè ngang 40-60 px về 0, 10-12 khung. Ra: mờ 2 khung hoặc cắt 1 khung, cụm sau chồng vào.
 
-## Chuyển động đo từng khung (29/12/2026, thắng số cũ ở dưới)
+## Đo lại 02/01/2027 (thắng mọi số ở dưới)
+
+- **Nhịp:** gốc 59,94 hình/giây; bảng trong mã là theo khung 60 và đọc ở `2k`. Bản 29/12 đọc theo nhịp 30 nên chữ chạy chậm gấp đôi. Dòng hai, ba vào sau dòng một 13 khung 60 (`nhip` 6,5).
+- **Font:** `KhoiNgucVN-900` (`assets/reusable/fonts/khoi-nguc`), không phải Poppins. Cỡ 90,85 / 151,5 / 113,8, bước dòng 90,9 và 70,2 px.
+- **Màu:** dòng ba đảo nền `#F6F6F6`; lúc mờ trộn theo ánh sáng tuyến tính, `tuyen: "rong"` vì chữ vắt qua cả áo đen lẫn da.
+- **Vệt:** nhoè là vệt màn trập thẳng cạnh (`hopX`), không phải Gauss.
+- **Chữ Việt:** dấu không được đè dòng trên (`deDau: 0`), dòng tự giãn. Cụm ngày, giờ hở chữ -0,05 em; cả dòng vào một lượt (`nhipGoc`, `mot-phat.json`).
+
+## Chuyển động đo từng khung (29/12/2026, số cũ: khung ở đây là khung 60)
 
 Câu trọn của gốc là ba cụm, mỗi cụm một kiểu, đặt nối nhau (30 hình/giây):
 

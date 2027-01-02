@@ -16,7 +16,7 @@
 import React, { useId, useMemo } from "react";
 import { staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { HopChu } from "../ChuMo";
-import { DAO } from "../do-nghe";
+import { DAO, loi } from "../do-nghe";
 import type { Vao } from "../dong";
 import { type Cot, type Cum, chongCot, doiCot, khoaHang } from "../khoa";
 import { type KieuMo, themKieu } from "../kieu";
@@ -498,7 +498,9 @@ const diffOnChest: KieuMo = {
       const vai = coKhoa ? (i === 0 ? KDB_POP7N : KDB_POP6) : "popManh";
       const vao = vaoNhay("duoi", 110, 8);
       const n = ngang(d.map((c) => manhDong([c], vai, co, vao, c.loai === "khoa" ? "dao" : "trang", c.loai === "khoa" ? 9 : 3)), KHE_TU * co);
-      return { n, khe: 2, de: Math.max(4, 0.06 * co), cat: 0.1 * co, buoc: 0.74 * co, lui: 0, _w: beNgangNhom(n) };
+      // hai màu đè nhau ra vệt đen: dấu luôn hở một sợi; dòng trên có đuôi g, y thì đo trọn đuôi, dòng dưới lùi xuống
+      const duoi = i > 0 && /[gjpqy]/.test(loi(cau[i - 1])); const ho = 2 - 0.03 * co;
+      return { n, khe: 2, de: duoi ? ho : Math.max(4, 0.06 * co), cat: duoi ? undefined : 0.1 * co, deDau: ho, deNang: ho, buoc: 0.74 * co, lui: 0, _w: beNgangNhom(n) };
     });
     // canh lề: dòng ngắn phía trên từ khoá lệch phải 1/4 bề ngang từ khoá (076)
     if (khoaDau > 0) {

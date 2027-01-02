@@ -25,6 +25,7 @@ const VAI_THEM = {
   daoCastoro: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.0177 }, // «wait» 121: dò khớp từng điểm ảnh 01/01/2027
   daoSo: { ho: "MoSoNguc", net: 900, gian: 0 }, // «19», «10» 011: số có mỏ xéo, đuôi 9 thẳng, lỗ tròn nhỏ; Poppins sai dáng (anh Long 29/12)
   nguc: { ho: "MoKhoiNguc", net: 900, gian: 0 }, ngucSit: { ho: "MoKhoiNguc", net: 900, gian: -0.03 }, ngucKhit: { ho: "MoKhoiNguc", net: 900, gian: -0.05 /* gốc hở 5-8 px giữa hai chữ cái; -0,08 khớp bề ngang nhưng nét dày làm dính chữ */ }, // 011, dò khớp từng chữ cái 02/01/2027
+  canhTo: { ho: "MoPoppins", net: 700, gian: -0.091 }, canhNho: { ho: "MoPoppins", net: 700, gian: -0.0825 }, // «NOT / HERE» 038, dò khớp từng điểm ảnh 02/01/2027
   daoSerifManh: { ho: "MoCastoro", net: 400, nghieng: true, gian: -0.068 },
 } as const satisfies Record<string, Vai>;
 Object.assign(VAI, VAI_THEM);
@@ -291,13 +292,32 @@ const cumNoi = (vao: readonly Vao[], co: readonly number[], buoc: number, chop?:
 };
 
 /* ---------- 6. difference-blend-over-scene (038) ---------- */
-const TROI = [100, 88, 74, 63, 53, 45, 38, 31, 25, 20, 16, 12, 9, 6, 4, 2.5, 1, 0];
-const TROI_LEN: Vao = bang(TROI, "len", 6, 0.5);
-/** đo lại 27/12: từ to vào xong thì nháy xen khung (tắt 6, 8, 10; sáng 7, 9) rồi đứng ở chỗ yên, từ nhỏ đứng yên suốt */
-const TROI_TAT: Vao = { ...TROI_LEN, tuDo: (k) => { const n = Math.floor(k + 1e-6); if (n === 6 || n === 8 || n === 10) return { duc: 0 }; if (n >= 6) return {}; const y = quangVao(TROI_LEN, k); return { y, duc: Math.min(1, 0.2 + (0.8 * k) / 6), nhoeY: Math.min(20, Math.abs(y - quangVao(TROI_LEN, k + 1)) * 0.5) }; } };
-const quaCanh: KieuMo["dung"] = (tho) => doc(canKhoa(tho).map((d): HangXep => (co_(d, "khoa")
-  ? { n: chu(loi(d), "popDam", 186, TROI_TAT, { ton: TRANG, lop: 9, dam: DAM, bong: [4, 4, 4, 0.35] }), khe: 9, de: 27 }
-  : { n: chu(loi(d), "popDam7", 110, TROI_LEN, { lop: 1 }), khe: 9, de: 27, lui: 58 })));
+// Đo lại 02/01/2027 (dong/34/v3: do34b.py, bang34.py). Gốc 59,94 hình/giây, mỗi số một KHUNG 60, đọc ở 2k. Cả hai dòng Poppins Bold.
+// Y = còn cách chỗ yên bao nhiêu px (trồi từ dưới lên), BAY = đã bay lên bao nhiêu px, RO / MO = độ rõ (từ to: theo ánh sáng tuyến tính). Không có đoạn đứng hẳn: vào chậm dần rồi ra nhanh dần thành một đường; từ to đi xa và nhanh hơn nên vượt lên che từ nhỏ.
+const Y_NHO_038 = [157.2, 134.6, 117.9, 105.4, 94.7, 85.2, 76.5, 69.6, 63.5, 58.1, 53, 48.3, 44, 40.1, 36.6, 33.4, 30.4, 27.8, 25.3, 23.2, 21.3, 19.4, 17.6, 15.9, 14.3, 13, 11.7, 10.5, 9.3, 8.3, 7.4, 6.5, 5.8, 5, 4.3, 3.8, 3.3, 2.8, 2.3, 1.9, 1.6, 1.3, 1, 0.8, 0.6, 0.4, 0.2, 0.2, 0.1, 0.1, 0, 0];
+const Y_TO_038 = [266, 230.2, 202.7, 180.3, 161.2, 144.7, 130.7, 118.4, 107.5, 97.7, 89.1, 81.1, 73.6, 67, 61.4, 56.2, 51.6, 47.5, 43.6, 39.7, 35.9, 32.7, 29.9, 27.1, 24.5, 22.1, 20, 17.9, 15.9, 14.2, 12.6, 11.2, 9.9, 8.7, 7.6, 6.6, 5.7, 4.9, 4.1, 3.4, 2.8, 2.3, 1.8, 1.3, 1, 0.7, 0.5, 0.3, 0.1, 0.1, 0, 0];
+const RO_NHO_038 = [0.08, 0.18, 0.29, 0.38, 0.45, 0.49, 0.51, 0.53, 0.55, 0.58, 0.6, 0.63, 0.66, 0.69, 0.72, 0.74, 0.77, 0.79, 0.81, 0.82, 0.84, 0.85, 0.87, 0.88, 0.89, 0.9, 0.91, 0.92, 0.94, 0.96, 0.97, 0.97, 0.98, 0.98, 0.98, 0.99, 0.99, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+const RO_TO_038 = [0.1569, 0.2715, 0.4021, 0.4799, 0.5629, 0.632, 0.6958, 0.7588, 0.821, 0.8613, 0.8873, 0.9025, 0.9148, 0.9253, 0.9341, 0.9416, 0.9481, 0.954, 0.9595, 0.9644, 0.9688, 0.9725, 0.9758, 0.9789, 0.9817, 0.9842, 0.9864, 0.9884, 0.9901, 0.9914, 0.9923, 0.9932, 0.994, 0.9948, 0.9956, 0.9964, 0.9971, 0.9977, 0.9982, 0.9985, 0.9989, 0.9991, 0.9994, 0.9996, 0.9998, 0.9999, 1, 1, 1, 1, 1, 1];
+const BAY_NHO_038 = [0, 0, 0.1, 0.1, 0.3, 0.4, 0.6, 0.9, 1.2, 1.5, 2, 2.4, 3, 3.6, 4.3, 5, 5.9, 6.9, 7.9, 9, 10.3, 11.6, 13.1, 14.7, 16.4, 18.3, 20.3, 22.5, 24.9, 27.4, 30.3, 33.4, 36.7, 40.1, 44.1, 48.5, 53.1, 58, 63.5, 69.1, 74.9, 81, 87.8, 95.5, 103.9, 113, 123.1, 134.7, 147.5, 161.8, 178.1, 196.6];
+const BAY_TO_038 = [0, 0.1, 0.1, 0.3, 0.5, 0.7, 1, 1.5, 2, 2.6, 3.3, 4, 5, 5.9, 7.1, 8.3, 9.8, 11.3, 13, 14.9, 17, 19.3, 21.8, 24.5, 27.4, 30.7, 34.2, 37.9, 41.9, 46.2, 51, 56.1, 61.7, 67.7, 74.2, 81.1, 88.7, 96.8, 105.7, 115.4, 125.8, 137.1, 149.3, 162.4, 176.7, 192.2, 209.3, 228, 249.1, 272.5, 297.4, 322.8];
+const MO_NHO_038 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.99, 0.99, 0.99, 0.99, 0.98, 0.98, 0.97, 0.96, 0.95, 0.94, 0.93, 0.92, 0.91, 0.9, 0.89, 0.87, 0.85, 0.82, 0.78, 0.74, 0.7, 0.66, 0.61, 0.56, 0.5, 0.43, 0.37, 0.3, 0.25, 0.19, 0.15, 0.11, 0.07, 0.04, 0.02, 0];
+const MO_TO_038 = [1, 1, 1, 1, 1, 0.9999, 0.9999, 0.9998, 0.9998, 0.9998, 0.9998, 0.9997, 0.9995, 0.9991, 0.9987, 0.9982, 0.9977, 0.9972, 0.9965, 0.9957, 0.9947, 0.9934, 0.9919, 0.9902, 0.9885, 0.9868, 0.9849, 0.9827, 0.9798, 0.9761, 0.9717, 0.9669, 0.9617, 0.9562, 0.9502, 0.9432, 0.9344, 0.9238, 0.9107, 0.8952, 0.8749, 0.8406, 0.7905, 0.7157, 0.6448, 0.5666, 0.485, 0.3975, 0.3129, 0.218, 0.13, 0.0619];
+/** Từ to tắt phụt ba lần, mỗi lần hai khung 60; từ nhỏ đứng yên suốt. */
+const TAT_038 = [18, 19, 22, 23, 26, 27];
+/** Vệt màn trập dài bằng quãng đi trong một khung 60; nhoè mềm tương đương = vệt / 3,46. */
+const nhoe60 = (b: readonly number[], f: number) => Math.abs(tra(b, f + 0.5) - tra(b, Math.max(0, f - 0.5))) / (f < 0.5 ? 0.5 + f : 1) / 3.46;
+const troi038 = (y: readonly number[], ro: readonly number[], tat: readonly number[] = []): Vao => ({ D: y[0], r: 0.7, mo: 1, huong: "len", nhoe: 0, tuDo: (k) => ({ y: tra(y, 2 * k), nhoeY: nhoe60(y, 2 * k), duc: tat.includes(Math.floor(2 * k + 1e-6)) ? 0 : tra(ro, 2 * k) }) });
+const TROI_NHO = troi038(Y_NHO_038, RO_NHO_038), TROI_TO = troi038(Y_TO_038, RO_TO_038, TAT_038);
+const LA_TO = { tre: 0, D: 1, het: 0, mu: 0 }; // đánh dấu từ to để lối ra nhận ra
+/** Khung 0 = 26 khung (nhịp 30) trước lúc mất hẳn. */
+const RA_038: RaRieng = (g, _hang, to) => { const b = to ? BAY_TO_038 : BAY_NHO_038; return 2 * g >= b.length ? null : { y: -tra(b, 2 * g), nhoeY: nhoe60(b, 2 * g), duc: tra(to ? MO_TO_038 : MO_NHO_038, 2 * g) }; };
+/** Gốc viết hoa cả hai dòng, giãn chữ đo theo chữ hoa; đơn vị m² giữ chữ thường. */
+const hoaCanh = (s: string) => s.split(" ").map((t) => (/[²³]/.test(t) ? t : t.toLocaleUpperCase("vi"))).join(" ");
+const DAO_038: Mieng["ton"] = { dao: "#FBFBFB" }; // đảo thuần: màu hiện = 251 trừ màu nền, không kéo sáng nền
+const LUI_038 = 31.9; // mép trái từ nhỏ thụt vào so với từ to
+const quaCanh: KieuMo["dung"] = (tho) => doc(canKhoa(tho).map((d, i, ca): HangXep => (co_(d, "khoa")
+  ? { n: chu(hoaCanh(loi(d)), vai("canhTo"), 144.4, TROI_TO, { ton: DAO_038, tuyen: "sang", lop: 9, bong: [3.3, 3.3, 1.5, 0.33], ra: LA_TO }), khe: 9, de: 18, deDau: 0 /* dấu đảo màu đè chữ trên là mất dấu */, buoc: i ? 87.65 : undefined, lui: 0, cacLui: [] }
+  : { n: chu(hoaCanh(loi(d)), vai("canhNho"), 84.2, TROI_NHO, { lop: 1, bong: [3.2, 3.2, 1.2, 0.3] }), khe: 9, de: 18, deDau: 0, buoc: i ? (co_(ca[i - 1], "khoa") ? 72 : 70) : undefined, lui: LUI_038, cacLui: [] })));
 
 /* ---------- 7. light-switch-alternate-lines (039) ---------- */
 const TUONG = {
@@ -395,9 +415,9 @@ export const KIEU: Record<string, KieuMo> = {
     dung: cumNoi(NOI.gio, [119.5, 101.6], 0.744), nhip: () => 0, ra: raLuot(LUOT_GIO, [0, 0]), raLech: () => -11.5, bong: [2, 3, 5, 0.16],
   },
   "difference-blend-over-scene": {
-    gian: { popDam7: -0.07 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv
+    nhipGoc: true,
     nguon: "038 «NOT / HERE»: từ to đảo màu đè chân từ nhỏ trắng, cắt lát theo khung cửa",
-    dung: quaCanh, nhip: () => 2, ra: raBay(270, 18, 2.1, 9), raLech: (i, n) => (n - 1 - i) * 2, bong: [4, 4, 4, 0.35],
+    dung: quaCanh, nhip: () => 0, ra: RA_038, raLech: () => -26, bong: [3.2, 3.2, 1.2, 0.3],
   },
   "light-switch-alternate-lines": {
     gian: { popDam7: -0.07 }, // đo gốc 26/12: work/2026-12-24-chu-melissaorta/ma-89/gian-chu.tsv

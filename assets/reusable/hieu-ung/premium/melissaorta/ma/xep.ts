@@ -18,7 +18,7 @@ export type Mieng = {
   /** nguồn sáng của chùm tia (kiểu có `tia`) */ phat?: boolean;
   /** chữ trắng cho nền thấm qua chừng này phần, màu ngược với nền: trên da sáng thì xám nhẹ, trên tóc, áo tối vẫn trắng (010 dòng hai trước ngực: 0,15) */ thau?: number;
   /** từ đảo màu và chữ neon mặc định không bóng; khai ở đây thì có */ bong?: Bong | null;
-  /** từ đảo màu (#rrggbb): độ rõ là độ rõ theo ánh sáng tuyến tính như gốc, xem tron-tuyen.ts; "rong" = chữ vắt qua cả nền đen lẫn nền sáng */ tuyen?: boolean | "rong";
+  /** từ đảo màu (#rrggbb): độ rõ là độ rõ theo ánh sáng tuyến tính như gốc, xem tron-tuyen.ts; "rong" = chữ vắt qua cả nền đen lẫn nền sáng */ tuyen?: boolean | "rong" | "sang";
   /** từ đảo màu: kéo nền dưới chữ sáng hẳn lên trước khi đảo, 0-1. Tường xám vừa (190) thì chữ ra gần đen như gốc thay vì xám nâu */ dam?: number;
   /** từ đảo màu: sau khi đảo thì nhân độ sáng `nhan` lần (gốc 111 đo được 1,6; đảo trần ra màu đục), rồi không cho tối hơn màu `san` trên nền sáng */ ruc?: { nhan: number; san?: string };
 };

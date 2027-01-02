@@ -1,14 +1,23 @@
 # difference-blend-over-scene
 
-Chữ đảo màu theo thứ nằm sau nó, như bị cắt lát theo khung cửa; không có người che.
+Chữ đảo màu theo thứ nằm sau nó, như bị cắt lát theo khung cửa; người đứng trước chữ.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** chưa, số đo đọc bằng mắt
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo lại 02/01/2027, anh Long duyệt 02/01/2027
 
 ## Tiếng
 
 **B Gió sáng êm + G Tia điện nhỏ (Soft Whoosh + Electric Zap)** · kêu: gió lúc trồi; 3 tia điện theo chớp · vì sao: chữ cắt lát chớp ba cái. Mốc máy: `B@hien+2:1 G@chop3:1`. Anh Long duyệt 28/12/2026; cách ghép: `../tieng/README.md`.
 
-## Công thức (đọc mắt, chưa dựng thử)
+## Đo lại 02/01/2027 (thắng mọi số ở dưới)
+
+- **Nhịp:** gốc 59,94 hình/giây; bảng trong mã theo khung 60, đọc ở `2k`. Cả câu vào một phát (`nhipGoc`, `mot-phat.json`): trồi từ dưới lên, từ to tắt ba lần, mỗi lần hai khung 60, rồi bay lên và mờ. Không có đoạn đứng hẳn.
+- **Font:** Poppins Bold 700 cả hai dòng. Dòng nhỏ cỡ 84,2 giãn -0,0825; dòng to cỡ 144,4 giãn -0,091; bước dòng 87,65 px.
+- **Viết hoa:** kiểu tự viết hoa cả hai dòng như gốc; từ có ² hoặc ³ giữ chữ thường.
+- **Màu:** dòng to đảo thuần, màu hiện = 251 trừ màu nền, `tuyen: "sang"` kèm mức sàn (`mucSan`) cho chỗ đè chữ trắng; bóng khoét khỏi lòng nét. Dòng nhỏ trắng.
+- **Chữ Việt:** dấu của dòng to không đè dòng trên (`deDau: 0`), dòng tự giãn.
+- **Người:** ở gốc người đứng trước chữ.
+
+## Công thức (đọc mắt, số cũ)
 
 color #fff với mix-blend-mode difference: tường sáng ra than #38342F, khung cửa đen ra #C9C7CC, kính trắng ra đen, da cam ra xanh lam. HERE cao hoa 102 px, NOT trắng cao 60 px chồng 15 px. Vào translateY 90 px về 0 trong 18 khung, ease-out-expo, kèm 3 lần tắt đúng 1 khung ở khung 4, 6, 8. Giữ khoảng 7 khung. Ra translateY -260 px trong 18 khung tăng tốc, nhoè dọc 8-10 px, dòng to đi nhanh hơn dòng nhỏ.
 

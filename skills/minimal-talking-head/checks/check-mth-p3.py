@@ -13,11 +13,13 @@ Cách gọi:
 In: PASS|FAIL <mã> <điều kiểm> | <số đo>   (INFO chỉ để xem); dòng cuối TỔNG x/y; exit 0 chỉ khi đủ.
 Chạy được trên PC (PyAV + imageio-ffmpeg, không cần ffprobe) và Mac (ffprobe + ffmpeg). Cần numpy.
 
-Mục kiểm (32 mục MÁY, tính vào TỔNG):
+Mục kiểm (33 mục MÁY, tính vào TỔNG):
   KH1 số cảnh manifest = số dòng bản kế hoạch (không thêm, không bớt), cùng mã, mốc lệch ≤ 1 khung, nối liền
   KH2 chữ trong manifest trùng TỪNG KÝ TỰ với cột Chữ (bỏ `**`, ` / `, ` // `, ngoặc kép bọc dòng)
   Q01–Q22, Q24–Q29, Q33 theo Rule Book mục 8 (cột "Máy"; Q22, Q27 là phần máy của mục "Máy + Mắt")
   Q34m phần MÁY của Q34 (thẻ CTA cuối: TRANS kind 'cta', 2,0–3,0 s, nền tối, chữ trên Y 76 %)
+  Q35 thẻ trống (02/01/2027): cảnh toàn màn hình và thẻ CTA không có khung thẻ đứng trống > 0,6 s (the_trong.py, cần cv2).
+      Đã soi bằng mắt và chấp nhận thì khai --q35-ok "s13:<lý do>;s17:<lý do>"; khai không lý do thì vẫn FAIL.
 Phần MẮT (Q22, Q23, Q27, Q30, Q31, Q32, Q34): chỉ in INFO danh sách khung cần soi (giây + lý do), KHÔNG cho PASS.
 12 khung chọn theo Rule Book mục 8 (0,2 s · 0,6 s · đổi người nói · cảnh toàn màn hình · khung chọn / chữ sau
 chủ thể · 2 màn chữ dày nhất · khung cuối), thiếu thì bù khung giữa cảnh A-roll; trích theo CHỈ SỐ khung.
@@ -87,6 +89,7 @@ ap.add_argument("--manifest", default=None, help="mặc định work/remotion/sc
 ap.add_argument("--video", default=None, help="bản hình; mặc định work/visual_render_1080p.vN.mp4 có N lớn nhất")
 ap.add_argument("--bare", default=None, help="bản nền không chữ (guBare); mặc định <bản hình>.bare.mp4")
 ap.add_argument("--footage", default=None, help="mặc định work/preprocessed_9x16.mp4")
+ap.add_argument("--q35-ok", default="", help="cảnh có thẻ trống đã soi và chấp nhận: 's13:lý do;s17:lý do'")
 ap.add_argument("--src", default=None, help="thư mục src của dự án Remotion; mặc định work/remotion/src")
 ap.add_argument("--entry", default=None, help="file component của composition (bỏ trống: tìm qua Root.tsx)")
 ap.add_argument("--dur-min", type=float, default=35.0, help="Q02 (Rule Book: 35–60 s hoặc số anh chốt)")
@@ -1904,6 +1907,28 @@ def k_q34m():
 
 
 # ================= chạy =================
+def k_q35():
+    if merr:
+        return False, merr
+    if not VIDEO_OK:
+        return False, "không có bản hình"
+    import the_trong
+    canh = [(s["id"], s["from"], send(s)) for s in scenes
+            if s["code"] in FULLS or (s["code"] == "TRANS" and str(s.get("kind", "")) == "cta")]
+    thay, so_khung = the_trong.quet(VIDEO, canh, FPS)
+    thieu = [ma for ma, _, _ in canh if not so_khung.get(ma)]
+    if thieu:
+        return False, "không đọc được khung của cảnh " + short(thieu)
+    nhan = {k.strip(): v.strip() for k, _, v in (x.partition(":") for x in a.q35_ok.split(";")) if v.strip()}
+    loi, tha = [], []
+    for ma, dau, _ in canh:
+        for d in thay[ma]:
+            dong = "%s thẻ %dx%d trống %.1f s từ +%.1f s" % (ma, d["hop"][2], d["hop"][3], d["giay"], (d["tu"] - dau) / FPS)
+            (tha if ma in nhan else loi).append(dong + (" (chấp nhận: %s)" % nhan[ma] if ma in nhan else ""))
+    return not loi, "%d cảnh đã soi, thẻ trống %d%s%s" % (
+        len(canh), len(loi), (": " + short(loi)) if loi else "", ("; " + "; ".join(tha)) if tha else "")
+
+
 run("KH1", "số cảnh manifest = số dòng kế hoạch (không thêm, không bớt), cùng mã, mốc ±1 khung, nối liền", k_kh1)
 run("KH2", "chữ manifest trùng từng ký tự cột Chữ (bỏ **, ' / ', ' // ')", k_kh2)
 run("Q01", "bản hình 1080x1920, 30 khung/giây, H.264, khớp manifest", k_q01)
@@ -1936,6 +1961,7 @@ run("Q28", "mọi số trên màn hình có trong lời nói hoặc SOURCES.md",
 run("Q29", "mọi clip/ảnh/logo có dòng SOURCES.md (nguồn, license, ngày)", k_q29)
 run("Q33", "giọng chữ ≤ 4 cả video, ≤ 2 mỗi cảnh", k_q33)
 run("Q34m", "thẻ CTA cuối: TRANS kind 'cta', 2,0–3,0 s, nền tối, chữ trên Y 76 %, đúng dòng CTA (phần máy)", k_q34m)
+run("Q35", "không có thẻ trống đứng chờ > 0,6 s (cảnh toàn màn hình, thẻ CTA)", k_q35)
 
 # ================= phần MẮT: chỉ in danh sách khung =================
 EYE = [("Q22", "dấu tiếng Việt không lệch, không ô vuông, không hai font trong một từ"),

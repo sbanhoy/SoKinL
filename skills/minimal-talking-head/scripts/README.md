@@ -80,7 +80,7 @@ Thư mục việc cần: `raw\raw_clip.mp4` (+ `work\`, `qc\` tự tạo). Hằn
 
 ## Bộ kiểm (cwd tuỳ ý; `$c = ...\skill-pack\checks`; bỏ `--job` thì lỗi)
 - `check-mth-p1.py --job $j` (lượt 2: kèm `--dur-min/--dur-max` theo độ dài; log `luot2\logs\check_p1.v3.log`) · `check-mth-p2.py --job $j [--sau-d2]` (xem `check-mth-p2.FORMAT.md`)
-- `check-mth-p3.py --job $j --video video/visual_render_1080p.v6.mp4 --bare …v6.bare.mp4 --dur-max 110` (lượt 2: 29/32; log `luot2\qc\p3\check_v6.txt`)
+- `check-mth-p3.py --job $j --video video/visual_render_1080p.v6.mp4 --bare …v6.bare.mp4 --dur-max 110` (lượt 2: 29/32; log `luot2\qc\p3\check_v6.txt`; từ 02/01/2027 là 33 mục, thêm Q35 thẻ trống, ca thử `checks/test_the_trong.py`)
 - `check-mth-p4.py --job $j --master output/final_master_1080x1920.v2.mp4 --locked video/visual_render_1080p.v6.mp4 --nhac 18 --sfx-nghe` (8/8; xem `check-mth-p4.FORMAT.md`)
 - `check-mth-sync.py --job $j --manifest work/remotion/scene_manifest.json` (4/4) · `check-mth-p5.py --job $j [--result RESULT.md]` (8/8)
 - `check-mth-moc-chu.py --job $j` (mốc chữ theo năng lượng; lượt 2: 4/4) · `nghe-nhip.py --job $j [--luat work/p1/nhip_luot2.json]` (lượt 2: 5/7, `qc\p1\nghe_nhip.md`; lượt 2 có khe chỉnh tay 0,04–0,10 s, nay luật 13 cấm < 0,25 s) · `check-mth-tamdau.py --video <mp4>` · `check-mth-p0-refs.py`, `check-mth-p0-breakdown.py` (dùng `sys.argv`, đọc đầu file)

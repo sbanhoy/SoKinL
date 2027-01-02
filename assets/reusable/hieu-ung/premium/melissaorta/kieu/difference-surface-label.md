@@ -2,9 +2,20 @@
 
 Chữ không có màu riêng: tối trên nền sáng, hoá trắng khi đè lên tay nắm hay vòi nước đen.
 
-**Lưu ý:** Mới thử một phần: đảo màu trên tường (035). Chữ hoá trắng khi vắt qua tay nắm, vòi nước (027, 069) chưa nhại.
+**Lưu ý:** Mốc 027 đã nhại đủ; mốc 035 mới thử phần đảo màu trên tường; mốc 069 chưa nhại.
 
-**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** mốc 035 khớp 90/100
+**Họ:** Đảo màu nền · **Điểm:** 5/5 · **Đã dựng nhại:** rồi, đo lại theo gốc 027 ngày 02/01/2027, anh Long duyệt 02/01/2027
+
+## Đo lại 02/01/2027 theo 027 (thắng mọi số ở dưới)
+
+- **Hai kiểu:** `difference-surface-label` («With dual / Sinks»: từ đậm đảo màu theo mặt vật, máy tự chọn được) và `difference-surface-label-vang` («primary / bath»: từ đậm vàng; gọi tay, máy không tự chọn).
+- **Nhịp:** gốc 29,97 hình/giây, bảng đọc thẳng ở `k`. Cả cụm vào một phát (`nhipGoc`, `mot-phat.json`), ra trong bốn khung.
+  - Kiểu thường: từ đậm hiện cứng, dòng mảnh hiện sau 2 khung; ra thì từ đậm tan từ chân lên, dòng mảnh đứng yên rồi cả hai tắt.
+  - Kiểu vàng: từng chữ cái rõ dần từ trái sang phải trong 10 khung; ra bằng nháy (tắt, chỉ từ đậm, tắt, cả hai). Không dùng cho video minimal vì có chớp.
+- **Font:** Khối Mặt (`KhoiMatVN`, từ Inter, OFL): dòng mảnh nét 300 nghiêng 10°, từ đậm nét 600 đứng, giãn -0,055.
+- **Màu từ đậm:** kiểu thường tối nhất là 46, nền càng tối chữ càng sáng, đã khử màu (`ruc.dot`, `ruc.xam`). Kiểu vàng dùng `nhuom`.
+- **Chữ Việt:** kiểu thường chừa khe 6 px khi dòng trên có đuôi g p q y, dấu nặng, hoặc dòng dưới có dấu; đè lên nhau thì chỗ đè bị đảo thành vết đen trên nền tối. Câu không dấu, không đuôi giữ số đo gốc. Kiểu vàng vẫn cho đè như gốc.
+- **Còn khác gốc:** gốc đảo trên bản nền bám lệch tới 55 px (lỗi bám của tác giả); ở đây chữ đảo đúng nền nằm dưới nó.
 
 ## Tiếng
 

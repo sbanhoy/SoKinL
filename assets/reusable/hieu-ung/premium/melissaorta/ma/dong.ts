@@ -15,7 +15,7 @@ export type Vao = {
 export type RaRieng = (g: number, hang?: number, /** số riêng của mảnh, xem Mieng.ra */ rieng?: { D: number; het: number; mu: number }) => Partial<TrangThai> | null;
 export type Ra = { kieu: "rieng"; k: number; ham: RaRieng } | { kieu: "hut"; k: number; /** số khung bị hút, mặc định HUT */ het?: number } | { kieu: "quet"; k: number } | { kieu: "roi"; k: number } | { kieu: "cat"; k: number } | { kieu: "mo"; k: number; dai: number } | { kieu: "bay"; k: number } | { kieu: "phong"; k: number };
 type Bang2 = ReadonlyArray<readonly [number, number]>;
-export type TrangThai = { /** giãn chữ cộng thêm, em; mép trái đứng yên */ gian?: number; x: number; y: number; nhoeX: number; nhoeY: number; /** vệt ngang dài chừng này px, ghép từ 16 bản chữ như màn trập máy quay (010); khác nhoeX là nhoè mềm */ hopX?: number; /** vệt dọc 8 bản rời, px (081) */ hopY?: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
+export type TrangThai = { /** tan từ chân lên: độ rõ còn lại ở chân chữ và ở đỉnh chữ (027) */ tan?: readonly [chan: number, dinh: number]; /** giãn chữ cộng thêm, em; mép trái đứng yên */ gian?: number; x: number; y: number; nhoeX: number; nhoeY: number; /** vệt ngang dài chừng này px, ghép từ 16 bản chữ như màn trập máy quay (010); khác nhoeX là nhoè mềm */ hopX?: number; /** vệt dọc 8 bản rời, px (081) */ hopY?: number; duc: number; tiLe: number; /** độ, quanh chân giữa của từ */ xoay: number; /** bề ngang của ký tự đang lật, âm = thấy mặt sau */ lat: number; /** cỡ riêng của mảnh lúc vào */ co: number };
 
 /** Bảng thưa [khung, trị số] ra bảng đủ từng khung. */
 export const noiBang = (cap: ReadonlyArray<readonly [number, number]>): number[] => Array.from({ length: cap[cap.length - 1][0] + 1 }, (_, k) => {
@@ -284,7 +284,7 @@ export const dangTat = (k: number, chop: readonly number[], fps: number, /** s�
 };
 
 const YEN: TrangThai = { x: 0, y: 0, nhoeX: 0, nhoeY: 0, duc: 1, tiLe: 1, xoay: 0, lat: 1, co: 1 };
-const cong = (s: TrangThai, r: Partial<TrangThai>): TrangThai => ({
+const cong = (s: TrangThai, r: Partial<TrangThai>): TrangThai => ({ ...(r.tan ?? s.tan ? { tan: r.tan ?? s.tan } : {}),
   x: s.x + (r.x ?? 0), y: s.y + (r.y ?? 0), nhoeX: Math.max(s.nhoeX, r.nhoeX ?? 0), nhoeY: Math.max(s.nhoeY, r.nhoeY ?? 0), hopX: Math.max(s.hopX ?? 0, r.hopX ?? 0), xoay: s.xoay + (r.xoay ?? 0),
   duc: s.duc * (r.duc ?? 1), tiLe: s.tiLe * (r.tiLe ?? 1), co: s.co * (r.co ?? 1), lat: s.lat * (r.lat ?? 1),
 });

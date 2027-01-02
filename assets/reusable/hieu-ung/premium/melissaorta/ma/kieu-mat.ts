@@ -1,6 +1,7 @@
 // kieu-mat.ts: kiểu chữ dán vào mặt phẳng thật (tường, sàn, tủ, mái). Dùng cùng `dan` = bốn góc mặt phẳng trên khung hình.
 import { type RaRieng, type Vao, VAO, bangBezier } from "./dong";
 import { co_, loi, noRong, tachKyTu } from "./do-nghe";
+import type { Cum } from "./khoa";
 import type { KieuMo } from "./kieu";
 import { type TenVai, doChu } from "./phong";
 import { type HangXep, type Mieng, type Nhom, beNgangNhom, chu, doc, doi, gop } from "./xep";
@@ -18,6 +19,27 @@ const TUONG_RO = {
   dao: [0.12, 0.27, 0.41, 0.5, 0.59, 0.63, 0.7, 0.73, 0.78, 0.8, 0.84, 0.85, 0.87, 0.89, 0.9, 0.92, 0.93, 0.95, 0.96, 0.96, 0.97, 0.98, 0.99, 1],
 };
 const tra = (b: readonly number[], q: number) => { const i = Math.min(b.length - 1, Math.max(0, Math.floor(q))); const s = b[Math.min(b.length - 1, i + 1)]; return b[i] + (s - b[i]) * Math.min(1, Math.max(0, q - i)); };
+/** 027, đo từng khung 29,97 hình/giây (02/01/2027, dong/35/v3/ro35.py): độ rõ từng chữ cái lúc rõ dần. Dòng mảnh: chữ đầu, chữ giữa, chữ cuối; từ đậm: chữ đầu, chữ cuối. Dòng mảnh không bao giờ rõ hẳn. */
+const RO_MAT = {
+  manh: [[0.041, 0.253, 0.364, 0.428, 0.523, 0.624, 0.721, 0.8, 0.885, 0.921, 0.956], [0.004, 0.112, 0.21, 0.363, 0.515, 0.61, 0.707, 0.797, 0.889, 0.916, 0.956], [0, 0, 0.054, 0.199, 0.33, 0.535, 0.74, 0.809, 0.89, 0.915, 0.956]],
+  dam: [[0.019, 0.123, 0.221, 0.31, 0.407, 0.5, 0.598, 0.736, 0.874, 0.953, 1], [0, 0.054, 0.116, 0.222, 0.339, 0.461, 0.565, 0.714, 0.858, 0.914, 1]],
+} as const;
+const RO_MANH = 0.956;
+const vaoMat = (khoa: boolean, phan: number): Vao => { const b = khoa ? RO_MAT.dam : RO_MAT.manh; const q = phan * (b.length - 1); const i = Math.min(b.length - 2, Math.floor(q)); return { ...VAO.hien, tuDo: (k) => ({ duc: tra(b[i], k) * (1 - q + i) + tra(b[i + 1], k) * (q - i) }) }; };
+/** Ra của cụm đầu: tắt, chỉ từ đậm, tắt, cả hai, hết. Bốn khung. */
+const raMatDau: (g: number, khoa: boolean) => ReturnType<RaRieng> = (g, khoa) => { const i = Math.floor(g + 1e-6); return i === 3 || (i === 1 && khoa) ? {} : null; };
+/** Ra của cụm sau: từ đậm tan từ chân chữ lên trong bốn khung, dòng mảnh đứng yên, rồi cả hai tắt. */
+const TAN_MAT = [[0.985, 0.99], [0.985, 0.99], [0.87, 1], [0.68, 0.98]] as const; const NHOE_MAT = [0, 0, 1.2, 2.5];
+const raMatSau: (g: number, khoa: boolean) => ReturnType<RaRieng> = (g, khoa) => { const i = Math.floor(g + 1e-6); return i > 3 ? null : khoa ? { tan: TAN_MAT[Math.max(0, i)], nhoeY: NHOE_MAT[Math.max(0, i)] } : {}; };
+/** Dòng hai thụt vào (em, mực tới mực): cụm đầu và cụm sau của gốc. */
+const LUI_MAT = { dau: 0.472, sau: 0.521 } as const;
+/** Hai dòng trên cùng một mặt: dòng mảnh nghiêng, từ đậm đứng; xếp theo từng chữ cái để mỗi chữ rõ dần một giờ. */
+/** `ho` (px): hai dòng cùng sáng trên nền tối thì đuôi g p q y, dấu nặng của dòng trên và dấu của dòng dưới phải chừa khe này, kẻo chỗ đè bị đảo thành vết đen. Câu không có đuôi, không có dấu thì giữ đúng số đo của gốc. */
+const nhanMat = (cau: Cum[][], mau: (d: Cum[], n: Nhom) => Nhom, lui: number, ho?: number): Nhom => doc(cau.map((d, i): HangXep => {
+  const khoa = co_(d, "khoa"); const co = khoa ? 165 : 168;
+  const n = tachKyTu(loi(d), khoa ? "matDam" : "matManh", co, { ...VAO.hien, tuDo: () => (khoa ? {} : { duc: RO_MANH }) }, { ton: "trang", cungTu: true, ...(khoa ? { lop: 9 } : {}), ra: { tre: 0, D: khoa ? 1 : 0, het: 0, mu: 1 }, bong: khoa ? [1, 5.7, 4, 0.33] : [2, 5.6, 3.8, 0.29] });
+  return { n: mau(d, n), khe: 4, de: 8, buoc: 0.716 * 168, lui: i === 0 ? 0 : lui * 168, ...(ho !== undefined && i > 0 && (/[gjpqy]/.test(loi(cau[i - 1])) || /[^\x00-\x7f]/.test(loi(cau[i - 1]) + loi(d))) ? { khe: ho, de: undefined, deDau: ho, deNang: ho } : {}) };
+}));
 /** Trồi từ dưới lên trong mặt tường, nhoè dọc theo tốc độ. `kyTu` (thứ tự ký tự): dòng mảnh trồi cùng khối nhưng sáng dần từng ký tự, trái sang phải. */
 const vaoTuong = (duong: keyof typeof TUONG_VAO, ro: keyof typeof TUONG_RO, kyTu?: number): Vao => ({
   D: 217, r: 0.8, mo: 9, huong: "len", nhoe: 0.17,
@@ -73,11 +95,19 @@ export const KIEU_MAT: Record<string, KieuMo> = {
   /** mặt tường bên trái góc: các dòng thẳng mép phải, áp vào cạnh tường */
   "wall-corner-stack-trai": GOC_TUONG(true),
   "difference-surface-label": {
-    nguon: "027 và 069: nhãn dán lên tủ, bàn; cả khối đảo màu theo mặt nằm dưới",
-    dung: (cau) => doc(cau.map((d): HangXep => (co_(d, "khoa")
-      ? { n: chu(loi(d), "grotDam", 200, { ...VAO.hien, tuDo: () => ({}) }, { ton: { dao: "#f0f0f0" }, lop: 9, bong: [3, 4, 4, 0.3] }), khe: 3, de: 16, lui: 75 }
-      : { n: chu(loi(d), "grotManhNghieng", 168, { ...VAO.hien, tuDo: () => ({}) }, { ton: "trang", bong: [3, 5, 4, 0.34] }), khe: 8 }))),
-    /* từ đậm hiện trước, dòng mảnh sau 2 khung */ nhip: (_i, m) => (m.lop === 9 ? 0 : 2), ra: "cat", raLech: () => 0, bong: [0, 0, 0, 0],
+    nhipGoc: true,
+    nguon: "027 «With dual / Sinks» (và 069): nhãn dán lên mặt tủ, mặt bàn; từ đậm đảo màu theo mặt nằm dưới. Đo lại từng khung 02/01/2027",
+    dung: (cau) => nhanMat(cau, (d, n) => (co_(d, "khoa") ? { ...n, mieng: n.mieng.map((m) => ({ ...m, ton: { dao: "#ffffff" }, ruc: { dot: 174, xam: true, nhan: 1.705, san: "#2d2e2e" } })) } : n), LUI_MAT.sau, 6),
+    /* từ đậm hiện trước, dòng mảnh sau 2 khung, đều hiện cứng */ nhip: (_i, m) => (m.lop === 9 ? 0 : 2), ra: (g, _h, r) => raMatSau(g, r?.D === 1), raLech: () => 0, bong: [0, 0, 0, 0],
+  },
+  "difference-surface-label-vang": {
+    nhipGoc: true,
+    nguon: "027 «primary / bath»: cụm mở đầu, cùng mặt tủ; từ đậm vàng theo nền, chữ rõ dần từ trái sang phải tại chỗ, ra bằng ba nhịp nháy",
+    dung: (cau) => nhanMat(cau, (d, n) => {
+      const khoa = co_(d, "khoa"); const cuoi = Math.max(1, n.mieng.length - 1);
+      return { ...n, mieng: n.mieng.map((m, j) => ({ ...m, vao: vaoMat(khoa, j / cuoi), ...(khoa ? { ton: { dao: "#ffffff" }, nhuom: [0.039, 0.306, 48] as const } : {}) })) };
+    }, LUI_MAT.dau),
+    nhip: () => 0, ra: (g, _h, r) => raMatDau(g, r?.D === 1), raLech: () => 0, bong: [0, 0, 0, 0],
   },
   "floor-lying-type": {
     nguon: "066 «SOUGHT - AFTER / NEIGHBORHOODS» trên sàn",

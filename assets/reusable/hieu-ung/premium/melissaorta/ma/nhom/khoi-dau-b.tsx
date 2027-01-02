@@ -421,8 +421,10 @@ const vaoNhay = (huong: "trai" | "phai" | "duoi", D: number, nhay: number): Vao 
     };
   },
 });
+/** Khe mực giữa hai từ cùng dòng. 076 «And the»: khe từ rộng hơn khe chữ cái 0,13 cỡ chữ (17,5 và 5 px, chữ hoa cao 67 px); Poppins ở đây giãn hơn gốc nên cộng lại ra 0,25. */
+const KHE_TU = 0.25;
 const manhDong = (d: Cum[], vai: TenVai, co: number, vao: Vao, ton: "trang" | "dao", lop: number): Nhom =>
-  ngang(d.flatMap((c) => c.s.split(/\s+/).filter(Boolean).map((w) => chu(w, vai, co, vao, { ton: ton === "dao" ? DAO : { mau: "#FFFFFF" }, lop, ...(ton === "dao" ? { dam: 0.6 } : {}) }))), 0.06 * co);
+  ngang(d.flatMap((c) => c.s.split(/\s+/).filter(Boolean).map((w) => chu(w, vai, co, vao, { ton: ton === "dao" ? DAO : { mau: "#FFFFFF" }, lop, ...(ton === "dao" ? { dam: 0.6 } : {}) }))), KHE_TU * co);
 /** 071 «my / land» đo lại từng khung 01/01/2027 (dong/32/khung32.py, bang32.py), mỗi số một khung 60 hình/giây kể từ lúc hai dòng cùng vào; x, y, nhoè tính px ở cỡ gốc. «land» vào nhỏ 0,745, chúc xuống phải, trồi lên vừa phóng vừa đu ngược về thế chếch lên phải; «my» lướt từ trái. */
 const CO_LAND = 257.59; const CO_MY = 150.11; const GIAN_LAND = 0.0038; const GIAN_MY = -0.0075;
 const KDB_LAND = themVai("kdbLand", { ho: "MoNemXien", net: 800, nghieng: true, gian: GIAN_LAND });
@@ -495,7 +497,7 @@ const diffOnChest: KieuMo = {
       const co = coKhoa ? (i === 0 ? 130 : 164) : 104;
       const vai = coKhoa ? (i === 0 ? KDB_POP7N : KDB_POP6) : "popManh";
       const vao = vaoNhay("duoi", 110, 8);
-      const n = ngang(d.map((c) => manhDong([c], vai, co, vao, c.loai === "khoa" ? "dao" : "trang", c.loai === "khoa" ? 9 : 3)), 0.055 * co);
+      const n = ngang(d.map((c) => manhDong([c], vai, co, vao, c.loai === "khoa" ? "dao" : "trang", c.loai === "khoa" ? 9 : 3)), KHE_TU * co);
       return { n, khe: 2, de: Math.max(4, 0.06 * co), cat: 0.1 * co, buoc: 0.74 * co, lui: 0, _w: beNgangNhom(n) };
     });
     // canh lề: dòng ngắn phía trên từ khoá lệch phải 1/4 bề ngang từ khoá (076)

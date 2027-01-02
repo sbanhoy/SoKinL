@@ -14,6 +14,7 @@ import {Cap6ThuCompositions} from './thu/Cap6Thu';
 import {DshCap12Compositions} from './thu/DshCap12';
 import {KitDemo, KITDEMO_FRAMES} from './kitlg/KitDemo';
 import {Globe, globeSchema} from './bylucus/Globe';
+import {KitBylucusCompositions} from './bylucus/KitBylucus';
 import {Vid1214SkillCon, VID1214_SKILLCON_FRAMES} from './thu/Vid1214SkillCon';
 
 export const RemotionRoot: React.FC = () => (
@@ -47,6 +48,8 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{fromName: 'Hà Nội', fromLat: 21.0285, fromLon: 105.8542, toName: 'TP. Hồ Chí Minh', toLat: 10.7769, toLon: 106.7009, line: 'Từ nơi em lớn lên tới nơi em quay'}}
     />
+    {/* 30/12: 5 style bylucus còn lại (01, 03, 05, 06, 07) */}
+    <KitBylucusCompositions />
     {/* 18/12: chạy thử cấu trúc skill con trên vid1214 (A-roll Cover Story + B-roll bylucus 02) */}
     <Composition id="vid1214-skillcon" component={Vid1214SkillCon} durationInFrames={VID1214_SKILLCON_FRAMES} fps={30} width={1080} height={1920} />
   </>

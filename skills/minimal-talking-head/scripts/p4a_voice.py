@@ -42,7 +42,8 @@ def main():
     c.wav(c.AUDIO / "voice.wav", z)
     eb = c.ff_ebur(c.AUDIO / "voice.wav")
     # kiem do tre va nen giua cau
-    Ls = [lag(src, z, t) for t in (3, 15, 30, 45, 57)]
+    cuoi = n0 / c.SR - 1.2   # clip ngan hon 58 s thi diem cuoi lui vao trong phan co tieng (31/12)
+    Ls = [lag(src, z, min(t, cuoi)) for t in (3, 15, 30, 45, 57)]
 
     def noise(v):
         p = 10 * np.log10((v[: n0 // k * k] ** 2).mean(1).reshape(-1, k).mean(1) + 1e-12)

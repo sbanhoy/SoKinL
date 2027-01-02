@@ -37,7 +37,7 @@ Anh 06/12 chê bản DSH tập 2 «Thấu chi» (đã qua 3 tầng DSH và cổn
 ## L3. Nhạc nền: không mặc định lấy bài có sẵn
 Anh 06/12 nghe Kin2 v3-nhac (Beauty Flow, Kevin MacLeod): «nhạc nền hơi dở». Anh đã cho cài ACE-Step (`tools/ace-step-install.sh`, `tools/hf-fetch-ace-step.sh`) để tự làm nhạc.
 - Ở D2 (bản kế hoạch), hỏi anh một câu: làm nhạc riêng bằng ACE-Step cho tập này, hay dùng nhạc có sẵn (`$MTH_MUSIC_DIR`). Mặc định đề xuất: ACE-Step nếu còn ngân sách.
-- **Phép thử:** `J/status.md` có dòng `nhac: ace-step` hoặc `nhac: san (anh chọn <ngày>)`. Không có dòng đó thì không trộn nhạc ở P4.
+- **Phép thử:** `J/status.md` có dòng `nhac: ace-step`, `nhac: san (anh chọn <ngày>)` hoặc `nhac: flow-music (anh tạo <ngày>)` (L13). Không có dòng đó thì không trộn nhạc ở P4.
 
 ## L4. Chuẩn so chất lượng = video Arthur Brooks
 Anh 01/12: «Brook» là ông Arthur Brooks (đầu trọc), người trong các video mẫu `S/Reference folder/ref_*.mp4` (phân tích P01–P11 ở `Rule Book.md`). Anh nói «cách xa chất lượng của Brook» là so với các video này; khoảng cách lớn nhất là chuyển động và B-roll.
@@ -76,6 +76,43 @@ Anh soi vid1214 v2 (`work/2026-12-14-vid-kiem-tien/`): «font + preset giống k
 - **Cách làm (anh sửa 17/12: «thumbnail vẫn phải làm, vẫn phải là 1 video hoàn chỉnh dù có đăng video hay không, làm mới có kinh nghiệm»):** `planning_document.md` có dòng `Mục đích: đăng` hoặc `Mục đích: training (lý do)`. **Video training vẫn làm trọn gói như bản đăng**: dựng, nghiệm thu, thumbnail, caption. Chỉ khác một điểm: không đưa vào lịch đăng. Ai thấy nội dung là lời dặn nội bộ thì ghi `training` và báo anh 1 dòng; anh đổi thì theo anh. Luật này **không chặn, không bớt** bước nào, chỉ gắn nhãn.
 - **Phép thử:** `grep -E "^Mục đích: (đăng|training)" J/planning_document.md` ra đúng 1 dòng; dù `đăng` hay `training`, `J/` đều có file thumbnail đã nghiệm thu và caption; nếu `training` thì `J/status.md` không có lịch đăng.
 - **Mức tin:** 1 video (vid1214). Kin2 v7 trước đó cũng là «chỉ training» (anh 08/12), cùng ý.
+
+## Năm luật từ video Janu ver3e (anh Long chốt 01/01/2027: «Đưa vào skill»)
+Nguồn: `work/2026-12-31-minimal-nghiem-thu/` (ver1 và ver2 anh chê B-roll, ver3e anh chốt). **Mức tin: 1 video.** Năm luật này thắng luật cũ khi mâu thuẫn. Chúng không đổi ngưỡng bộ kiểm nào: mục P3 trượt vì làm theo L9 hoặc L10 (hay gặp Q14 tỉ lệ A-roll, Q16 rời mặt, Q19 lệch chữ và lời) thì ghi là «lệch có lý do» rồi đưa anh xem ở D5.
+
+## L9. Mỗi chữ hiện ít nhất 1 giây
+Anh 31/12: «chuyển cảnh nhanh quá đôi khi có những chữ vừa xuất hiện đã chuyển, em đặt min time hiển thị mỗi chữ 1 giây nhé».
+- Tính từ lúc chữ hiện tới lúc nó tắt, cho **từng chữ**, kể cả chữ cuối câu. Đặt ngay ở bản kế hoạch, không vá sau khi dựng.
+- Không đủ 1 giây thì theo thứ tự: gộp cảnh, rồi bỏ chữ của câu phụ, rồi cho chữ cuối hiện sớm hơn lời một chút. Ver3e gộp 28 còn 18 cảnh, lệch lời nhiều nhất 0,55 s.
+- **Phép thử:** `python checks/check-chu-1s.py J/remotion/src/plan.json` ra PASS, chạy trước khi dựng.
+
+## L10. B-roll ưu tiên vẽ một nhân vật đi xuyên suốt câu chuyện
+Anh 31/12 chê ver2 dùng clip người: «chuyển qua không hiểu luôn rồi… cô gái gập laptop nhưng gương mặt cô ấy không có gì phấn khởi cả nên b roll ko đạt. Anh nghĩ em vẽ broll minh hoạ theo cách em vẽ bông hoa nở hay hơn».
+- Lời nói về cảm xúc, động viên, thay đổi bản thân: chọn **một** nhân vật hoặc vật ẩn dụ, vẽ bằng mã, giữ nguyên nó qua mọi cảnh và cho nó thay đổi theo lời (ver3e: bông hoa là mình, thẻ nhân viên là công việc). Không đổi ẩn dụ giữa chừng.
+- Chỉ dùng clip người thật khi **cả việc làm lẫn nét mặt** đều đúng cảm xúc của câu nói. Một trong hai sai thì vẽ.
+- Bông hoa là của riêng video này. Video khác tự tìm nhân vật hợp nội dung, không bê lại bông hoa (L1).
+- **Phép thử:** bản kế hoạch có dòng `Nhân vật: <là gì> = <nghĩa>` và mỗi cảnh B-roll ghi nhân vật đổi ra sao; cảnh dùng clip người có ghi nét mặt đang thấy.
+
+## L11. Thử kể lại khi tắt tiếng, bỏ chữ
+Anh không giỏi tiếng Anh nên xem bằng hình; ver1 anh hiểu ra một câu chuyện khác hẳn lời nói.
+- Trước khi dựng cả video: xuất khung tĩnh của các cảnh B-roll theo thứ tự, **bỏ hết chữ**, đưa cho người không biết lời (tác tử mới, phiếu chỉ ghi «kể lại chuyện này»). Lưới phải đủ mở, giữa, kết.
+- Kể lệch ý chính thì sửa hình rồi thử lại với người khác; không giải thích thêm trong phiếu.
+- **Phép thử:** `J/status.md` có câu kể lại nguyên văn, câu ý chính của lời, và kết luận ĐẠT hoặc TRƯỢT. Chưa ĐẠT thì chưa dựng cả video.
+
+## L12. Tiếng động là tiếng của vật trong hình, chỉ kêu trong lúc B-roll hiện
+Anh 01/01 đưa bảng SFX cho 9 cảnh, rồi dặn: «Fix theo khung giây xuất hiện broll nữa là đẹp». Luật này cụ thể hoá L6.
+- Lập bảng theo cảnh: vật nào, việc gì, tiếng gì, khung nào. Một cảnh được ghép nhiều lớp (nền như mưa, gió, chim; tiếng vật như giấy, cửa, gập máy; cảm xúc như chuông, piano) vào **một tệp**, khai một cue.
+- Vào đúng khung đầu của B-roll, tắt êm khoảng 0,3 s và hết đúng khung cuối. Không kéo sang mặt người nói, không vào sớm.
+- Mỗi tiếng vật rơi đúng khung vật chạm. Cảnh nền có lời thì nền tự hạ 2–4 dB.
+- Ưu tiên tiếng thu thật CC0 (Freesound, lọc CC0, mở trang xác nhận). Tiếng có cao độ thì kéo về nốt hợp tông nhạc nền.
+- **Phép thử:** đỉnh stem `sfx.wav` ngoài các khoảng B-roll < 0,001; P4 A8 đạt; không cửa sổ nào tiếng động to hơn giọng rõ rệt. Mã mẫu: `J/dsh/tieng_v3e.py` (hàm `xuat` cắt theo cảnh), `J/dsh/ve_tieng.py` (đo và vẽ).
+
+## L13. Nhạc nền to hơn mức cũ 20 %, cao trào và chỗ lắng theo cảnh
+Anh 01/01: «Nhạc nền nhỏ tăng thêm 20% là ok».
+- Mức mới: nhạc dưới giọng **16,4 dB** (18 trừ 1,6), vẫn đều, không né từng từ. `chay.sh tieng` dùng mức này; đổi riêng một video bằng `MTH_NHAC_REL=<dB>`. Bộ kiểm giữ `--nhac 18` ± 3.
+- Nhạc theo chuyện: cao trào vào cảnh đỉnh, chỗ lắng vào cảnh buồn, hợp âm kết vào thẻ kết. Cắt trên lưới nhịp, nối ở chỗ hợp âm giống nhau; điểm giống dưới khoảng 0,8 thì tìm chỗ khác (ver3e: 0,53 phải bỏ, 0,89 dùng được).
+- Nguồn bổ sung cho L3: anh tự tạo trên Google Flow Music. Em viết prompt (phong cách, cấu trúc, thứ cần tránh, mốc giây), anh gửi link, em tải WAV về `~/kho-mac/music-lib/flow-music/` và ghi `manifest.json`. Nhạc này không phải CC0: kiểm điều khoản trước khi đăng. Dòng `nhac:` ở L3 ghi `nhac: flow-music (anh tạo <ngày>)`.
+- **Phép thử:** P4 A4 đạt với chênh trung vị 16–17 dB; `J/status.md` ghi giây cao trào và giây chỗ lắng ứng với cảnh nào. Mã mẫu: `J/dsh/nhac_v3e.py`.
 
 ## Đang chờ anh dạy: hiệu ứng + preset (17/12/2026)
 

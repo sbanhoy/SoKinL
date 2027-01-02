@@ -8,6 +8,8 @@ import subprocess
 
 import numpy as np
 
+import os
+
 from common import FPS, INPUT, TMP, WORK, av_off, ffmpeg_exe, jdump, jload, log
 RAW = INPUT / "raw_clip.mp4"
 
@@ -69,7 +71,7 @@ def main():
 
     # tieng ra (doc truoc de chia chu theo khung CO TIENG that trong dao)
     wav = WORK / "preprocessed_9x16.mp4"
-    y = pcm16(wav) if wav.exists() else np.zeros(0)
+    y = pcm16(wav) if wav.exists() and os.environ.get("P1F_WAV") != "1" else np.zeros(0)   # P1F_WAV=1: vong chinh nhip, chua dung lai mp4
     if len(y) < SR16 * 10 or abs(len(y) / SR16 - plan["out_duration"]) > 0.5:      # mp4 chua dung xong -> dung wav (chi de thu)
         log("CANH BAO: dung dialogue_out.wav thay cho mp4 (chi de thu)")
         y = pcm16(TMP / "dialogue_out.wav")

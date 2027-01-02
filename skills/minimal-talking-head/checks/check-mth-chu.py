@@ -4,6 +4,7 @@
 Đo một khối chữ lời nói trên video đã dựng, so với bản tác giả:
   C1 nét / chiều cao chữ x ≤ --net-max (mặc định 0,13). Tác giả cặp 6 đo 0,12 (bản 720p nén, nét còn bị phồng);
      bản mình v3 (Urbanist 400) đo 0,16 → anh chê "nét dày, không thanh".
+     Chữ x bỏ qua chấm i và dấu thanh (30/12); ca thử: checks/test_check_mth_chu.py.
   C2 bề ngang khối chữ / bề ngang khung ≥ --rong-min (%). Không cờ thì chỉ in (INFO). Tác giả cặp 6: 59 %, mình v3: 50 %.
   C3 số khung một từ còn NHOÈ mà đã thấy được ≥ --nhoe-min (mặc định 3 ở 30 khung/giây).
      "Thấy được" = năng lượng sáng của từ ≥ 25 % lúc rõ hẳn; "còn nhoè" = độ sắc (Laplacian / năng lượng, đã trừ nền)
@@ -54,6 +55,9 @@ def net_va_rong(g):
     xs = np.nonzero(mm)[1]
     rong = int(xs.max() - xs.min() + 1)
     hs = sorted(int(st[i, cv2.CC_STAT_HEIGHT]) for i in keep)
+    # 30/12: chấm i và dấu thanh là mảng rời, thấp; tính chung thì "chữ x" tụt xuống bằng chấm i và nét/chữ x vọt lên 0,3-0,45
+    # (câu nhiều i, dấu; đây là gốc của số 0,17 ở dòng dẫn 52 px lượt 2). Bỏ mảng thấp hơn 1/3 mảng cao nhất. Ngưỡng 0,13 giữ nguyên.
+    hs = [h for h in hs if h > hs[-1] / 3.0]
     xh = float(np.median(hs[: max(1, len(hs) // 2)]))  # nửa thấp = chữ không nét lên/xuống
     cnts, _ = cv2.findContours(mm, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
     P = sum(cv2.arcLength(c, True) for c in cnts)

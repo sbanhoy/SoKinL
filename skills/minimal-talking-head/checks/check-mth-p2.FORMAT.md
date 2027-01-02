@@ -4,7 +4,12 @@ Viết 17/11/2026 (Opus 5.5). Người dựng theo đúng định dạng này; b
 
 ## `work/planning_document.md`
 
-Phần đầu viết tự do (tóm tắt, tỉ lệ dự kiến, mô-típ, câu phân vân). Bảng cảnh là **bảng markdown đầu tiên có cột `Mã` và `Duyệt`**, đủ 13 cột, theo đúng thứ tự sau:
+Phần đầu viết tự do (tóm tắt, tỉ lệ dự kiến, mô-típ, câu phân vân). Hai dòng khai được máy đọc, mỗi dòng nằm riêng, ngoài bảng (anh Long duyệt 02/01/2027):
+
+- `Nhân vật: <là gì> = <nghĩa>` (L10): K8 hạ sàn từ 26 xuống 18 cảnh mỗi 60 s, trần giữ 38.
+- `Thẻ tên: không có tên người nói (lý do: <lý do>)`: K7 không đòi thẻ tên. Thiếu lý do thì không tính; đã khai mà vẫn có thẻ tên thì K7 trượt.
+
+Bảng cảnh là **bảng markdown đầu tiên có cột `Mã` và `Duyệt`**, đủ 13 cột, theo đúng thứ tự sau:
 
 | # | t0 | t1 | Người | Lời | Mã | Chữ | Bố cục | Chuyển động | Asset | Lý do | Mẫu | Duyệt |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -30,7 +35,9 @@ Phần đầu viết tự do (tóm tắt, tỉ lệ dự kiến, mô-típ, câu 
 - `Duyệt`: `[ ]` khi đưa duyệt; `[x]` sau D2.
 - Ký tự `|` trong ô phải viết `\|`.
 
-Số trên màn hình (`Chữ`) phải có trong transcript (chữ số hoặc số viết bằng chữ) hoặc trong `SOURCES.md` của lượt.
+Số trên màn hình (`Chữ`) phải có trong transcript (chữ số hoặc số viết bằng chữ) hoặc trong `SOURCES.md` của lượt. Nhóm nghìn đọc trọn số: `50,000` và `50.000` đều là 50000, khớp với lời «50,000», «50 nghìn», «fifty thousand»; không khớp với 50.
+
+Ca thử bộ kiểm: `python3 checks/test_check_mth_p2.py`.
 
 ## `work/look.md`
 

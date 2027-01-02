@@ -19,6 +19,8 @@ from dsp import read_wav, rms_env_db, write_wav
 FPS = 30
 KEEP = WORK / "p1" / __import__("os").environ.get("MTH_KEEP", "keep_luot2.json")   # danh sach doan giu rieng tung video
 ASR = WORK / "asr_raw_large-v3_prompt.json"
+if not ASR.exists():            # khong co asr_prompt.txt thi chay.sh bo p2b: dung luot nghe thuong (31/12)
+    ASR = WORK / "asr_raw_large-v3.json"
 REPORT = WORK / "p1" / "cat_bao_cao.md"
 
 # ---- tham so (dac ta) ----

@@ -1,6 +1,6 @@
 ---
 loai: phong-ban
-cap_nhat: 2026-12-12
+cap_nhat: 2026-12-29
 nguon: plans/claudeteam-th-suy-ngh-polished-fox.md §2, §4; journal wf_b60d7401 (mac-org); CLAUDE.md
 chu_so_huu: anh-long
 ---
@@ -33,6 +33,8 @@ chu_so_huu: anh-long
 - KHÔNG proxy, KHÔNG xoay vòng nhiều tài khoản để lách hạn mức.
 - KHÔNG tự động hoá qua CLI hay API bằng tài khoản chưa rõ điều khoản. Chưa xác minh điều khoản thì coi là cấm.
 - KHÔNG dựa vào `agy` (cầu đã chết 09/11; một tài khoản bị khoá vì vi phạm điều khoản).
+- 29/12: thử `agy` trong Javis, Google trả 403 «disabled in this account for violation of Terms of Service». Đã gỡ, đừng gọi lại; `gflow` dùng cùng tài khoản đó nên cũng không nối vào Javis.
+- Đường được phép trong [[javis-os]]: khoá API Gemini chính thức (bậc miễn phí), anh Long duyệt 29/12. Không đưa thông tin khách vào.
 - `gem-task`, `gemini-provider`: đã chết hoặc đã gỡ. Không dùng.
 - Không đưa dữ liệu RM, khoá, token vào Gemini. Xem [[bi-mat]], [[vung-cam]].
 

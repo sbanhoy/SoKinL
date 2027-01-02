@@ -1,6 +1,6 @@
 ---
 loai: cong-cu
-cap_nhat: 2026-12-17
+cap_nhat: 2026-12-30
 nguon: lời anh Long 01/12/2026 và 16/12/2026 (commit addb0d2); E:\AI\Claude\jobs\ (status.md từng việc); HANDOFF.md của skill (vùng §16); hop-viec\; đối chiếu 08/12 với SKILL.md P3 bước 4, render/p3l2_render.sh, checks/check-d1.sh, skill_knowledge/17 hieu ung B-roll.md, AGENTS.md §0.1/§16
 chu_so_huu: claude-pc-pro
 ---
@@ -11,6 +11,11 @@ chu_so_huu: claude-pc-pro
 - Ba việc dưới đây **không phải ba sản phẩm rời**. Tất cả sẽ về một skill: `dsh-talking-head` (thư mục `skills/minimal-talking-head/`; ai được ghi: xem §16, DSH CẤM).
 - Đích: skill đủ rõ để model rẻ làm được phần máy; phần gu (chọn lời, thiết kế cảnh, soi duyệt) vẫn do model mạnh.
 - Minimal là xương sống. Học thêm là lồng ghép vào, không phải chọn một bỏ một.
+
+## Cập nhật 30/12/2026: chạy được từng chặng trên VPS
+- Chép lời, cắt, dựng hình, ghép tiếng đều đã chạy trên VPS bằng `scripts/chay.sh` và `render/dung.sh` (cách gọi: `scripts/README.md` của skill). Bản đang dùng ở `~/sokinl-ws/skills/minimal-talking-head`, bản lưu git ở `~/kho-mac/skills/minimal-talking-head`.
+- Kit bylucus đủ 7/7 style (`skill_knowledge/hieu-ung/kit-bylucus.md` mục 7). Bộ kiểm C1, Y3 đã vá, ngưỡng giữ nguyên.
+- Còn thiếu: một video mới đi trọn D1 → D6 cùng anh; nhạc tự sinh (chưa có công cụ hợp với VPS).
 
 ## Cập nhật 16/12/2026: nhánh minimal nâng cao đã vào skill
 - Gọi bằng `/minimal-talking-head` (tên khác của `dsh-talking-head`, file `skills/minimal-talking-head/alias/minimal-talking-head/SKILL.md`, link `~/.claude/skills/minimal-talking-head`).
